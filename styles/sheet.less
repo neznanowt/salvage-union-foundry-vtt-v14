@@ -1,0 +1,37 @@
+// out: false
+
+.salvage-union.sheet{
+  color: @text-color;
+  background: @bg-color;
+
+  margin: -8px;
+  padding: 8px;
+
+  header.sheet-header{
+    flex: none;
+    
+    h1{
+      input{
+        border: 0;
+      }
+    }
+  }
+
+  ul.roll-table-results{
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .description{
+    min-height:120px;
+
+    .tox-tinymce{
+      min-height: 120px;
+      .font-regular();
+    }
+  }
+}
+
+@import "./sheets/item.less";
+@import "./sheets/actor.less";

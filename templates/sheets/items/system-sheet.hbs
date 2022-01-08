@@ -20,18 +20,26 @@
 
     {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
-    <table>
-      <tr>
-        <td>
-          <label class="rollable-table-drop-target">
-            {{ localize "salvage-union.sheets.items.common.table-id" }}
-            <input type="text" name="data.table_id" value="{{item.data.data.table_id}}" disabled />
-          </label>
-        </td>
-        <td>
-          <i class="fas fa-ban rollable-table-clear" title="{{localize "salvage-union.sheets.items.common.clear"}}"></i>
-        </td>
-      </tr>
-    </table>
+    {{#if table}}
+      <p class="center"><span class="invert all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
+      <ul class="roll-table-results">
+      {{#each results as |result|}}
+        <li>
+          <strong>{{{range result.data.range}}}:</strong>
+          {{result.data.text}}
+        </li>
+      {{/each}}
+      </ul>
+      <p class="right">
+        <a class="rollable-table-clear">
+          <i class="fas fa-ban" title="{{localize "salvage-union.common.clear"}}"></i>
+          {{localize "salvage-union.sheets.items.common.clear-rollable-table"}}
+        </a>
+      </p>
+    {{else}}
+      <div class="rollable-table-drop-target">
+        {{localize "salvage-union.sheets.items.common.drop-rollable-table"}}
+      </div>
+    {{/if}}
   </section>
 </form>

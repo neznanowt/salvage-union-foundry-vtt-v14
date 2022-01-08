@@ -14,4 +14,14 @@ Hooks.once("init", function(){
 
   // Preload templates
   preloadHandlebarsTemplates();
+
+  // Handlebar helpers
+  Handlebars.registerHelper("range", function(range) {
+    if(range[0] == range[1]){
+      return range[0];
+    }
+    else{
+      return ""+range[0]+"&ndash;"+range[1];
+    }
+  });
 });

@@ -1,7 +1,8 @@
 {
   "salvage-union": {
     "common": {
-      "roll": "Roll the Die"
+      "roll": "Roll the Die",
+      "clear": "Clear"
     },
     "sheets": {
       "name": "Name",
@@ -10,7 +11,8 @@
         "common": {
           "rollable": "Rollable",
           "table-id": "Rollable Table ID",
-          "clear": "Clear"
+          "clear-rollable-table": "Remove this Roll Table",
+          "drop-rollable-table": "Drop a Roll Table (optional)"
         },
         "system": {
           "slots": "Slot Size",

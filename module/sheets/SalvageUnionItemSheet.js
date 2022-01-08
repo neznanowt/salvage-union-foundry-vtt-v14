@@ -6,7 +6,26 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   getData(){
     const context = super.getData();
     context.config = CONFIG.salvage;
-    console.log(context);
+    
+    let table;
+    let results;
+    try {
+      table = game.tables.contents.filter((t) => {
+        return t.id == context.data.data.table_id
+      })[0];
+      results = table.results.contents.sort((a,b) => {
+        if(a.data.range[0] < b.data.range[1]){
+          return 1
+        } else {
+          return -1;
+        }
+      });
+    } catch (error) {
+      console.log(error);
+    }
+    context.table = table;
+    context.results = results;
+
     return context;
   }
 

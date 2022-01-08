@@ -1,0 +1,30 @@
+@import "./config.less";
+
+.salvage-union{
+  .font-regular();
+  background: @bg-color;
+
+  h1, h2, h3, h4{
+    .font-black();
+  }
+
+  strong{
+    .font-bold();
+  }
+
+  .invert{
+    background: @text-color;
+    color: @bg-color;
+    padding: 2px;
+    display: inline-block;
+  }
+
+  .all-caps{
+    text-transform: uppercase;
+  }
+
+  .center{ text-align: center; }
+  .right{ text-align: right; }
+}
+
+@import "./sheet.less";
