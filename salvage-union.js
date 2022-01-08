@@ -1,0 +1,17 @@
+import { salvage } from "./module/config.js";
+import SalvageUnionItem from "./module/SalvageUnionItem.js";
+import SalvageUnionItemSheet from "./module/sheets/SalvageUnionItemSheet.js";
+import preloadHandlebarsTemplates from "./module/preload.js";
+
+Hooks.once("init", function(){
+  console.log("salvage-union | Initialising Salvage Union system...");
+
+  CONFIG.salvage = salvage;
+  CONFIG.Item.documentClass = SalvageUnionItem;
+
+  // Item sheets
+  Items.registerSheet("salvage-union", SalvageUnionItemSheet, { makeDefault: true });
+
+  // Preload templates
+  preloadHandlebarsTemplates();
+});

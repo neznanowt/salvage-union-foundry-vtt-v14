@@ -1,0 +1,94 @@
+{
+  "Actor": {
+    "types": [
+      "pilot",
+      "mech",
+      "npc",
+      "npc-mech"
+    ],
+    "templates": {},
+    "pilot": {
+      "templates": [],
+      "callsign": "",
+      "background": "",
+      "ideal": "",
+      "flaw": "",
+      "keepsake": "",
+      "motto": "",
+      "hp": {
+        "value": 10,
+        "max": 10
+      },
+      "ability-points": {
+        "value": 10,
+        "max": 10
+      },
+      "stress": {
+        "value": 0,
+        "max": 10
+      }
+    },
+    "mech": {
+      "templates": [],
+      "description": "",
+      "chassis": "medium",
+      "sp": {
+        "value": 10,
+        "max": 10
+      },
+      "energy-points": {
+        "value": 10,
+        "max": 10
+      },
+      "heat": {
+        "value": 0,
+        "max": 10
+      }
+    }
+  },
+  "Item": {
+    "types": [
+      "equipment",
+      "ability",
+      "system",
+      "module",
+      "salvage"
+    ],
+    "templates": {
+      "has-description": {
+        "description": ""
+      },
+      "rollable": {
+        "roll": false,
+        "table_id": ""
+      },
+      "pilot-item": {
+        "ap-cost": 0,
+        "stress-cost": 0,
+        "actor-type": "pilot"
+      },
+      "mech-item":{
+        "ep": 0,
+        "heat": 0,
+        "slots": 0,
+        "actor-type": "mech"
+      }
+    },
+    "equipment": {
+      "templates": ["pilot-item", "has-description", "rollable"]
+    },
+    "ability": {
+      "templates": ["pilot-item", "has-description", "rollable"]
+    },
+    "module": {
+      "templates": ["mech-item", "has-description", "rollable"]
+    },
+    "system": {
+      "templates": ["mech-item", "has-description", "rollable"]
+    },
+    "salvage": {
+      "templates": ["has-description"],
+      "tier": 1
+    }
+  }
+}

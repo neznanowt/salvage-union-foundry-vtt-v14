@@ -1,0 +1,37 @@
+<form class="salvage-union sheet item-sheet {{cssClass}}" autocomplete="off">
+  <header class="sheet-header">
+    <h1 class="title">
+      <input name="name" type="text" value="{{item.name}}" placeholder="Name" class="editable" />
+    </h1>
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" height="64" width="64"/>
+  </header>
+
+  <section class="body">
+    <table>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.items.system.slots"}}</strong></td>
+        <td><input type="number" name="data.slots" value="{{ item.data.data.slots }}"></td>
+      </tr>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.items.system.ep"}}</strong></td>
+        <td><input type="number" name="data.ep" value="{{ item.data.data.ep }}"></td>
+      </tr>
+    </table>
+
+    {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+
+    <table>
+      <tr>
+        <td>
+          <label class="rollable-table-drop-target">
+            {{ localize "salvage-union.sheets.items.common.table-id" }}
+            <input type="text" name="data.table_id" value="{{item.data.data.table_id}}" disabled />
+          </label>
+        </td>
+        <td>
+          <i class="fas fa-ban rollable-table-clear" title="{{localize "salvage-union.sheets.items.common.clear"}}"></i>
+        </td>
+      </tr>
+    </table>
+  </section>
+</form>

@@ -1,0 +1,22 @@
+{
+  "salvage-union": {
+    "common": {
+      "roll": "Roll the Die"
+    },
+    "sheets": {
+      "name": "Name",
+      "description": "Description",
+      "items": {
+        "common": {
+          "rollable": "Rollable",
+          "table-id": "Rollable Table ID",
+          "clear": "Clear"
+        },
+        "system": {
+          "slots": "Slot Size",
+          "ep": "Energy Point Cost"
+        }
+      }
+    }
+  }
+}

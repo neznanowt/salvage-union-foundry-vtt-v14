@@ -1,0 +1,25 @@
+{
+  "name": "salvage-union",
+  "title": "Salvage Union (Unofficial)",
+  "description": "Unofficial system for Salvage Union",
+  "author": "aniki21",
+  "version": "0.0.1",
+  "minimumCoreVersion": "9.238",
+  "compatibleCoreVersion": "9.238",
+  "esmodules":[
+    "salvage-union.js"
+  ],
+  "styles": [
+    "styles/union.css"
+  ],
+  "packs": [],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English (US)",
+      "path": "lang/en.json"
+    }
+  ],
+  "primaryTokenAttribute": "health",
+  "initiative": "2d6"
+}
