@@ -55,7 +55,6 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     event.preventDefault();
     let element = event.currentTarget;
     let table_id = element.dataset.tableId;
-    alert(table_id);
     Dice.RollTableById(table_id);
   }
 };
