@@ -4,6 +4,8 @@
   "description": "Unofficial system for Salvage Union",
   "author": "aniki21",
   "version": "0.0.1",
+  "manifest": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/raw/main/system.json",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/archive/main/salvage-union-foundry-vtt-unofficial-main.zip",
   "minimumCoreVersion": "9.238",
   "compatibleCoreVersion": "9.238",
   "esmodules":[
