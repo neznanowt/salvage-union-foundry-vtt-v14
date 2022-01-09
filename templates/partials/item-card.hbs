@@ -1,3 +1,6 @@
+<h3>{{name}}</h3>
+{{{data.description}}}
+{{#if data.table_id}}
 <p class="center">
   <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}">
     <strong>{{localize "salvage-union.common.roll"}}</strong>
@@ -11,3 +14,4 @@
   </li>
   {{/each}}
 </ul>
+{{/if}}

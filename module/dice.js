@@ -9,9 +9,10 @@ export async function RollTableById(table_id){
     return table.id == table_id;
   })[0];
   if(table){
+    let roll = await table.roll();
+    if(game.dice3d) await game.dice3d.showForRoll(roll.roll);
     // TODO: Custom chat message
-    //result = await table.roll();
-    result = await table.draw();
+    result = await table.draw(roll);
   }
   return result;
 }

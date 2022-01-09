@@ -6,12 +6,8 @@
 
   <section class="body">
     <h2><span class="invert">Systems</span></h2>
-    {{#each systems as |system|}}
-      <h3>{{system.name}}</h3>
-      {{{system.data.description}}}
-      {{#if system.data.table_id}}
-      {{> "systems/salvage-union/templates/partials/table-results.hbs" system}}
-      {{/if}}
+    {{#each systems as |item|}}
+      {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
     {{/each}}
   </section>
 </form>
