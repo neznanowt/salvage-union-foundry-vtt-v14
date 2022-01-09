@@ -31,8 +31,12 @@
       {{/each}}
       </ul>
       <p class="right">
+        <a class="rollable-table-edit" data-table-id="{{table.id}}">
+          <i class="fas fa-edit" title="{{localize "salvage-union.common.edit"}}"></i>
+          {{localize "salvage-union.sheets.items.common.edit-rollable-table"}}
+        </a>
         <a class="rollable-table-clear">
-          <i class="fas fa-ban" title="{{localize "salvage-union.common.clear"}}"></i>
+          <i class="fas fa-ban" title="{{localize "salvage-union.common.delete"}}"></i>
           {{localize "salvage-union.sheets.items.common.clear-rollable-table"}}
         </a>
       </p>

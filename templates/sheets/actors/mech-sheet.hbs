@@ -5,9 +5,23 @@
   </header>
 
   <section class="body">
-    <h2><span class="invert">Systems</span></h2>
+    <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
+    {{#if modules}}
+    {{#each modules as |item|}}
+      {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
+    {{/each}}
+    {{else}}
+    <p>None</p>
+    {{/if}}
+
+    
+    <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
+    {{#if systems}}
     {{#each systems as |item|}}
       {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
     {{/each}}
+    {{else}}
+      <p>None</p>
+    {{/if}}
   </section>
 </form>

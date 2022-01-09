@@ -59,7 +59,6 @@
         "description": ""
       },
       "rollable": {
-        "roll": false,
         "table_id": ""
       },
       "pilot-item": {
@@ -71,6 +70,7 @@
         "ep": 0,
         "heat": 0,
         "slots": 0,
+        "cargo": 0,
         "actor-type": "mech"
       }
     },
@@ -80,10 +80,13 @@
     "ability": {
       "templates": ["pilot-item", "has-description", "rollable"]
     },
-    "module": {
+    "chassis": {
       "templates": ["mech-item", "has-description", "rollable"]
     },
     "system": {
+      "templates": ["mech-item", "has-description", "rollable"]
+    },
+    "module": {
       "templates": ["mech-item", "has-description", "rollable"]
     },
     "salvage": {

@@ -19,3 +19,14 @@
 
   return items;
 };
+
+/**
+ * Fetch a RollTable using its ID
+ * @param {String} tableId The ID of the table to look for
+ * @returns the RollTable instance or null
+ */
+export function fetchTableById(tableId) {
+  return game.tables.contents.filter(table => {
+    return table.id == tableId;
+  })[0];
+}

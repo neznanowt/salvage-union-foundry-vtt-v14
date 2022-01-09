@@ -1,3 +1,5 @@
+import * as Helpers from "../helpers.js";
+
 export default class SalvageUnionItemSheet extends ItemSheet {
   get template(){
     return `systems/salvage-union/templates/sheets/items/${this.item.data.type}-sheet.hbs`;
@@ -10,9 +12,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     let table;
     let results;
     try {
-      table = game.tables.contents.filter((t) => {
-        return t.id == context.data.data.table_id
-      })[0];
+      table = Helpers.fetchTableById(context.data.data.table_id);
       results = table.results.contents.sort((a,b) => {
         if(a.data.range[0] < b.data.range[1]){
           return 1
@@ -38,6 +38,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     });
     dragDrop.bind(html[0]);
 
+    html.find('.rollable-table-edit').click(this._onEditTable.bind(this));
     html.find('.rollable-table-clear').click(this._onClear.bind(this));
 
     super.activateListeners(html);
@@ -65,11 +66,23 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     });
   }
 
-  _onClear(event){
+  _onClear(_event){
     this.item.update({
       data: {
         table_id: null
       }
-    })
+    });
+  }
+
+  /**
+   * Bring up the RollTable editing App
+   * @param {Event} event The triggering event
+   */
+  _onEditTable(event){
+    event.preventDefault();
+    let element = event.currentTarget;
+    let tableId = element.dataset.tableId;
+    let table = Helpers.fetchTableById(tableId);
+    new RollTableConfig(table).render(true);
   }
 };

@@ -2,7 +2,8 @@
   "salvage-union": {
     "common": {
       "roll": "Roll the Die",
-      "clear": "Clear"
+      "delete": "Delete",
+      "edit": "Edit"
     },
     "sheets": {
       "name": "Name",
@@ -11,12 +12,28 @@
         "common": {
           "rollable": "Rollable",
           "table-id": "Rollable Table ID",
+          "edit-rollable-table": "Edit this Roll Table",
           "clear-rollable-table": "Remove this Roll Table",
           "drop-rollable-table": "Drop a Roll Table (optional)"
         },
         "system": {
           "slots": "Slot Size",
           "ep": "Energy Point Cost"
+        }
+      },
+      "actor": {
+        "mech": {
+          "spec": "Spec",
+          "structure": "Structure",
+          "energy-pts": "Energy Pts",
+          "heat-cap": "Heat Cap",
+          "system-slots": "System Slots",
+          "module-slots": "Module Slots",
+          "chassis-type": "Chassis Type",
+          "cargo": "Cargo",
+          "modules": "Modules",
+          "systems": "Systems",
+          "ep-cost": "{cost}EP"
         }
       }
     }
