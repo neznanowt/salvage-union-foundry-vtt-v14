@@ -1,6 +1,7 @@
 import { salvage } from "./module/config.js";
 import SalvageUnionItem from "./module/SalvageUnionItem.js";
 import SalvageUnionItemSheet from "./module/sheets/SalvageUnionItemSheet.js";
+import SalvageUnionActorSheet from "./module/sheets/SalvageUnionActorSheet.js";
 import preloadHandlebarsTemplates from "./module/preload.js";
 
 Hooks.once("init", function(){
@@ -11,6 +12,9 @@ Hooks.once("init", function(){
 
   // Item sheets
   Items.registerSheet("salvage-union", SalvageUnionItemSheet, { makeDefault: true });
+
+  // Actor sheets
+  Actors.registerSheet("salvage-union", SalvageUnionActorSheet, { makeDefault: true });
 
   // Preload templates
   preloadHandlebarsTemplates();

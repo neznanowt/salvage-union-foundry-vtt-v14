@@ -1,0 +1,13 @@
+<p class="center">
+  <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}">
+    <strong>{{localize "salvage-union.common.roll"}}</strong>
+  </a>
+</p>
+<ul>
+  {{#each results as |result|}}
+  <li>
+    <strong>{{{range result.data.range}}}:</strong>
+    {{result.data.text}}
+  </li>
+  {{/each}}
+</ul>

@@ -1,10 +1,17 @@
-<form class="legends sheet npc-sheet {{cssClass}}" autocomplete="off">
+<form class="salvage-union sheet actor-sheet {{cssClass}}" autocomplete="off">
   <header class="sheet-header">
     <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64"/>
     <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
   </header>
 
   <section class="body">
-    
+    <h2><span class="invert">Systems</span></h2>
+    {{#each systems as |system|}}
+      <h3>{{system.name}}</h3>
+      {{{system.data.description}}}
+      {{#if system.data.table_id}}
+      {{> "systems/salvage-union/templates/partials/table-results.hbs" system}}
+      {{/if}}
+    {{/each}}
   </section>
 </form>

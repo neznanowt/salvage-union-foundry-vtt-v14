@@ -1,12 +1,21 @@
 /**
- * Format the roll range for a rollable table result
- * @param {Map} range The range of a rollable table result
+ * Filter a collection of Items by type, and optionally sort them
+ * @param {Array} collection The list of Items
+ * @param {String} type The Type of item we're looking for
+ * @param {Boolean} [sort] Whether the collection should be sorted (default false)
+ * @returns The filtered, sorted list
  */
-export function formatRollRange(range){
-  if(range[0] == range[1]){
-    return range[0];
+ export function filter_items(collection, type, sort = false) {
+  var items = collection.filter((element) => {
+    return element.type == type;
+  });
+
+  if(sort){
+    return items.sort((a,b) => {
+      if(a.name < b.name) return -1;
+      return 1;
+    });
   }
-  else{
-    return `$(range[0])&ndash;$(range[1])`;
-  }
-}
+
+  return items;
+};

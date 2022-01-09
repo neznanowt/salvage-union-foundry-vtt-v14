@@ -25,6 +25,7 @@
 .salvage-union h3,
 .salvage-union h4 {
   font-family: "Roboto Black";
+  border: none;
 }
 .salvage-union strong {
   font-family: "Roboto Bold";
