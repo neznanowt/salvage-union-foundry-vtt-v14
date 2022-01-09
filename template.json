@@ -43,13 +43,16 @@
       "heat": {
         "value": 0,
         "max": 10
-      }
+      },
+      "system-slots": 0,
+      "module-slots": 0
     }
   },
   "Item": {
     "types": [
       "equipment",
       "ability",
+      "chassis",
       "system",
       "module",
       "salvage"
@@ -62,8 +65,7 @@
         "table_id": ""
       },
       "pilot-item": {
-        "ap-cost": 0,
-        "stress-cost": 0,
+        "ap": 0,
         "actor-type": "pilot"
       },
       "mech-item":{

@@ -7,6 +7,20 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     return `systems/salvage-union/templates/sheets/actors/${this.actor.data.type}-sheet.hbs`;
   };
 
+  async _onDropItemCreate(itemData) {
+    const items = Array.isArray(itemData) ? itemData : [ itemData ];
+
+    for (const item of items) {
+      if(item.data["actor-type"] == this.actor.type){
+        return await super._onDropItemCreate(itemData);
+      } else {
+        let message = game.i18n.format("salvage-union.notifications.drop-item-rejected", { item: item.type, actor: this.actor.type })
+        ui.notifications.error(message);
+        return null;
+      }
+    }
+}
+
   itemContextMenu = [
     {
       name: game.i18n.localize("salvage-union.common.edit"),
@@ -33,17 +47,27 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     switch (context.data.type) {
       case "mech":
+        let chassis = filter_items(context.data.items, "chassis")[0];
+        chassis.results = this.fetchTableResults(chassis);
+        context.chassis = chassis;
+
         let modules = filter_items(context.data.items, "module");
+        let moduleSlots = 0;
         modules.forEach(module => {
           module.results = this.fetchTableResults(module);
+          moduleSlots += module.data.slots;
         });
         context.modules = modules;
+        context.moduleSlots = moduleSlots;
 
         let systems = filter_items(context.data.items, "system");
+        let systemSlots = 0;
         systems.forEach(system => {
           system.results = this.fetchTableResults(system);
+          systemSlots += system.data.slots;
         });
         context.systems = systems;
+        context.systemSlots = systemSlots;
         break;
 
       case "pilot":

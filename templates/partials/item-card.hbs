@@ -1,17 +1,35 @@
-<h3 class="item-context-menu" data-item-id="{{_id}}">{{name}}</h3>
-{{{data.description}}}
-{{#if data.table_id}}
-<p class="center">
-  <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}">
-    <strong>{{localize "salvage-union.common.roll"}}</strong>
-  </a>
-</p>
-<ul>
-  {{#each results as |result|}}
-  <li>
-    <strong>{{{range result.data.range}}}:</strong>
-    {{result.data.text}}
-  </li>
-  {{/each}}
-</ul>
-{{/if}}
+<section class="item {{type}}" data-item-id="{{_id}}">
+  <h2 class="title {{titleClass}}">
+    {{#if (gt data.ep 0)}}
+    <span class="item-cost" title="{{localize "salvage-union.sheets.items.ep"}}">
+      {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=data.ep}}
+    </span>
+    {{/if}}
+    
+    {{#if (gt data.slots 0)}}
+    <span class="item-slots" title="{{localize "salvage-union.sheets.items.slots"}}">
+      {{data.slots}}
+    </span>
+    {{/if}}
+
+    <span class="item-context-menu" data-item-id="{{_id}}">{{name}}</span>
+  </h2>
+
+  {{{data.description}}}
+
+  {{#if data.table_id}}
+  <p class="center">
+    <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}">
+      <strong>{{localize "salvage-union.common.roll"}}</strong>
+    </a>
+  </p>
+  <ul>
+    {{#each results as |result|}}
+    <li>
+      <strong>{{{range result.data.range}}}:</strong>
+      {{result.data.text}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</section>

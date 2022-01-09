@@ -2,7 +2,7 @@ import * as Helpers from "../helpers.js";
 
 export default class SalvageUnionItemSheet extends ItemSheet {
   get template(){
-    return `systems/salvage-union/templates/sheets/items/${this.item.data.type}-sheet.hbs`;
+    return `systems/salvage-union/templates/sheets/item-sheet.hbs`;
   };
 
   getData(){

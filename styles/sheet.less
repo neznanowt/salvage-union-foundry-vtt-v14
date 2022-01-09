@@ -1,4 +1,5 @@
 // out: false
+@import "./config.less";
 
 .salvage-union.sheet{
   color: @text-color;
@@ -6,6 +7,34 @@
 
   margin: -8px;
   padding: 8px;
+
+  .sheet-type{
+    flex: none;
+    height: 2rem;
+    position: relative;
+    margin: -8px;
+    margin-bottom: 1.5rem;
+
+    .type-name{
+      .font-black();
+      background: @bg-color;
+      position: absolute;
+      top: 1rem;
+      left: 0.5rem;
+      font-size: 2rem;
+      padding: 0 0.5rem;
+    }
+
+    &.mech{ .sheet-header(@coral); }
+    &.pilot{ .sheet-header(@blue); }
+
+    &.equipment{ .sheet-header(@steel); }
+    &.ability{ .sheet-header(@sky); }
+
+    &.chassis{ .sheet-header(@pink); }
+    &.module{ .sheet-header(@rust); }
+    &.system{ .sheet-header(@olive); }
+  }
 
   header.sheet-header{
     flex: none;
@@ -17,6 +46,23 @@
     }
   }
 
+  .item-cost{
+    background-image: url('images/ap-ep-bg.png');
+    background-position: bottom right;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: @bg-color;
+    padding: 0 0.5rem 0 0.1rem;
+  }
+
+  .item-slots{
+    border: 2px solid @text-color;
+    border-radius: 0.5rem;
+    display: inline-block;
+    width: 1.9rem;
+    text-align: center;
+  }
+
   ul.roll-table-results{
     list-style-type: none;
     padding: 0;
@@ -25,10 +71,8 @@
 
   .description{
     min-height:120px;
-
-    .tox-tinymce{
-      min-height: 120px;
-      .font-regular();
+    .editor{
+      height: 120px;
     }
   }
 }

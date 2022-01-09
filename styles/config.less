@@ -36,12 +36,23 @@
 
 @bg-color: #F9F9F9;
 @text-color: #111;
+@grey: #B0B0B0;
 
-@sky: #84C3DA;
 @peach: #EFC5A8;
-@rust: #A64735;
+@sky: #84C3DA;
 @steel: #616870;
-@pink: #D0579A;
 @blue: #32506A;
+@rust: #A64735;
+@pink: #D0579A;
 @olive: #7C7A63;
-@terracotta: #F47853;
+@coral: #F47853;
+
+/*
+ * Misc functions
+ */
+.sheet-header(@hcolor){
+  background: @hcolor;
+  .type-name{
+    color: @hcolor;
+  }
+}

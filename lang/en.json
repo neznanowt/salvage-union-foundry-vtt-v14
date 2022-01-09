@@ -9,17 +9,13 @@
       "name": "Name",
       "description": "Description",
       "items": {
-        "common": {
-          "rollable": "Rollable",
-          "table-id": "Rollable Table ID",
-          "edit-rollable-table": "Edit this Roll Table",
-          "clear-rollable-table": "Remove this Roll Table",
-          "drop-rollable-table": "Drop a Roll Table (optional)"
-        },
-        "system": {
-          "slots": "Slot Size",
-          "ep": "Energy Point Cost"
-        }
+        "table-id": "Rollable Table ID",
+        "edit-rollable-table": "Edit this Roll Table",
+        "clear-rollable-table": "Remove this Roll Table",
+        "drop-rollable-table": "Drop a Roll Table (optional)",
+        "slots": "Slot Size",
+        "ep": "Energy Point Cost",
+        "ap": "Action Point Cost"
       },
       "actor": {
         "mech": {
@@ -33,9 +29,31 @@
           "cargo": "Cargo",
           "modules": "Modules",
           "systems": "Systems",
-          "ep-cost": "{cost}EP"
+          "ep-cost": "{cost}EP",
+          "light": "Light",
+          "medium": "Medium",
+          "heavy": "Heavy"
+        },
+        "pilot": {
+          "profile": "Profile",
+          "callsign": "Callsign",
+          "background": "Background",
+          "ideal": "Ideal",
+          "flaw": "Flaw",
+          "keepsake": "Keepsake",
+          "motto": "Motto",
+          "stats": "Stats",
+          "health": "Health",
+          "ability-pts": "Ability Pts",
+          "stress": "Stress",
+          "inventory-slots": "Inventory Slots",
+          "equipment": "Equipment",
+          "abilities": "Abilities"
         }
       }
+    },
+    "notifications": {
+      "drop-item-rejected": "Item '{item}' is not permitted on Actor '{actor}'"
     }
   }
 }
