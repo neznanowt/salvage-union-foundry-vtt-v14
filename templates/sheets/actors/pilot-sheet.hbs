@@ -40,7 +40,7 @@
     <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
     <table>
       <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.actor.health"}}</h3></td>
+        <td><h3>{{localize "salvage-union.sheets.actor.pilot.health"}}</h3></td>
         <td>
           <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" />
         </td>
@@ -49,7 +49,7 @@
         </td>
       </tr>
       <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.actor.ability-pts"}}</h3></td>
+        <td><h3>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}</h3></td>
         <td>
           <input type="number" name="data.ability-points.value" value="{{data.data.ability-points.value}}" />
         </td>
@@ -58,7 +58,7 @@
         </td>
       </tr>
       <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.actor.stress"}}</h3></td>
+        <td><h3>{{localize "salvage-union.sheets.actor.pilot.stress"}}</h3></td>
         <td>
           <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" />
         </td>
@@ -76,7 +76,7 @@
         {{/each}}
       </div>
     {{else}}
-      <p>None</p>
+      <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
     {{/if}}
 
     
@@ -88,7 +88,7 @@
         {{/each}}
       </div>
     {{else}}
-      <p>None</p>
+      <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
     {{/if}}
   </section>
 </form>

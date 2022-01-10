@@ -8,6 +8,7 @@
     "sheets": {
       "name": "Name",
       "description": "Description",
+      "no-items-of-type": "No items of this type have been added.",
       "type": {
         "pilot": "Pilot",
         "mech": "Mech",

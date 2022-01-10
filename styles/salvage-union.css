@@ -19,6 +19,32 @@
 /*
  * Misc functions
  */
+.window-app {
+  overflow: hidden;
+  font-family: "Roboto Regular";
+}
+.window-app label {
+  font-family: "Roboto Bold";
+}
+.window-app .window-header {
+  color: #111;
+  background-color: #84C3DA;
+  border-radius: 5px 5px 0 0;
+  font-family: 'Roboto Bold';
+  border-bottom: 1px solid #B0B0B0;
+}
+.window-app .window-content {
+  background: #F9F9F9;
+}
+.window-app .window-content header h1 {
+  font-family: "Roboto Black";
+}
+ol.table-results li:nth-child(even) {
+  background-color: #EFC5A8;
+}
+button {
+  font-family: "Roboto Bold";
+}
 .salvage-union {
   font-family: "Roboto Regular";
   background: #F9F9F9;
@@ -115,16 +141,25 @@
 .salvage-union.sheet .sheet-type.system .type-name {
   color: #7C7A63;
 }
+.salvage-union.sheet .sheet-type.salvage {
+  background: #30EAD7;
+}
+.salvage-union.sheet .sheet-type.salvage .type-name {
+  color: #30EAD7;
+}
 .salvage-union.sheet header.sheet-header {
   flex: none;
 }
 .salvage-union.sheet header.sheet-header h1 input {
   border: 0;
 }
+.salvage-union.sheet h2,
+.salvage-union.sheet h3 {
+  margin: 1rem 0;
+}
 .salvage-union.sheet .item-cost {
   background-image: url('images/ap-ep-bg.png');
-  background-position: bottom right;
-  background-size: cover;
+  background-position: center right;
   background-repeat: no-repeat;
   color: #F9F9F9;
   padding: 0 0.5rem 0 0.1rem;
@@ -148,10 +183,11 @@
   height: 120px;
 }
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
-  border: 2px dashed #F9F9F9;
+  border: 1px solid #F47853;
   background: #EFC5A8;
   border-radius: 5px;
   padding: 1rem;
+  margin: 1rem 0;
   text-align: center;
   flex: none;
 }

@@ -1,0 +1,46 @@
+// out: false
+
+@import "./config.less";
+
+// input,textarea,select{
+//   background: none !important;
+// }
+
+// a:hover{
+//   text-shadow: 0 0 8px @neon;
+// }
+
+.window-app{
+	overflow: hidden;
+  .font-regular();
+
+  label{
+    .font-bold();
+  }
+
+	.window-header {
+    color: @text-color;
+    background-color: @sky;
+    border-radius: 5px 5px 0 0;
+    font-family: 'Roboto Bold';
+    border-bottom: 1px solid @grey;
+	}
+
+	.window-content {
+	  background: @bg-color;
+
+    header{
+      h1{
+        .font-black();
+      }
+    }
+	}
+}
+
+ol.table-results li:nth-child(even) {
+    background-color: @peach;
+}
+
+button{
+  .font-bold();
+}
