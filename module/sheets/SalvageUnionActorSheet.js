@@ -68,11 +68,20 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         });
         context.systems = systems;
         context.systemSlots = systemSlots;
+
+        context.data.data.health = {
+          value: context.data.data.sp.value,
+          max: context.data.data.sp.max
+        }
         break;
 
       case "pilot":
         context.equipment = filter_items(context.data.items, "equipment");
         context.abilities = filter_items(context.data.items, "ability");
+        context.data.data.health = {
+          value: context.data.data.hp.value,
+          max: context.data.data.hp.max
+        }
         break;
 
       default:
@@ -95,11 +104,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     let table = Helpers.fetchTableById(system.data.table_id);
     if(!table) return [];
     return table.data.results.contents.sort((a,b) => {
-      if(a.data.range[0] < b.data.range[1]){
-        return 1
-      } else {
-        return -1;
-      }
+      if(a.data.range[0] < b.data.range[1]) return 1;
+      return -1;
     });
   }
 

@@ -1,0 +1,41 @@
+<form class="salvage-union sheet actor-sheet {{cssClass}}" autocomplete="off">
+  <section class="sheet-type {{actor.type}}">
+    <span class="type-name all-caps">{{actor.type}}</span>
+  </section>
+
+  <header class="sheet-header">
+    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64"/>
+    <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
+  </header>
+
+  <section class="body">
+    <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.profile"}}</span></h2>
+    <p>TBC</p>
+
+    <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
+    <p>TBC</p>
+
+    <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.equipment"}}</span></h2>
+    {{#if equipment}}
+      <div class="item-list">
+        {{#each equipment as |equip|}}
+          {{> "systems/salvage-union/templates/partials/item-card.hbs" equip}}
+        {{/each}}
+      </div>
+    {{else}}
+      <p>None</p>
+    {{/if}}
+
+    
+    <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.abilities"}}</span></h2>
+    {{#if abilities}}
+      <div class="item-list">
+        {{#each abilities as |ability|}}
+          {{> "systems/salvage-union/templates/partials/item-card.hbs" ability}}
+        {{/each}}
+      </div>
+    {{else}}
+      <p>None</p>
+    {{/if}}
+  </section>
+</form>

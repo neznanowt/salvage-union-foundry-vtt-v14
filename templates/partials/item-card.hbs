@@ -1,5 +1,11 @@
 <section class="item {{type}}" data-item-id="{{_id}}">
   <h2 class="title {{titleClass}}">
+    {{#if (gt data.ap 0)}}
+    <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
+      {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=data.ep}}
+    </span>
+    {{/if}}
+
     {{#if (gt data.ep 0)}}
     <span class="item-cost" title="{{localize "salvage-union.sheets.items.ep"}}">
       {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=data.ep}}

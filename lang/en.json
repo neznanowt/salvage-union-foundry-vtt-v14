@@ -58,7 +58,8 @@
           "stress": "Stress",
           "inventory-slots": "Inventory Slots",
           "equipment": "Equipment",
-          "abilities": "Abilities"
+          "abilities": "Abilities",
+          "ap-cost": "{cost}AP"
         }
       }
     },
