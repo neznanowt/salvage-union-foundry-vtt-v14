@@ -21,11 +21,11 @@ Hooks.once("init", function(){
 
   // Handlebar helpers
   Handlebars.registerHelper("range", function(range) {
-    if(range[0] == range[1]){
-      return range[0];
-    }
-    else{
-      return ""+range[0]+"&ndash;"+range[1];
-    }
+    if(range[0] == range[1]) return range[0];
+    return ""+range[0]+"&ndash;"+range[1];
+  });
+
+  Handlebars.registerHelper("tr_path", function(path, key){
+    return path+"."+key;
   });
 });

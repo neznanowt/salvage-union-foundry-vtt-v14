@@ -8,6 +8,16 @@
     "sheets": {
       "name": "Name",
       "description": "Description",
+      "type": {
+        "pilot": "Pilot",
+        "mech": "Mech",
+        "equipment": "Equipment",
+        "ability": "Ability",
+        "chassis": "Chassis",
+        "module": "Module",
+        "system": "System",
+        "salvage": "Salvage"
+      },
       "items": {
         "table-id": "Rollable Table ID",
         "edit-rollable-table": "Edit this Roll Table",

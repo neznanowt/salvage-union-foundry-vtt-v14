@@ -71,6 +71,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         break;
 
       case "pilot":
+        context.equipment = filter_items(context.data.items, "equipment");
+        context.abilities = filter_items(context.data.items, "ability");
         break;
 
       default:
