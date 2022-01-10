@@ -9,11 +9,64 @@
   </header>
 
   <section class="body">
-    <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.profile"}}</span></h2>
-    <p>TBC</p>
+    <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.profile"}}</span></h2>
+    <table>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.actor.pilot.callsign"}}:</strong></td>
+        <td><input type="text" name="data.callsign" value="{{data.data.callsign}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.callsign"}}" /></td>
+      </tr>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.actor.pilot.background"}}:</strong></td>
+        <td><input type="text" name="data.background" value="{{data.data.background}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.background"}}" /></td>
+      </tr>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.actor.pilot.ideal"}}:</strong></td>
+        <td><input type="text" name="data.ideal" value="{{data.data.ideal}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.ideal"}}" /></td>
+      </tr>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.actor.pilot.flaw"}}:</strong></td>
+        <td><input type="text" name="data.flaw" value="{{data.data.flaw}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.flaw"}}" /></td>
+      </tr>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.actor.pilot.keepsake"}}:</strong></td>
+        <td><input type="text" name="data.keepsake" value="{{data.data.keepsake}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.keepsake"}}" /></td>
+      </tr>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.actor.pilot.motto"}}:</strong></td>
+        <td><input type="text" name="data.motto" value="{{data.data.motto}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.motto"}}" /></td>
+      </tr>
+    </table>
 
     <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
-    <p>TBC</p>
+    <table>
+      <tr>
+        <td><h3>{{localize "salvage-union.sheets.actor.actor.health"}}</h3></td>
+        <td>
+          <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" />
+        </td>
+        <td>
+          <input type="number" name="data.hp.max" value="{{data.data.hp.max}}" />
+        </td>
+      </tr>
+      <tr>
+        <td><h3>{{localize "salvage-union.sheets.actor.actor.ability-pts"}}</h3></td>
+        <td>
+          <input type="number" name="data.ability-points.value" value="{{data.data.ability-points.value}}" />
+        </td>
+        <td>
+          <input type="number" name="data.ability-points.max" value="{{data.data.ability-points.max}}" />
+        </td>
+      </tr>
+      <tr>
+        <td><h3>{{localize "salvage-union.sheets.actor.actor.stress"}}</h3></td>
+        <td>
+          <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" />
+        </td>
+        <td>
+          <input type="number" name="data.stress.max" value="{{data.data.stress.max}}" />
+        </td>
+      </tr>
+    </table>
 
     <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.equipment"}}</span></h2>
     {{#if equipment}}

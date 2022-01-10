@@ -11,7 +11,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const items = Array.isArray(itemData) ? itemData : [ itemData ];
 
     for (const item of items) {
-      if(item.data["actor-type"] == this.actor.type){
+      if(item.data["actor-type"] == this.actor.type || item.data["actor-type"] == "all"){
         return await super._onDropItemCreate(itemData);
       } else {
         let message = game.i18n.format("salvage-union.notifications.drop-item-rejected", { item: item.type, actor: this.actor.type })
@@ -19,7 +19,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         return null;
       }
     }
-}
+  }
 
   itemContextMenu = [
     {
@@ -77,10 +77,13 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
       case "pilot":
         let equipment = filter_items(context.data.items, "equipment");
+        let inventorySlots = 0;
         equipment.forEach(equip => {
           equip.results = this.fetchTableResults(equip);
+          inventorySlots += 1;
         });
         context.equipment = equipment;
+        context.inventorySlots = inventorySlots;
 
         let abilities = filter_items(context.data.items, "ability");
         abilities.forEach(ability => {
