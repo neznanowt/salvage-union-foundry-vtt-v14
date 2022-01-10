@@ -48,7 +48,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     switch (context.data.type) {
       case "mech":
         let chassis = filter_items(context.data.items, "chassis")[0];
-        chassis.results = this.fetchTableResults(chassis);
+        if(chassis) chassis.results = this.fetchTableResults(chassis);
         context.chassis = chassis;
 
         let modules = filter_items(context.data.items, "module");
@@ -76,8 +76,18 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         break;
 
       case "pilot":
-        context.equipment = filter_items(context.data.items, "equipment");
-        context.abilities = filter_items(context.data.items, "ability");
+        let equipment = filter_items(context.data.items, "equipment");
+        equipment.forEach(equip => {
+          equip.results = this.fetchTableResults(equip);
+        });
+        context.equipment = equipment;
+
+        let abilities = filter_items(context.data.items, "ability");
+        abilities.forEach(ability => {
+          ability.results = this.fetchTableResults(ability);
+        });
+        context.abilities = abilities;
+
         context.data.data.health = {
           value: context.data.data.hp.value,
           max: context.data.data.hp.max
@@ -100,8 +110,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     super.activateListeners(html);
   }
 
-  fetchTableResults(system){
-    let table = Helpers.fetchTableById(system.data.table_id);
+  fetchTableResults(item){
+    if(!item) return [];
+    let table = Helpers.fetchTableById(item.data.table_id);
     if(!table) return [];
     return table.data.results.contents.sort((a,b) => {
       if(a.data.range[0] < b.data.range[1]) return 1;
