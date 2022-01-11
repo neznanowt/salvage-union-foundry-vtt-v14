@@ -9,21 +9,19 @@ export async function RollTableById(tableId){
   let result;
   let table = Helpers.fetchTableById(tableId);
   if(table){
-    let roll = await table.roll();
-    if(game.dice3d) await game.dice3d.showForRoll(roll.roll);
     // TODO: Custom chat message
-    result = await table.draw(roll);
+    result = await table.draw();
+    if(game.dice3d) await game.dice3d.showForRoll(result.roll);
   }
   return result;
 }
 
 export async function RollItemTable(item){
-  let result;
   let tableId = item.data.table_id;
   let table = Helpers.fetchTableById(tableId);
 
   if(table){
-    result = await table.draw({displayChat: false});
+    let result = await table.draw({displayChat: false});
 
     // Setup the roll template
     const messageTemplate = "systems/salvage-union/templates/chat/item-table-roll.hbs";
@@ -47,5 +45,4 @@ export async function RollItemTable(item){
     if(game.dice3d) await game.dice3d.showForRoll(result.roll);
     return ChatMessage.create(chatData);
   }
-  return null;
 }

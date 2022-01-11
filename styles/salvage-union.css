@@ -45,15 +45,6 @@ ol.table-results li:nth-child(even) {
 button {
   font-family: "Roboto Bold";
 }
-.chat-message {
-  background: white;
-  overflow: hidden;
-}
-.chat-message .message-header {
-  margin: -8px -8px 8px;
-  padding: 8px;
-  background: #84C3DA;
-}
 .salvage-union {
   font-family: "Roboto Regular";
   background: white;
@@ -227,4 +218,16 @@ button {
   margin: 1rem 0;
   text-align: center;
   flex: none;
+}
+.chat-message {
+  background: white;
+  overflow: hidden;
+}
+.chat-message .message-header {
+  margin: -8px -8px 8px;
+  padding: 8px;
+  background: #84C3DA;
+}
+.chat-message .message-content .salvage-union h2 {
+  margin: 0;
 }
