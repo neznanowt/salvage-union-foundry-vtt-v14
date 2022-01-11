@@ -8,97 +8,100 @@
     <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
   </header>
 
-  <section class="body">
-    {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+  <section class="body row">
+    <section class="cell column">
+      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
-    {{#if chassis}}
-    {{> "systems/salvage-union/templates/partials/item-card.hbs" chassis titleClass="invert"}}
-    {{/if}}
+      <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
+      <table>
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.structure"}}</h3></td>
+          <td>
+            <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" />
+          </td>
+          <td>
+            <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" />
+          </td>
+        </tr>
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.energy-pts"}}</h3></td>
+          <td>
+            <input type="number" name="data.energy-points.value" value="{{data.data.energy-points.value}}" />
+          </td>
+          <td>
+            <input type="number" name="data.energy-points.max" value="{{data.data.energy-points.max}}" />
+          </td>
+        </tr>
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</h3></td>
+          <td>
+            <input type="number" name="data.heat.value" value="{{data.data.heat.value}}" />
+          </td>
+          <td>
+            <input type="number" name="data.heat.max" value="{{data.data.heat.max}}" />
+          </td>
+        </tr>
 
-    <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
-    <table>
-      <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.mech.structure"}}</h3></td>
-        <td>
-          <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" />
-        </td>
-        <td>
-          <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" />
-        </td>
-      </tr>
-      <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.mech.energy-pts"}}</h3></td>
-        <td>
-          <input type="number" name="data.energy-points.value" value="{{data.data.energy-points.value}}" />
-        </td>
-        <td>
-          <input type="number" name="data.energy-points.max" value="{{data.data.energy-points.max}}" />
-        </td>
-      </tr>
-      <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</h3></td>
-        <td>
-          <input type="number" name="data.heat.value" value="{{data.data.heat.value}}" />
-        </td>
-        <td>
-          <input type="number" name="data.heat.max" value="{{data.data.heat.max}}" />
-        </td>
-      </tr>
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.module-slots"}}</h3></td>
+          <td>
+            {{moduleSlots}}
+          </td>
+          <td>
+            <input type="number" name="data.module-slots" value="{{data.data.module-slots}}" />
+          </td>
+        </tr>
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.system-slots"}}</h3></td>
+          <td>
+            {{systemSlots}}
+          </td>
+          <td>
+            <input type="number" name="data.system-slots" value="{{data.data.system-slots}}" />
+          </td>
+        </tr>
 
-      <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.mech.module-slots"}}</h3></td>
-        <td>
-          {{moduleSlots}}
-        </td>
-        <td>
-          <input type="number" name="data.module-slots" value="{{data.data.module-slots}}" />
-        </td>
-      </tr>
-      <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.mech.system-slots"}}</h3></td>
-        <td>
-          {{systemSlots}}
-        </td>
-        <td>
-          <input type="number" name="data.system-slots" value="{{data.data.system-slots}}" />
-        </td>
-      </tr>
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.chassis-type"}}</h3></td>
+          <td colspan="2">
+            <select name="data.chassis">
+              {{#select data.data.chassis}}
+                {{#each config.chassisSizes as |name type|}}
+                  <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+              {{/select}}
+            </select>
+          </td>
+        </tr>
+      </table>
 
-      <tr>
-        <td><h3>{{localize "salvage-union.sheets.actor.mech.chassis-type"}}</h3></td>
-        <td>
-          <select name="data.chassis">
-            {{#select data.data.chassis}}
-              {{#each config.chassisSizes as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-              {{/each}}
-            {{/select}}
-          </select>
-        </td>
-      </tr>
-    </table>
+      {{#if chassis}}
+      {{> "systems/salvage-union/templates/partials/item-card.hbs" chassis titleClass="invert"}}
+      {{/if}}
+    </section>
 
-    <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
-    {{#if modules}}
-      <div class="item-list">
-        {{#each modules as |item|}}
-          {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
-        {{/each}}
-      </div>
-    {{else}}
-      <p>None</p>
-    {{/if}}
+    <section class="cell">
+      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
+      {{#if modules}}
+        <div class="item-list">
+          {{#each modules as |item|}}
+            {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
+          {{/each}}
+        </div>
+      {{else}}
+        <p>None</p>
+      {{/if}}
 
-    
-    <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
-    {{#if systems}}
-      <div class="item-list">
-        {{#each systems as |item|}}
-          {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
-        {{/each}}
-      </div>
-    {{else}}
-      <p>None</p>
-    {{/if}}
+      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
+      {{#if systems}}
+        <div class="item-list">
+          {{#each systems as |item|}}
+            {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
+          {{/each}}
+        </div>
+      {{else}}
+        <p>None</p>
+      {{/if}}
+    </section>
   </section>
 </form>

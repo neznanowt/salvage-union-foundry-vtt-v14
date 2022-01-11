@@ -8,6 +8,7 @@
   h1, h2, h3, h4{
     .font-black();
     border: none;
+    margin: 1rem 0;
   }
 
   strong{
@@ -20,14 +21,50 @@
     padding: 2px;
     display: inline-block;
   }
+  
+  .danger{ color: @rust; }
 
-  .all-caps{
-    text-transform: uppercase;
-  }
+  .all-caps{ text-transform: uppercase; }
 
   .center{ text-align: center; }
   .right{ text-align: right; }
   .pull-right { float: right; }
+
+  .item-cost{
+    background-image: url('images/ap-ep-bg.png');
+    background-position: center right;
+    background-repeat: no-repeat;
+    color: @bg-color;
+    padding: 0 0.5rem 0 0.1rem;
+  }
+
+  .item-slots{
+    border: 2px solid @text-color;
+    border-radius: 0.5rem;
+    display: inline-block;
+    width: 1.9rem;
+    text-align: center;
+  }
+
+  // Flex
+  .row{
+    display: flex;
+    flex: 0;
+    flex-direction: row;
+  }
+
+  .column{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .cell {
+    flex: 1;
+    margin-right: 0.5rem;
+
+    &.cell-2{ flex: 2 !important; }
+    &.cell-3{ flex: 3 !important; }
+  }
 }
 
 @import "./sheet.less";

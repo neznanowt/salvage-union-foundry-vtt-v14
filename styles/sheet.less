@@ -8,6 +8,14 @@
   margin: -8px;
   padding: 8px;
 
+  h3{
+    margin: 1rem 0 0;
+  }
+
+  p{
+    margin: 0 0 0.5rem;
+  }
+
   .sheet-type{
     flex: none;
     height: 2rem;
@@ -40,32 +48,6 @@
 
   header.sheet-header{
     flex: none;
-    
-    h1{
-      input{
-        border: 0;
-      }
-    }
-  }
-
-  h2, h3{
-    margin: 1rem 0;
-  }
-
-  .item-cost{
-    background-image: url('images/ap-ep-bg.png');
-    background-position: center right;
-    background-repeat: no-repeat;
-    color: @bg-color;
-    padding: 0 0.5rem 0 0.1rem;
-  }
-
-  .item-slots{
-    border: 2px solid @text-color;
-    border-radius: 0.5rem;
-    display: inline-block;
-    width: 1.9rem;
-    text-align: center;
   }
 
   ul.roll-table-results{
@@ -79,6 +61,10 @@
     .editor{
       height: 120px;
     }
+  }
+
+  input, select, textarea{
+    border: 2px solid @text-color;
   }
 }
 

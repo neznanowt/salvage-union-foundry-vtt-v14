@@ -67,7 +67,7 @@
       "pilot-item": {
         "ap": 0,
         "actor-type": "pilot",
-        "inventory-slot": false
+        "inventorySlot": false
       },
       "mech-item":{
         "ep": 0,
@@ -78,7 +78,8 @@
       }
     },
     "equipment": {
-      "templates": ["pilot-item", "has-description", "rollable"]
+      "templates": ["pilot-item", "has-description", "rollable"],
+      "inventorySlot": true
     },
     "ability": {
       "templates": ["pilot-item", "has-description", "rollable"]
@@ -94,7 +95,7 @@
     },
     "salvage": {
       "templates": ["has-description"],
-      "tier": 1,
+      "tech-level": "tech-1",
       "actor-type": "all"
     }
   }

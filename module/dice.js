@@ -16,3 +16,36 @@ export async function RollTableById(tableId){
   }
   return result;
 }
+
+export async function RollItemTable(item){
+  let result;
+  let tableId = item.data.table_id;
+  let table = Helpers.fetchTableById(tableId);
+
+  if(table){
+    result = await table.draw({displayChat: false});
+
+    // Setup the roll template
+    const messageTemplate = "systems/salvage-union/templates/chat/item-table-roll.hbs";
+    let templateContext = {
+      name: item.name,
+      result: result.results[0],
+      data: item.data,
+      roll: result.roll
+    }
+
+    // Setup the chat message
+    let chatData = {
+      user: game.user._id,
+      speaker: ChatMessage.getSpeaker(),
+      roll: result.roll,
+      content: await renderTemplate(messageTemplate, templateContext),
+      sound: CONFIG.sounds.dice,
+      type: CONST.CHAT_MESSAGE_TYPES.OTHER
+    };
+
+    if(game.dice3d) await game.dice3d.showForRoll(result.roll);
+    return ChatMessage.create(chatData);
+  }
+  return null;
+}

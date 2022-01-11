@@ -45,6 +45,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const context = super.getData();
     context.config = CONFIG.salvage;
 
+    let salvage = filter_items(context.data.items, "salvage");
+    context.salvage = salvage;
+
     switch (context.data.type) {
       case "mech":
         let chassis = filter_items(context.data.items, "chassis")[0];
@@ -68,33 +71,43 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         });
         context.systems = systems;
         context.systemSlots = systemSlots;
-
-        context.data.data.health = {
-          value: context.data.data.sp.value,
-          max: context.data.data.sp.max
-        }
         break;
 
       case "pilot":
         let equipment = filter_items(context.data.items, "equipment");
         let inventorySlots = 0;
+        let inventory = [];
         equipment.forEach(equip => {
           equip.results = this.fetchTableResults(equip);
-          inventorySlots += 1;
+          if(equip.data.inventorySlot){
+            inventory.push(equip);
+            inventorySlots += 1;
+          }
         });
         context.equipment = equipment;
-        context.inventorySlots = inventorySlots;
 
         let abilities = filter_items(context.data.items, "ability");
         abilities.forEach(ability => {
           ability.results = this.fetchTableResults(ability);
+          if(ability.data.inventorySlot){
+            inventory.push(ability);
+            inventorySlots += 1;
+          }
         });
         context.abilities = abilities;
 
-        context.data.data.health = {
-          value: context.data.data.hp.value,
-          max: context.data.data.hp.max
+        salvage.forEach(item => {
+          inventory.push(item);
+          inventory.push(item);
+          inventorySlots += 2;
+        });
+
+        while(inventory.length < 6){
+          inventory.push(undefined);
         }
+        context.inventory = inventory;
+        context.inventorySlots = inventorySlots;
+
         break;
 
       default:
@@ -106,7 +119,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   }
 
   activateListeners(html){
-    html.find('.rollable-table-roll').click(this._rollOnTable.bind(this));
+    html.find('.rollable-table-roll').click(this._rollItemTable.bind(this));
 
     new ContextMenu(html, ".item-context-menu", this.itemContextMenu);
 
@@ -129,8 +142,16 @@ export default class SalvageUnionActorSheet extends ActorSheet {
    */
   _rollOnTable(event){
     event.preventDefault();
-    let element = event.currentTarget;
-    let table_id = element.dataset.tableId;
-    Dice.RollTableById(table_id);
+    const tableId = event.currentTarget.dataset.tableId;
+    Dice.RollTableById(tableId);
+  }
+
+  _rollItemTable(event){
+    event.preventDefault();
+    const itemId = event.currentTarget.dataset.itemId;
+    const item = this.actor.items.contents.filter(item => {
+      return item.id == itemId;
+    })[0];
+    Dice.RollItemTable(item.data);
   }
 };

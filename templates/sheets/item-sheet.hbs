@@ -14,16 +14,39 @@
       {{#if (eq data.data.actor-type "mech")}}
       <tr>
         <td><strong>{{localize "salvage-union.sheets.items.slots"}}</strong></td>
-        <td><input type="number" name="data.slots" value="{{ item.data.data.slots }}"></td>
+        <td><input type="number" name="data.slots" value="{{item.data.data.slots}}"></td>
       </tr>
       <tr>
         <td><strong>{{localize "salvage-union.sheets.items.ep"}}</strong></td>
-        <td><input type="number" name="data.ep" value="{{ item.data.data.ep }}"></td>
+        <td><input type="number" name="data.ep" value="{{item.data.data.ep}}"></td>
+      </tr>
+      <tr>
+        <td><strong>Cargo capacity</strong></td>
+        <td><input type="number" name="data.cargo" value="{{item.data.data.cargo}}" /></td>
       </tr>
       {{/if}}
       {{#if (eq data.data.actor-type "pilot")}}
+      <tr>
         <td><strong>{{localize "salvage-union.sheets.items.ap"}}</strong></td>
         <td><input type="number" name="data.ap" value="{{ item.data.data.ap }}"></td>
+      </tr>
+      <tr>
+        <td><strong>{{localize "salvage-union.sheets.items.inventory"}}</strong></td>
+        <td><input type="checkbox" name="data.inventorySlot" {{checked data.data.inventorySlot}} /></td>
+      </tr>
+      {{/if}}
+      {{#if (eq data.type "salvage")}}
+      <tr>
+        <td><strong>{{localize "salvage-union.salvage.tech-level"}}</strong></td>
+        <td>
+          <select name="data.tech-level">
+            {{#select data.data.tech-level}}
+              {{#each config.techLevels as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+              {{/each}}
+            {{/select}}
+          </select>
+        </td>
       </tr>
       {{/if}}
     </table>

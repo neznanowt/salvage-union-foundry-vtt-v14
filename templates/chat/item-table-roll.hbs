@@ -1,0 +1,33 @@
+<div class="salvage-union">
+  <section class="item {{type}}" data-item-id="{{_id}}">
+    <h2 class="title {{titleClass}}">
+      {{#if (gt data.ap 0)}}
+      <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
+        {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=data.ap}}
+      </span>
+      {{/if}}
+
+      {{#if (gt data.ep 0)}}
+      <span class="item-cost" title="{{localize "salvage-union.sheets.items.ep"}}">
+        {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=data.ep}}
+      </span>
+      {{/if}}
+
+      <span class="item-context-menu">{{name}}</span>
+    </h2>
+
+    {{{data.description}}}
+
+    <p class="center">
+      <span class="invert all-caps">
+        <strong>{{localize "salvage-union.chat.roll-result" roll=roll.total }}</strong>
+      </span>
+    </p>
+
+    <p>
+      <strong>{{{range result.data.range}}}:</strong>
+      {{result.data.text}}
+    </p>
+
+  </section>
+</div>

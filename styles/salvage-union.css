@@ -27,14 +27,14 @@
   font-family: "Roboto Bold";
 }
 .window-app .window-header {
-  color: #111;
+  color: black;
   background-color: #84C3DA;
   border-radius: 5px 5px 0 0;
   font-family: 'Roboto Bold';
   border-bottom: 1px solid #B0B0B0;
 }
 .window-app .window-content {
-  background: #F9F9F9;
+  background: white;
 }
 .window-app .window-content header h1 {
   font-family: "Roboto Black";
@@ -45,9 +45,18 @@ ol.table-results li:nth-child(even) {
 button {
   font-family: "Roboto Bold";
 }
+.chat-message {
+  background: white;
+  overflow: hidden;
+}
+.chat-message .message-header {
+  margin: -8px -8px 8px;
+  padding: 8px;
+  background: #84C3DA;
+}
 .salvage-union {
   font-family: "Roboto Regular";
-  background: #F9F9F9;
+  background: white;
 }
 .salvage-union h1,
 .salvage-union h2,
@@ -55,15 +64,19 @@ button {
 .salvage-union h4 {
   font-family: "Roboto Black";
   border: none;
+  margin: 1rem 0;
 }
 .salvage-union strong {
   font-family: "Roboto Bold";
 }
 .salvage-union .invert {
-  background: #111;
-  color: #F9F9F9;
+  background: black;
+  color: white;
   padding: 2px;
   display: inline-block;
+}
+.salvage-union .danger {
+  color: #A64735;
 }
 .salvage-union .all-caps {
   text-transform: uppercase;
@@ -77,11 +90,51 @@ button {
 .salvage-union .pull-right {
   float: right;
 }
+.salvage-union .item-cost {
+  background-image: url('images/ap-ep-bg.png');
+  background-position: center right;
+  background-repeat: no-repeat;
+  color: white;
+  padding: 0 0.5rem 0 0.1rem;
+}
+.salvage-union .item-slots {
+  border: 2px solid black;
+  border-radius: 0.5rem;
+  display: inline-block;
+  width: 1.9rem;
+  text-align: center;
+}
+.salvage-union .row {
+  display: flex;
+  flex: 0;
+  flex-direction: row;
+}
+.salvage-union .column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.salvage-union .cell {
+  flex: 1;
+  margin-right: 0.5rem;
+}
+.salvage-union .cell.cell-2 {
+  flex: 2 !important;
+}
+.salvage-union .cell.cell-3 {
+  flex: 3 !important;
+}
 .salvage-union.sheet {
-  color: #111;
-  background: #F9F9F9;
+  color: black;
+  background: white;
   margin: -8px;
   padding: 8px;
+}
+.salvage-union.sheet h3 {
+  margin: 1rem 0 0;
+}
+.salvage-union.sheet p {
+  margin: 0 0 0.5rem;
 }
 .salvage-union.sheet .sheet-type {
   flex: none;
@@ -92,7 +145,7 @@ button {
 }
 .salvage-union.sheet .sheet-type .type-name {
   font-family: "Roboto Black";
-  background: #F9F9F9;
+  background: white;
   position: absolute;
   top: 1rem;
   left: 0.5rem;
@@ -150,27 +203,6 @@ button {
 .salvage-union.sheet header.sheet-header {
   flex: none;
 }
-.salvage-union.sheet header.sheet-header h1 input {
-  border: 0;
-}
-.salvage-union.sheet h2,
-.salvage-union.sheet h3 {
-  margin: 1rem 0;
-}
-.salvage-union.sheet .item-cost {
-  background-image: url('images/ap-ep-bg.png');
-  background-position: center right;
-  background-repeat: no-repeat;
-  color: #F9F9F9;
-  padding: 0 0.5rem 0 0.1rem;
-}
-.salvage-union.sheet .item-slots {
-  border: 2px solid #111;
-  border-radius: 0.5rem;
-  display: inline-block;
-  width: 1.9rem;
-  text-align: center;
-}
 .salvage-union.sheet ul.roll-table-results {
   list-style-type: none;
   padding: 0;
@@ -181,6 +213,11 @@ button {
 }
 .salvage-union.sheet .description .editor {
   height: 120px;
+}
+.salvage-union.sheet input,
+.salvage-union.sheet select,
+.salvage-union.sheet textarea {
+  border: 2px solid black;
 }
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
   border: 1px solid #F47853;

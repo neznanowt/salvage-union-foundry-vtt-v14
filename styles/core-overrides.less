@@ -2,14 +2,6 @@
 
 @import "./config.less";
 
-// input,textarea,select{
-//   background: none !important;
-// }
-
-// a:hover{
-//   text-shadow: 0 0 8px @neon;
-// }
-
 .window-app{
 	overflow: hidden;
   .font-regular();
@@ -43,4 +35,15 @@ ol.table-results li:nth-child(even) {
 
 button{
   .font-bold();
+}
+
+.chat-message{
+  background: @bg-color;
+  overflow: hidden;
+
+  .message-header{
+    margin: -8px -8px 8px;
+    padding: 8px;
+    background: @sky;
+  }
 }

@@ -26,7 +26,8 @@
         "drop-rollable-table": "Drop a Roll Table (optional)",
         "slots": "Slot Size",
         "ep": "Energy Point Cost",
-        "ap": "Action Point Cost"
+        "ap": "Action Point Cost",
+        "inventory": "Uses inventory slot?"
       },
       "actor": {
         "mech": {
@@ -66,6 +67,16 @@
     },
     "notifications": {
       "drop-item-rejected": "Item '{item}' is not permitted on Actor '{actor}'"
+    },
+    "chat": {
+      "roll-result": "Your roll: {roll}"
+    },
+    "salvage": {
+      "tech-level": "Tech Level",
+      "tech-1": "Tech 1",
+      "tech-2": "Tech 2",
+      "tech-3": "Tech 3",
+      "exotic": "Exotic"
     }
   }
 }

@@ -19,13 +19,19 @@
     {{/if}}
 
     <span class="item-context-menu" data-item-id="{{_id}}">{{name}}</span>
+
+    {{#if data.tech-level}}
+    <small class="invert">{{localize (tr_path "salvage-union.salvage" data.tech-level)}}</small>
+    {{/if}}
   </h2>
 
+  {{#unless hideDescription}}
   {{{data.description}}}
+  {{/unless}}
 
   {{#if data.table_id}}
   <p class="center">
-    <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}">
+    <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}" data-item-id="{{_id}}">
       <strong>{{localize "salvage-union.common.roll"}}</strong>
     </a>
   </p>
