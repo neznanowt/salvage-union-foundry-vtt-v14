@@ -1,6 +1,16 @@
 # Salvage Union
 A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/projects/leyline-press/salvage-union) by [Leyline Press](https://leyline.press/).
 
-This System is based on the [Salvage Union Beta Quickstart](https://leyline.press/products/salvage-union-beta-quickstart-digital-edition-pdf), and is subject to change in the final version.
+## Installation
+1. Go to the Game Systems tab of the Foundry Configuration and Setup menu.
+2. Click Install System.
+3. In the Manifest URL box at the bottom of the Install System dialog, paste the following URL: `https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/raw/main/system.json`
+4. Click the Install button.
+
+## Usage
+Usage instructions can be found on the [project wiki](https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/wikis/home) (still a work in progress).
+
+## Disclaimer
+This System is based on the [Salvage Union Beta Quickstart](https://leyline.press/products/salvage-union-beta-quickstart-digital-edition-pdf), and may be subject to change in the final version.
 
 This project is not endorsed by or affiliated with Leyline Press, and is for personal use only.
