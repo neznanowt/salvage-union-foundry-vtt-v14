@@ -35,7 +35,7 @@ export function fetchTableById(tableId) {
  * Fetch the possible results from the RollTable
  * associated with an Item.
  * @param {SalvageUnionItem} item The item
- * @returns
+ * @returns The results sorted by range
  */
 export function fetchTableResults(table){
   return table.data.results.contents.sort((a,b) => {

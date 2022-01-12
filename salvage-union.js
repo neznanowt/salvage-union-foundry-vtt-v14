@@ -30,4 +30,9 @@ Hooks.once("init", function(){
   Handlebars.registerHelper("tr_path", function(path, key){
     return path+"."+key;
   });
+
+  Handlebars.registerHelper("addInlineCosts", function(description){
+    const cost_regex = /{cost=(\d+[EA]P)}/g; // e.g. {cost=3EP}
+    return description.replace(cost_regex, '<span class="item-cost">$1</span>');
+  });
 });

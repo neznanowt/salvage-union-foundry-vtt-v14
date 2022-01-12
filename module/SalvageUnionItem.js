@@ -3,6 +3,10 @@ import * as Helpers from "./helpers.js";
 export default class SalvageUnionItem extends Item {
   chatTemplate = "systems/salvage-union/templates/chat/item.hbs";
 
+  /**
+   * Look up an item's details and send it to the chat
+   * @returns Promise
+   */
   async toChat(){
     let chatData = {
       user: game.user._id,
