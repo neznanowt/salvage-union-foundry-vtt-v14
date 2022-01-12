@@ -1,2 +1,28 @@
+import * as Helpers from "./helpers.js";
+
 export default class SalvageUnionItem extends Item {
+  chatTemplate = "systems/salvage-union/templates/chat/item.hbs";
+
+  async toChat(){
+    let chatData = {
+      user: game.user._id,
+      speaker: ChatMessage.getSpeaker()
+    };
+
+    let owner_id = (this.actor != undefined ? this.actor.id : null)
+
+    if(this.data.data.table_id){
+      const table = Helpers.fetchTableById(this.data.data.table_id);
+      this.data.results = Helpers.fetchTableResults(table);
+    }
+
+    let cardData = {
+      ...this.data,
+      owner: owner_id
+    }
+    
+    chatData.content = await renderTemplate(this.chatTemplate, cardData);
+    chatData.roll = true;
+    return ChatMessage.create(chatData);
+  }
 }

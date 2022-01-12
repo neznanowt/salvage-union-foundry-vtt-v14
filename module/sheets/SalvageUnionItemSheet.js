@@ -13,13 +13,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     let results;
     try {
       table = Helpers.fetchTableById(context.data.data.table_id);
-      results = table.results.contents.sort((a,b) => {
-        if(a.data.range[0] < b.data.range[1]){
-          return 1
-        } else {
-          return -1;
-        }
-      });
+      results = Helpers.fetchTableResults(table);
     } catch (error) {
       console.log(error);
     }

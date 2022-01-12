@@ -5,7 +5,7 @@
  * @param {Boolean} [sort] Whether the collection should be sorted (default false)
  * @returns The filtered, sorted list
  */
- export function filter_items(collection, type, sort = false) {
+ export function filter_items(collection, type, sort=false) {
   var items = collection.filter((element) => {
     return element.type == type;
   });
@@ -29,4 +29,17 @@ export function fetchTableById(tableId) {
   return game.tables.contents.filter(table => {
     return table.id == tableId;
   })[0];
+}
+
+/**
+ * Fetch the possible results from the RollTable
+ * associated with an Item.
+ * @param {SalvageUnionItem} item The item
+ * @returns
+ */
+export function fetchTableResults(table){
+  return table.data.results.contents.sort((a,b) => {
+    if(a.data.range[0] < b.data.range[1]) return 1;
+    return -1;
+  });
 }

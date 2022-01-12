@@ -26,6 +26,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     }
   }
 
+  /**
+   * Context menu for editing and deleting items from the sheet
+   */
   itemContextMenu = [
     {
       name: game.i18n.localize("salvage-union.common.edit"),
@@ -50,24 +53,24 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const context = super.getData();
     context.config = CONFIG.salvage;
 
+    // Fetch all the salvage
     let salvage = filter_items(context.data.items, "salvage");
     context.salvage = salvage;
 
+    // Common inventory format
     const inventory = {
       capacity: 0,
       used: 0,
       items: []
     }
 
+    // Common item categories
     let modules, systems, abilities;
 
-    // TODO: DRY this up as much as possible
     switch (context.data.type) {
       case "mech":
         let chassis = filter_items(context.data.items, "chassis")[0];
-        if(chassis){
-          chassis.results = this.fetchTableResults(chassis);
-        }
+        if(chassis) chassis.results = this.fetchTableResults(chassis);
         context.chassis = chassis;
 
         modules = filter_items(context.data.items, "module");
@@ -118,6 +121,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         });
         context.abilities = abilities;
 
+        // TODO: find a cleaner way of handling this stuff
         salvage.forEach(item => {
           inventory.items.push(item.name);
           inventory.items.push(item.name);
@@ -157,12 +161,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         break;
     }
 
+    // Pad out the inventory with empty items, until we hit capacity
     while(inventory.items.length < inventory.capacity){
       inventory.items.push(undefined);
     }
     context.inventory = inventory;
-
-    console.log(context);
 
     return context;
   }
@@ -174,6 +177,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         new ContextMenu(html, ".item-context-menu", this.itemContextMenu);
       }
     }
+    html.find('.sendToChat').click(this._sendItemToChat.bind(this));
 
     super.activateListeners(html);
   }
@@ -188,20 +192,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     if(!item) return [];
     let table = Helpers.fetchTableById(item.data.table_id);
     if(!table) return [];
-    return table.data.results.contents.sort((a,b) => {
-      if(a.data.range[0] < b.data.range[1]) return 1;
-      return -1;
-    });
-  }
-
-  /**
-   * Roll on a table when a button is clicked
-   * @param {Event} event The triggering event
-   */
-  _rollOnTable(event){
-    event.preventDefault();
-    const tableId = event.currentTarget.dataset.tableId;
-    Dice.RollTableById(tableId);
+    return Helpers.fetchTableResults(table);
   }
 
   /**
@@ -212,5 +203,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     event.preventDefault();
     const item = this.actor.items.get(event.currentTarget.dataset.itemId);
     Dice.RollItemTable(item.data);
+  }
+
+  _sendItemToChat(event){
+    event.preventDefault();
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
+    item.toChat();
   }
 };
