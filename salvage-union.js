@@ -12,9 +12,11 @@ Hooks.once("init", function(){
 
   // Item sheets
   Items.registerSheet("salvage-union", SalvageUnionItemSheet, { makeDefault: true });
+  Items.unregisterSheet("core", ItemSheet);
 
   // Actor sheets
   Actors.registerSheet("salvage-union", SalvageUnionActorSheet, { makeDefault: true });
+  Actors.unregisterSheet("core", ActorSheet);
 
   // Preload templates
   preloadHandlebarsTemplates();

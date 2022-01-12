@@ -9,6 +9,10 @@
     .font-black();
     border: none;
     margin: 1rem 0;
+
+    &.no-margin{
+      margin: 0 !important;
+    }
   }
 
   strong{
@@ -60,10 +64,35 @@
   }
   .cell {
     flex: 1;
-    margin-right: 0.5rem;
+    margin-right: 1rem;
+
+    &:last-child{
+      margin-right: 0;
+    }
 
     &.cell-2{ flex: 2 !important; }
     &.cell-3{ flex: 3 !important; }
+  }
+
+  ol.inventory {
+    counter-reset:item;
+   
+    &>li {
+      margin:0;
+      padding:0;
+      text-indent:-2em;
+      list-style-type:none;
+      counter-increment:item;
+    
+      &:before {
+        display:inline-block;
+        width:1.5em;
+        padding-right:0.3em;
+        font-weight:bold;
+        text-align:right;
+        content:counter(item) ".";
+      }
+    }
   }
 }
 

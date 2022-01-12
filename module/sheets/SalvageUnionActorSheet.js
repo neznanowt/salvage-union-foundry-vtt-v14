@@ -50,8 +50,14 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     switch (context.data.type) {
       case "mech":
+        let cargo = []
+        let cargoSlots = 0;
+
         let chassis = filter_items(context.data.items, "chassis")[0];
-        if(chassis) chassis.results = this.fetchTableResults(chassis);
+        if(chassis){
+          chassis.results = this.fetchTableResults(chassis);
+          cargoSlots += chassis.data.cargo;
+        }
         context.chassis = chassis;
 
         let modules = filter_items(context.data.items, "module");
@@ -59,6 +65,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         modules.forEach(module => {
           module.results = this.fetchTableResults(module);
           moduleSlots += module.data.slots;
+          cargoSlots += module.data.cargo;
         });
         context.modules = modules;
         context.moduleSlots = moduleSlots;
@@ -68,9 +75,22 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         systems.forEach(system => {
           system.results = this.fetchTableResults(system);
           systemSlots += system.data.slots;
+          cargoSlots += system.data.cargo;
         });
         context.systems = systems;
         context.systemSlots = systemSlots;
+
+        context.cargoSlots = cargoSlots;
+        let cargoCount = 0;
+        salvage.forEach(item => {
+          cargo.push(item);
+          cargoCount += 1;
+        });
+        while(cargo.length < cargoSlots){
+          cargo.push(undefined);
+        }
+        context.cargo = cargo;
+        context.cargoCount = cargoCount;
         break;
 
       case "pilot":
@@ -119,9 +139,13 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   }
 
   activateListeners(html){
-    html.find('.rollable-table-roll').click(this._rollItemTable.bind(this));
+    if(this.isEditable){
+      if(this.actor.isOwner){
+        html.find('.rollable-table-roll').click(this._rollItemTable.bind(this));
 
-    new ContextMenu(html, ".item-context-menu", this.itemContextMenu);
+        new ContextMenu(html, ".item-context-menu", this.itemContextMenu);
+      }
+    }
 
     super.activateListeners(html);
   }

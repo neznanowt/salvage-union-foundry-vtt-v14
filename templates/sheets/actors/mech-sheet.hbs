@@ -78,6 +78,25 @@
       {{#if chassis}}
       {{> "systems/salvage-union/templates/partials/item-card.hbs" chassis titleClass="invert"}}
       {{/if}}
+
+      {{#if (or (gt cargoSlots 0) cargo)}}
+      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.cargo"}}</span></h2>
+      <h3>{{#if (gt cargoCount cargoSlots)}}danger{{/if}}
+        {{localize "salvage-union.sheets.actor.mech.cargo-usage" count=cargoCount max=cargoSlots}}
+      </h3>
+      <ol class="inventory">
+      {{#each cargo as |slot|}}
+        <li>{{#if slot.name}}{{slot.name}}{{else}}&mdash;{{/if}}</li>
+      {{/each}}
+      </ol>
+      {{/if}}
+
+      {{#if salvage}}
+      <h2><span class="invert">Salvage</span></h2>
+      {{#each salvage as |item|}}
+      {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
+      {{/each}}
+      {{/if}}
     </section>
 
     <section class="cell equipment">

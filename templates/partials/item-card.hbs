@@ -30,11 +30,13 @@
   {{/unless}}
 
   {{#if data.table_id}}
+
   <p class="center">
     <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}" data-item-id="{{_id}}">
       <strong>{{localize "salvage-union.common.roll"}}</strong>
     </a>
   </p>
+
   <ul>
     {{#each results as |result|}}
     <li>

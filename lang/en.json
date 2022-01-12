@@ -44,7 +44,8 @@
           "ep-cost": "{cost}EP",
           "light": "Light",
           "medium": "Medium",
-          "heavy": "Heavy"
+          "heavy": "Heavy",
+          "cargo-usage": "Using {count} of {max} cargo slots"
         },
         "pilot": {
           "profile": "Profile",
@@ -61,7 +62,8 @@
           "inventory-slots": "Inventory Slots",
           "equipment": "Equipment",
           "abilities": "Abilities",
-          "ap-cost": "{cost}AP"
+          "ap-cost": "{cost}AP",
+          "inventory-usage": "Using {count} of {max} inventory slots"
         }
       }
     },

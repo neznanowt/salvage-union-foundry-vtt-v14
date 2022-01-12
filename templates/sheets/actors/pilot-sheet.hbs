@@ -69,13 +69,14 @@
         </tr>
       </table>
 
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.inventory-slots"}}</span></h2>
-      <p class="{{#if (gt inventorySlots 6)}}danger{{/if}}"><strong>Used: {{inventorySlots}}/6</strong></p>
-      <ol>
+      <h2 class="no-margin"><span class="invert">{{localize "salvage-union.sheets.actor.pilot.inventory-slots"}}</span></h2>
+      <h3 class="no-margin{{#if (gt inventorySlots 6)}} danger{{/if}}">
+      
+        {{localize "salvage-union.sheets.actor.pilot.inventory-usage" count=inventorySlots max=6}}
+      </h3>
+      <ol class="inventory">
         {{#each inventory as |item|}}
-        <li>
-          {{item.name}}
-        </li>
+        <li>{{#if item.name}}{{item.name}}{{else}}&mdash;{{/if}}</li>
         {{/each}}
       </ol>
 
