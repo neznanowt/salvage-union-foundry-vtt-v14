@@ -5,7 +5,7 @@ import SalvageUnionActorSheet from "./module/sheets/SalvageUnionActorSheet.js";
 import preloadHandlebarsTemplates from "./module/preload.js";
 
 Hooks.once("init", function(){
-  console.log("salvage-union | Initialising Salvage Union system...");
+  console.log("salvage-union | Initialising Salvage Union (Unofficial) system...");
 
   CONFIG.salvage = salvage;
   CONFIG.Item.documentClass = SalvageUnionItem;

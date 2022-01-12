@@ -55,6 +55,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     let modules, systems, abilities;
 
+    // TODO: DRY this up as much as possible
     switch (context.data.type) {
       case "mech":
         let cargo = []
@@ -168,8 +169,6 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       default:
         break;
     }
-
-    console.log(context);
     return context;
   }
 

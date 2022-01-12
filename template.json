@@ -6,19 +6,31 @@
       "npc",
       "npc-mech"
     ],
-    "templates": {},
+    "templates": {
+      "has_hp": {
+        "hp": {
+          "value": 10,
+          "max": 10
+        }
+      },
+      "has_sp":{
+        "sp": {
+          "value": 10,
+          "max": 10
+        }
+      },
+      "has_description": {
+        "description": ""
+      }
+    },
     "pilot": {
-      "templates": [],
+      "templates": ["has_hp"],
       "callsign": "",
       "background": "",
       "ideal": "",
       "flaw": "",
       "keepsake": "",
       "motto": "",
-      "hp": {
-        "value": 10,
-        "max": 10
-      },
       "ability-points": {
         "value": 5,
         "max": 5
@@ -29,13 +41,8 @@
       }
     },
     "mech": {
-      "templates": [],
-      "description": "",
+      "templates": ["has_sp", "has_description"],
       "chassis": "medium",
-      "sp": {
-        "value": 10,
-        "max": 10
-      },
       "energy-points": {
         "value": 10,
         "max": 10
@@ -47,12 +54,12 @@
       "system-slots": 0,
       "module-slots": 0
     },
+    "npc": {
+      "templates": ["has_hp", "has_description"]
+    },
     "npc-mech": {
-      "description": "",
-      "sp": {
-        "value": 6,
-        "max": 6
-      }
+      "templates": ["has_sp", "has_description"],
+      "chassis": "medium"
     }
   },
   "Item": {
@@ -93,7 +100,7 @@
       "templates": ["pilot-item", "has-description", "rollable"]
     },
     "npc-ability": {
-      "templates": ["has-description"],
+      "templates": ["has-description", "rollable"],
       "actor-type": "npc"
     },
     "chassis": {
