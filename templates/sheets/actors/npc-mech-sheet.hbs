@@ -1,0 +1,77 @@
+<form class="salvage-union sheet actor-sheet {{cssClass}}" autocomplete="off">
+  <section class="sheet-type {{actor.type}}">
+    <span class="type-name all-caps">{{localize (tr_path "salvage-union.sheets.type" actor.type)}}</span>
+  </section>
+
+  <header class="sheet-header">
+    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64"/>
+    <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
+  </header>
+
+  <section class="body row">
+    <section class="cell column">
+      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+
+      <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
+      <table>
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.structure"}}</h3></td>
+          <td>
+            <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" />
+          </td>
+          <td>
+            <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><h3>{{localize "salvage-union.sheets.actor.mech.chassis-type"}}</h3></td>
+          <td colspan="2">
+            <select name="data.chassis">
+              {{#select data.data.chassis}}
+                {{#each config.chassisSizes as |name type|}}
+                  <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+              {{/select}}
+            </select>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="cell equipment">
+      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
+      {{#if modules}}
+        <div class="item-list">
+          {{#each modules as |item|}}
+            {{> "systems/salvage-union/templates/partials/item-card.hbs" item npc=true}}
+          {{/each}}
+        </div>
+      {{else}}
+        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
+      {{/if}}
+
+      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
+      {{#if systems}}
+        <div class="item-list">
+          {{#each systems as |item|}}
+            {{> "systems/salvage-union/templates/partials/item-card.hbs" item npc=true}}
+          {{/each}}
+        </div>
+      {{else}}
+        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
+      {{/if}}
+
+      <h2><span class="invert">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
+      {{#if abilities}}
+        <div class="item-list">
+          {{#each abilities as |item|}}
+            {{> "systems/salvage-union/templates/partials/item-card.hbs" item npc=true}}
+          {{/each}}
+        </div>
+      {{else}}
+        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
+      {{/if}}
+    </section>
+  </section>
+</form>

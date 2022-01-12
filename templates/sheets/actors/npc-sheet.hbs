@@ -1,0 +1,42 @@
+<form class="salvage-union sheet actor-sheet {{cssClass}}" autocomplete="off">
+  <section class="sheet-type {{actor.type}}">
+    <span class="type-name all-caps">{{localize (tr_path "salvage-union.sheets.type" actor.type)}}</span>
+  </section>
+
+  <header class="sheet-header">
+    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64"/>
+    <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
+  </header>
+
+  <section class="body row">
+    <section class="cell column">
+      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+
+      <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
+      <table>
+        <tr>
+          <td><label for="data.hp.value">{{localize "salvage-union.sheets.actor.npc.hp"}}:</label></td>
+          <td>
+            <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" />
+          </td>
+          <td>
+            <input type="number" name="data.hp.max" value="{{data.data.hp.max}}" />
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="cell equipment">
+      <h2><span class="invert">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
+      {{#if abilities}}
+        <div class="item-list">
+          {{#each abilities as |item|}}
+            {{> "systems/salvage-union/templates/partials/item-card.hbs" item npc=true}}
+          {{/each}}
+        </div>
+      {{else}}
+        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
+      {{/if}}
+    </section>
+  </section>
+</form>

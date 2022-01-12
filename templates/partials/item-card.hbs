@@ -1,5 +1,6 @@
 <section class="item {{type}}" data-item-id="{{_id}}">
   <h2 class="title {{titleClass}}">
+    {{#unless npc}}
     {{#if (gt data.ap 0)}}
     <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
       {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=data.ap}}
@@ -17,6 +18,7 @@
       {{data.slots}}
     </span>
     {{/if}}
+    {{/unless}}
 
     <span class="item-context-menu" data-item-id="{{_id}}">{{name}}</span>
 
@@ -30,7 +32,6 @@
   {{/unless}}
 
   {{#if data.table_id}}
-
   <p class="center">
     <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}" data-item-id="{{_id}}">
       <strong>{{localize "salvage-union.common.roll"}}</strong>

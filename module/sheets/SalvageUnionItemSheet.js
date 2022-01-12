@@ -23,6 +23,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     } catch (error) {
       console.log(error);
     }
+    context.rollable = context.data.data.rollable;
     context.table = table;
     context.results = results;
 

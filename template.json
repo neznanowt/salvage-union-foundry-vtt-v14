@@ -20,8 +20,8 @@
         "max": 10
       },
       "ability-points": {
-        "value": 10,
-        "max": 10
+        "value": 5,
+        "max": 5
       },
       "stress": {
         "value": 0,
@@ -46,12 +46,20 @@
       },
       "system-slots": 0,
       "module-slots": 0
+    },
+    "npc-mech": {
+      "description": "",
+      "sp": {
+        "value": 6,
+        "max": 6
+      }
     }
   },
   "Item": {
     "types": [
       "equipment",
       "ability",
+      "npc-ability",
       "chassis",
       "system",
       "module",
@@ -83,6 +91,10 @@
     },
     "ability": {
       "templates": ["pilot-item", "has-description", "rollable"]
+    },
+    "npc-ability": {
+      "templates": ["has-description"],
+      "actor-type": "npc"
     },
     "chassis": {
       "templates": ["mech-item", "has-description", "rollable"]

@@ -16,7 +16,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const items = Array.isArray(itemData) ? itemData : [ itemData ];
 
     for (const item of items) {
-      if(item.data["actor-type"] == this.actor.type || item.data["actor-type"] == "all"){
+      if(this.actor.type.includes(item.data["actor-type"]) || item.data["actor-type"] == "all"){
         return await super._onDropItemCreate(itemData);
       } else {
         let message = game.i18n.format("salvage-union.notifications.drop-item-rejected", { item: item.type, actor: this.actor.type })
@@ -53,6 +53,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     let salvage = filter_items(context.data.items, "salvage");
     context.salvage = salvage;
 
+    let modules, systems, abilities;
+
     switch (context.data.type) {
       case "mech":
         let cargo = []
@@ -65,7 +67,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         }
         context.chassis = chassis;
 
-        let modules = filter_items(context.data.items, "module");
+        modules = filter_items(context.data.items, "module");
         let moduleSlots = 0;
         modules.forEach(module => {
           module.results = this.fetchTableResults(module);
@@ -75,7 +77,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         context.modules = modules;
         context.moduleSlots = moduleSlots;
 
-        let systems = filter_items(context.data.items, "system");
+        systems = filter_items(context.data.items, "system");
         let systemSlots = 0;
         systems.forEach(system => {
           system.results = this.fetchTableResults(system);
@@ -111,7 +113,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         });
         context.equipment = equipment;
 
-        let abilities = filter_items(context.data.items, "ability");
+        abilities = filter_items(context.data.items, "ability");
         abilities.forEach(ability => {
           ability.results = this.fetchTableResults(ability);
           if(ability.data.inventorySlot){
@@ -133,6 +135,34 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         context.inventory = inventory;
         context.inventorySlots = inventorySlots;
 
+        break;
+
+      case "npc-mech":
+        modules = filter_items(context.data.items, "module");
+        modules.forEach(module => {
+          module.results = this.fetchTableResults(module);
+        });
+        context.modules = modules;
+
+        systems = filter_items(context.data.items, "system");
+        systems.forEach(system => {
+          system.results = this.fetchTableResults(system);
+        });
+        context.systems = systems;
+
+        abilities = filter_items(context.data.items, "npc-ability");
+        abilities.forEach(ability => {
+          ability.results = this.fetchTableResults(ability);
+        });
+        context.abilities = abilities;
+        break;
+
+      case "npc":
+        abilities = filter_items(context.data.items, "npc-ability");
+        abilities.forEach(ability => {
+          ability.results = this.fetchTableResults(ability);
+        });
+        context.abilities = abilities;
         break;
 
       default:

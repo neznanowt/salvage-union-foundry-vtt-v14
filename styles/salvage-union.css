@@ -174,16 +174,20 @@ button {
   font-size: 2rem;
   padding: 0 0.5rem;
 }
-.salvage-union.sheet .sheet-type.mech {
+.salvage-union.sheet .sheet-type.mech,
+.salvage-union.sheet .sheet-type.npc-mech {
   background: #F47853;
 }
-.salvage-union.sheet .sheet-type.mech .type-name {
+.salvage-union.sheet .sheet-type.mech .type-name,
+.salvage-union.sheet .sheet-type.npc-mech .type-name {
   color: #F47853;
 }
-.salvage-union.sheet .sheet-type.pilot {
+.salvage-union.sheet .sheet-type.pilot,
+.salvage-union.sheet .sheet-type.npc {
   background: #32506A;
 }
-.salvage-union.sheet .sheet-type.pilot .type-name {
+.salvage-union.sheet .sheet-type.pilot .type-name,
+.salvage-union.sheet .sheet-type.npc .type-name {
   color: #32506A;
 }
 .salvage-union.sheet .sheet-type.equipment {
