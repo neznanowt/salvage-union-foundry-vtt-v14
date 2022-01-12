@@ -23,6 +23,5 @@
       "path": "lang/en.json"
     }
   ],
-  "primaryTokenAttribute": "health",
-  "initiative": "2d6"
+  "initiative": "1d20"
 }

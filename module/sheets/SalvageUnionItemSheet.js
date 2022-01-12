@@ -49,6 +49,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
    * @param {Event} event
    */
   _onDrop(event){
+    event.preventDefault();
     let data;
     try{
       data = JSON.parse(event.dataTransfer.getData('text/plain'));
@@ -66,7 +67,12 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     });
   }
 
+  /**
+   * Clear the RollTable association with this item
+   * @param {Event} _event 
+   */
   _onClear(_event){
+    event.preventDefault();
     this.item.update({
       data: {
         table_id: null

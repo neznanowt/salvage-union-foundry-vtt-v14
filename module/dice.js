@@ -16,6 +16,11 @@ export async function RollTableById(tableId){
   return result;
 }
 
+/**
+ * Roll on the RollTable associated with an Item.
+ * @param {SalvageUnionItem} item The item
+ * @returns A ChatMessage.create response
+ */
 export async function RollItemTable(item){
   let tableId = item.data.table_id;
   let table = Helpers.fetchTableById(tableId);

@@ -1,6 +1,8 @@
 # Salvage Union
 A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/projects/leyline-press/salvage-union) by [Leyline Press](https://leyline.press/).
 
+![Screenshot of the Pilot and Mech actor sheets in Foundry](https://i.imgur.com/3jxtSnU.png)
+
 ## Installation
 1. Go to the Game Systems tab of the Foundry Configuration and Setup menu.
 2. Click Install System.

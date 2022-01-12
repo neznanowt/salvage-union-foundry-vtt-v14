@@ -7,6 +7,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     return `systems/salvage-union/templates/sheets/actors/${this.actor.data.type}-sheet.hbs`;
   };
 
+  /**
+   * Run validation on an Item before adding it to an Actor's sheet.
+   * @param {Object} itemData Data of the dropped item
+   * @returns
+   */
   async _onDropItemCreate(itemData) {
     const items = Array.isArray(itemData) ? itemData : [ itemData ];
 
@@ -142,7 +147,6 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     if(this.isEditable){
       if(this.actor.isOwner){
         html.find('.rollable-table-roll').click(this._rollItemTable.bind(this));
-
         new ContextMenu(html, ".item-context-menu", this.itemContextMenu);
       }
     }
@@ -150,6 +154,12 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     super.activateListeners(html);
   }
 
+  /**
+   * Fetch the possible results from the RollTable
+   * associated with an Item.
+   * @param {SalvageUnionItem} item The item
+   * @returns
+   */
   fetchTableResults(item){
     if(!item) return [];
     let table = Helpers.fetchTableById(item.data.table_id);
@@ -161,7 +171,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   }
 
   /**
-   * Roll on a random table when the button is clicked
+   * Roll on a table when a button is clicked
    * @param {Event} event The triggering event
    */
   _rollOnTable(event){
@@ -170,12 +180,13 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     Dice.RollTableById(tableId);
   }
 
+  /**
+   * Roll on the table associated with an Item
+   * @param {Event} event The triggering event
+   */
   _rollItemTable(event){
     event.preventDefault();
-    const itemId = event.currentTarget.dataset.itemId;
-    const item = this.actor.items.contents.filter(item => {
-      return item.id == itemId;
-    })[0];
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
     Dice.RollItemTable(item.data);
   }
 };
