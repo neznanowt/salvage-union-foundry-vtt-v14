@@ -15,7 +15,7 @@
       <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
       <table>
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.mech.structure"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.mech.structure"}}:</label></td>
           <td>
             <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" />
           </td>
@@ -24,7 +24,7 @@
           </td>
         </tr>
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.mech.energy-pts"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.mech.energy-pts"}}:</label></td>
           <td>
             <input type="number" name="data.energy-points.value" value="{{data.data.energy-points.value}}" />
           </td>
@@ -33,7 +33,7 @@
           </td>
         </tr>
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}:</label></td>
           <td>
             <input type="number" name="data.heat.value" value="{{data.data.heat.value}}" />
           </td>
@@ -43,7 +43,7 @@
         </tr>
 
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.mech.module-slots"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.mech.module-slots"}}:</label></td>
           <td>
             {{moduleSlots}}
           </td>
@@ -52,7 +52,7 @@
           </td>
         </tr>
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.mech.system-slots"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.mech.system-slots"}}:</label></td>
           <td>
             {{systemSlots}}
           </td>
@@ -62,7 +62,7 @@
         </tr>
 
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.mech.chassis-type"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.mech.chassis-type"}}:</label></td>
           <td colspan="2">
             <select name="data.chassis">
               {{#select data.data.chassis}}
@@ -79,24 +79,8 @@
       {{> "systems/salvage-union/templates/partials/item-card.hbs" chassis titleClass="invert"}}
       {{/if}}
 
-      {{#if (or (gt cargoSlots 0) cargo)}}
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.cargo"}}</span></h2>
-      <h3>{{#if (gt cargoCount cargoSlots)}}danger{{/if}}
-        {{localize "salvage-union.sheets.actor.mech.cargo-usage" count=cargoCount max=cargoSlots}}
-      </h3>
-      <ol class="inventory">
-      {{#each cargo as |slot|}}
-        <li>{{#if slot.name}}{{slot.name}}{{else}}&mdash;{{/if}}</li>
-      {{/each}}
-      </ol>
-      {{/if}}
-
-      {{#if salvage}}
-      <h2><span class="invert">Salvage</span></h2>
-      {{#each salvage as |item|}}
-      {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
-      {{/each}}
-      {{/if}}
+      {{> "systems/salvage-union/templates/partials/inventory.hbs" inventory header="mech.cargo"}}
+      {{> "systems/salvage-union/templates/partials/salvage.hbs" null salvage=salvage }}
     </section>
 
     <section class="cell equipment">

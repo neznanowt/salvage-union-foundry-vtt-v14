@@ -53,27 +53,29 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     let salvage = filter_items(context.data.items, "salvage");
     context.salvage = salvage;
 
+    const inventory = {
+      capacity: 0,
+      used: 0,
+      items: []
+    }
+
     let modules, systems, abilities;
 
     // TODO: DRY this up as much as possible
     switch (context.data.type) {
       case "mech":
-        let cargo = []
-        let cargoSlots = 0;
-
         let chassis = filter_items(context.data.items, "chassis")[0];
         if(chassis){
           chassis.results = this.fetchTableResults(chassis);
-          cargoSlots += chassis.data.cargo;
         }
         context.chassis = chassis;
 
         modules = filter_items(context.data.items, "module");
         let moduleSlots = 0;
-        modules.forEach(module => {
-          module.results = this.fetchTableResults(module);
-          moduleSlots += module.data.slots;
-          cargoSlots += module.data.cargo;
+        modules.forEach(item => {
+          item.results = this.fetchTableResults(item);
+          moduleSlots += item.data.slots;
+          inventory.capacity += item.data.cargo;
         });
         context.modules = modules;
         context.moduleSlots = moduleSlots;
@@ -83,59 +85,44 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         systems.forEach(system => {
           system.results = this.fetchTableResults(system);
           systemSlots += system.data.slots;
-          cargoSlots += system.data.cargo;
+          inventory.capacity += system.data.cargo;
         });
         context.systems = systems;
         context.systemSlots = systemSlots;
 
-        context.cargoSlots = cargoSlots;
-        let cargoCount = 0;
         salvage.forEach(item => {
-          cargo.push(item);
-          cargoCount += 1;
+          inventory.items.push(item.name);
+          inventory.used += 1;
         });
-        while(cargo.length < cargoSlots){
-          cargo.push(undefined);
-        }
-        context.cargo = cargo;
-        context.cargoCount = cargoCount;
         break;
 
       case "pilot":
+        inventory.capacity = 6;
         let equipment = filter_items(context.data.items, "equipment");
-        let inventorySlots = 0;
-        let inventory = [];
-        equipment.forEach(equip => {
-          equip.results = this.fetchTableResults(equip);
-          if(equip.data.inventorySlot){
-            inventory.push(equip);
-            inventorySlots += 1;
+        equipment.forEach(item => {
+          item.results = this.fetchTableResults(item);
+          if(item.data.inventorySlot){
+            inventory.items.push(item.name);
+            inventory.used += 1;
           }
         });
         context.equipment = equipment;
 
         abilities = filter_items(context.data.items, "ability");
-        abilities.forEach(ability => {
-          ability.results = this.fetchTableResults(ability);
-          if(ability.data.inventorySlot){
-            inventory.push(ability);
-            inventorySlots += 1;
+        abilities.forEach(item => {
+          item.results = this.fetchTableResults(item);
+          if(item.data.inventorySlot){
+            inventory.items.push(item.name);
+            inventory.used += 1;
           }
         });
         context.abilities = abilities;
 
         salvage.forEach(item => {
-          inventory.push(item);
-          inventory.push(item);
-          inventorySlots += 2;
+          inventory.items.push(item.name);
+          inventory.items.push(item.name);
+          inventory.used += 2;
         });
-
-        while(inventory.length < 6){
-          inventory.push(undefined);
-        }
-        context.inventory = inventory;
-        context.inventorySlots = inventorySlots;
-
         break;
 
       case "npc-mech":
@@ -169,6 +156,14 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       default:
         break;
     }
+
+    while(inventory.items.length < inventory.capacity){
+      inventory.items.push(undefined);
+    }
+    context.inventory = inventory;
+
+    console.log(context);
+
     return context;
   }
 

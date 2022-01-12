@@ -236,6 +236,10 @@ button {
 }
 .salvage-union.sheet .description {
   min-height: 120px;
+  border-bottom: 2px solid black;
+  background: #EEE;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
 }
 .salvage-union.sheet .description .editor {
   height: 120px;
@@ -245,6 +249,9 @@ button {
 .salvage-union.sheet textarea {
   border: 2px solid black;
   border-radius: 0;
+}
+.salvage-union.sheet label {
+  font-family: "Roboto Bold";
 }
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
   border: 1px solid #F47853;

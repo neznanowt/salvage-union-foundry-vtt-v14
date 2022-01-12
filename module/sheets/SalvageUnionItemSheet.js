@@ -31,10 +31,8 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   }
 
   activateListeners(html){
-    // let item = this;
     const dragDrop = new DragDrop({
       dropSelector: '.rollable-table-drop-target',
-      // permissions: { drop: itemSheet._canDragDrop.bind(itemSheet) },
       callbacks: { drop: this._onDrop.bind(this) }
     });
     dragDrop.bind(html[0]);
@@ -70,9 +68,9 @@ export default class SalvageUnionItemSheet extends ItemSheet {
 
   /**
    * Clear the RollTable association with this item
-   * @param {Event} _event 
+   * @param {Event} event 
    */
-  _onClear(_event){
+  _onClear(event){
     event.preventDefault();
     this.item.update({
       data: {

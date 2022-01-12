@@ -13,27 +13,27 @@
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.profile"}}</span></h2>
       <table>
         <tr>
-          <td><strong>{{localize "salvage-union.sheets.actor.pilot.callsign"}}:</strong></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.callsign"}}:</label></td>
           <td><input type="text" name="data.callsign" value="{{data.data.callsign}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.callsign"}}" /></td>
         </tr>
         <tr>
-          <td><strong>{{localize "salvage-union.sheets.actor.pilot.background"}}:</strong></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.background"}}:</label></td>
           <td><input type="text" name="data.background" value="{{data.data.background}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.background"}}" /></td>
         </tr>
         <tr>
-          <td><strong>{{localize "salvage-union.sheets.actor.pilot.ideal"}}:</strong></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.ideal"}}:</label></td>
           <td><input type="text" name="data.ideal" value="{{data.data.ideal}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.ideal"}}" /></td>
         </tr>
         <tr>
-          <td><strong>{{localize "salvage-union.sheets.actor.pilot.flaw"}}:</strong></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.flaw"}}:</label></td>
           <td><input type="text" name="data.flaw" value="{{data.data.flaw}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.flaw"}}" /></td>
         </tr>
         <tr>
-          <td><strong>{{localize "salvage-union.sheets.actor.pilot.keepsake"}}:</strong></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.keepsake"}}:</label></td>
           <td><input type="text" name="data.keepsake" value="{{data.data.keepsake}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.keepsake"}}" /></td>
         </tr>
         <tr>
-          <td><strong>{{localize "salvage-union.sheets.actor.pilot.motto"}}:</strong></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.motto"}}:</label></td>
           <td><input type="text" name="data.motto" value="{{data.data.motto}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.motto"}}" /></td>
         </tr>
       </table>
@@ -41,7 +41,7 @@
       <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
       <table>
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.pilot.health"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.health"}}:</label></td>
           <td>
             <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" />
           </td>
@@ -50,7 +50,7 @@
           </td>
         </tr>
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}:</label></td>
           <td>
             <input type="number" name="data.ability-points.value" value="{{data.data.ability-points.value}}" />
           </td>
@@ -59,7 +59,7 @@
           </td>
         </tr>
         <tr>
-          <td><h3>{{localize "salvage-union.sheets.actor.pilot.stress"}}</h3></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.stress"}}:</label></td>
           <td>
             <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" />
           </td>
@@ -69,23 +69,8 @@
         </tr>
       </table>
 
-      <h2 class="no-margin"><span class="invert">{{localize "salvage-union.sheets.actor.pilot.inventory-slots"}}</span></h2>
-      <h3 class="no-margin{{#if (gt inventorySlots 6)}} danger{{/if}}">
-      
-        {{localize "salvage-union.sheets.actor.pilot.inventory-usage" count=inventorySlots max=6}}
-      </h3>
-      <ol class="inventory">
-        {{#each inventory as |item|}}
-        <li>{{#if item.name}}{{item.name}}{{else}}&mdash;{{/if}}</li>
-        {{/each}}
-      </ol>
-
-      {{#if salvage}}
-      <h2><span class="invert">Salvage</span></h2>
-      {{#each salvage as |item|}}
-      {{> "systems/salvage-union/templates/partials/item-card.hbs" item hideDescription=true}}
-      {{/each}}
-      {{/if}}
+      {{> "systems/salvage-union/templates/partials/inventory.hbs" inventory header="pilot.inventory"}}
+      {{> "systems/salvage-union/templates/partials/salvage.hbs" null salvage=salvage }}
     </section>
 
     <section id="equipment" class="cell column">

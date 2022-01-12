@@ -57,16 +57,26 @@
   }
 
   .description{
-    min-height:120px;
+    min-height: 120px;
+    border-bottom: 2px solid @text-color;
+    background: #EEE;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
     .editor{
       height: 120px;
     }
+
   }
 
   input, select, textarea{
     border: 2px solid @text-color;
     border-radius: 0;
   }
+
+  label{
+    .font-bold();
+  }
+
 
   // section.equipment{ 
   //   column-count: 2;

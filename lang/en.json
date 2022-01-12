@@ -4,7 +4,8 @@
       "roll": "Roll the Die",
       "delete": "Delete",
       "edit": "Edit",
-      "none": "None"
+      "none": "None",
+      "salvage": "Salvage"
     },
     "sheets": {
       "name": "Name",
@@ -63,7 +64,7 @@
           "health": "Health",
           "ability-pts": "Ability Pts",
           "stress": "Stress",
-          "inventory-slots": "Inventory Slots",
+          "inventory": "Inventory",
           "equipment": "Equipment",
           "abilities": "Abilities",
           "ap-cost": "{cost}AP",
