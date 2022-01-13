@@ -38,5 +38,6 @@ Hooks.once("init", function(){
   });
 
   // TinyMCE styling
+  CONFIG.TinyMCE.toolbar = "styleselect bullist numlist hr link removeformat code save";
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css';
 });
