@@ -28,23 +28,27 @@
   </h2>
 
   {{#unless hideDescription}}
-  {{{addInlineCosts data.description}}}
+    {{{addInlineCosts data.description}}}
   {{/unless}}
 
   {{#if data.table_id}}
-  <p class="center">
-    <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}" data-item-id="{{_id}}">
-      <strong>{{localize "salvage-union.common.roll"}}</strong>
-    </a>
-  </p>
+    <p class="center">
+      <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}" data-item-id="{{_id}}">
+        <strong>{{localize "salvage-union.common.roll"}}</strong>
+      </a>
+    </p>
 
-  <ul>
-    {{#each results as |result|}}
-    <li>
-      <strong>{{{range result.data.range}}}:</strong>
-      {{result.data.text}}
-    </li>
-    {{/each}}
-  </ul>
+    <ul>
+      {{#each results as |result|}}
+      <li>
+        <strong>{{{range result.data.range}}}:</strong>
+        {{result.data.text}}
+      </li>
+      {{/each}}
+    </ul>
+  {{/if}}
+
+  {{#if (and data.salvage inChat)}}
+    <p><strong>{{data.salvage}}</strong></p>
   {{/if}}
 </section>

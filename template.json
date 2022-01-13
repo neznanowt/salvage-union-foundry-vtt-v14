@@ -89,7 +89,8 @@
         "heat": 0,
         "slots": 0,
         "cargo": 0,
-        "actor-type": "mech"
+        "actor-type": "mech",
+        "salvage": ""
       }
     },
     "equipment": {

@@ -1,9 +1,15 @@
 <h2><span class="invert">{{localize (tr_path "salvage-union.sheets.actor" header)}}</span></h2>
-<h3 class="{{#if (gt used capacity)}} danger{{/if}}">
-  {{localize "salvage-union.sheets.actor.pilot.inventory-usage" count=used max=capacity}}
+<h3>
+  <span class="{{#if (gt used capacity)}} danger{{/if}}">
+  {{localize "salvage-union.sheets.inventory-used" count=used max=capacity}}
+  </span>
 </h3>
 <ol class="inventory">
   {{#each items as |item|}}
-    <li class="{{#if (gte @index ../capacity)}}danger{{/if}}">{{#if item}}{{item}}{{else}}&mdash;{{/if}}</li>
+    <li>
+      <span class="{{#if (gte @index ../capacity)}}danger{{/if}}">
+        {{#if item}}{{item}}{{else}}&mdash;{{/if}}
+      </span>
+    </li>
   {{/each}}
 </ol>

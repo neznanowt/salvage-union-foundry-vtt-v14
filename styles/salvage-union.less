@@ -8,14 +8,14 @@
   h1, h2, h3, h4{
     .font-black();
     border: none;
-    margin: 1rem 0;
-
-    &.no-margin{
-      margin: 0 !important;
-    }
+    margin: 0.5rem 0;
   }
 
-  strong{
+  p{
+    margin: 0 0 0.5rem;
+  }
+
+  strong, label{
     .font-bold();
   }
 
@@ -26,13 +26,21 @@
     display: inline-block;
   }
   
-  .danger{ color: @rust; }
+  .danger{
+    background: @rust;
+    color: @bg-color;
+    padding: 0 0.2rem;
+  }
 
   .all-caps{ text-transform: uppercase; }
 
   .center{ text-align: center; }
   .right{ text-align: right; }
   .pull-right { float: right; }
+
+  .item{
+    margin-bottom: 1.25rem;
+  }
 
   .item-cost{
     background-image: url('images/ap-ep-bg.png');

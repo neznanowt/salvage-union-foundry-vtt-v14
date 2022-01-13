@@ -24,6 +24,12 @@
         <td><strong>Cargo capacity</strong></td>
         <td><input type="number" name="data.cargo" value="{{item.data.data.cargo}}" /></td>
       </tr>
+      {{#unless (eq item.type "salvage")}}
+        <tr>
+          <td><label for="data.salvage">{{localize "salvage-union.common.salvage"}}</label></td>
+          <td><input type="text" name="data.salvage" value="{{data.data.salvage}}" /></td>
+        </tr>
+      {{/unless}}
       {{/if}}
       {{#if (eq data.data.actor-type "pilot")}}
       <tr>

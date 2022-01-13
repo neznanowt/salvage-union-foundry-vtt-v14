@@ -11,6 +11,7 @@
       "name": "Name",
       "description": "Description",
       "no-items-of-type": "No items of this type have been added.",
+      "inventory-used": "Using {count} of {max} slots",
       "type": {
         "pilot": "Pilot",
         "mech": "Mech",
@@ -31,7 +32,7 @@
         "drop-rollable-table": "Drop a Roll Table (optional)",
         "slots": "Slot Size",
         "ep": "Energy Point Cost",
-        "ap": "Action Point Cost",
+        "ap": "Ability Point Cost",
         "inventory": "Uses inventory slot?"
       },
       "actor": {
@@ -49,8 +50,7 @@
           "ep-cost": "{cost}EP",
           "light": "Light",
           "medium": "Medium",
-          "heavy": "Heavy",
-          "cargo-usage": "Using {count} of {max} cargo slots"
+          "heavy": "Heavy"
         },
         "pilot": {
           "profile": "Profile",
@@ -67,8 +67,7 @@
           "inventory": "Inventory",
           "equipment": "Equipment",
           "abilities": "Abilities",
-          "ap-cost": "{cost}AP",
-          "inventory-usage": "Using {count} of {max} inventory slots"
+          "ap-cost": "{cost}AP"
         },
         "npc": {
           "abilities": "Special Abilities",
