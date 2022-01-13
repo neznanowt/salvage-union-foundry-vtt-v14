@@ -7,6 +7,13 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     return `systems/salvage-union/templates/sheets/actors/${this.actor.data.type}-sheet.hbs`;
   };
 
+  static get defaultOptions(){
+    return mergeObject(super.defaultOptions, {
+      width: 1000,
+      height: 750
+    });
+  }
+
   /**
    * Run validation on an Item before adding it to an Actor's sheet.
    * @param {Object} itemData Data of the dropped item
@@ -70,7 +77,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     switch (context.data.type) {
       case "mech":
         let chassis = filter_items(context.data.items, "chassis")[0];
-        if(chassis) chassis.results = this.fetchTableResults(chassis);
+        if(chassis){
+          chassis.results = this.fetchTableResults(chassis);
+          inventory.capacity += chassis.data.cargo;
+        }
         context.chassis = chassis;
 
         modules = filter_items(context.data.items, "module");

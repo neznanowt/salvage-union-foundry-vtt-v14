@@ -235,20 +235,20 @@ button {
   margin: 0;
 }
 .salvage-union.sheet .description {
-  min-height: 60px;
+  min-height: 40px;
   border-bottom: 2px solid black;
   background: #EEE;
   margin-bottom: 1rem;
   padding: 0.5rem;
 }
 .salvage-union.sheet .description .editor {
-  min-height: 60px;
+  min-height: 40px;
 }
 .salvage-union.sheet .description .editor .editor-content {
-  min-height: 60px;
+  min-height: 40px;
 }
 .salvage-union.sheet .description .editor .tox.tox-tinymce {
-  min-height: 120px;
+  min-height: 160px;
 }
 .salvage-union.sheet input,
 .salvage-union.sheet select,

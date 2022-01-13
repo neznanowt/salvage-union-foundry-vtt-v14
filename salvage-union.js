@@ -33,6 +33,10 @@ Hooks.once("init", function(){
 
   Handlebars.registerHelper("addInlineCosts", function(description){
     const cost_regex = /{cost=(\d+[EA]P)}/g; // e.g. {cost=3EP}
-    return description.replace(cost_regex, '<span class="item-cost">$1</span>');
+    if(description) return description.replace(cost_regex, '<span class="item-cost">$1</span>');
+    return null;
   });
+
+  // TinyMCE styling
+  CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css';
 });
