@@ -3,7 +3,7 @@
   "title": "Salvage Union (Unofficial)",
   "description": "Unofficial system for Salvage Union",
   "author": "aniki21",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/raw/main/system.json",
   "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/archive/main/salvage-union-foundry-vtt-unofficial-main.zip",
@@ -15,7 +15,22 @@
   "styles": [
     "styles/salvage-union.css"
   ],
-  "packs": [],
+  "packs": [
+    {
+      "name": "tables",
+      "label": "Salvage Union - Rollable Tables",
+      "system": "salvage-union",
+      "path": "packs/tables.db",
+      "type": "RollTable"
+    },
+    {
+      "name": "macros",
+      "label": "Salvage Union - Macros",
+      "system": "salvage-union",
+      "path": "packs/macros.db",
+      "type": "Macro"
+    }
+  ],
   "languages": [
     {
       "lang": "en",
