@@ -9,6 +9,14 @@ A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/proj
 3. In the Manifest URL box at the bottom of the Install System dialog, paste the following URL: `https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/raw/main/system.json`
 4. Click the Install button.
 
+## Features
+
+* Player sheets for Pilots and Mechs
+* NPC sheets for Fighters/Creatures and Mechs
+* Rollable Tables attach directly to Items for rolling from the character sheet.
+* Compendiums for core Rollable Tables and Macros
+* Dice So Nice! integration
+
 ## Usage
 Usage instructions can be found on the [project wiki](https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/wikis/home) (still a work in progress).
 
