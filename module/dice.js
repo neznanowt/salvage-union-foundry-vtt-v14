@@ -28,10 +28,9 @@ export async function RollItemTable(item){
       roll: result.roll,
       content: await renderTemplate(messageTemplate, templateContext),
       sound: CONFIG.sounds.dice,
-      type: CONST.CHAT_MESSAGE_TYPES.OTHER
+      type: CONST.CHAT_MESSAGE_TYPES.ROLL
     };
 
-    if(game.dice3d) await game.dice3d.showForRoll(result.roll);
     return ChatMessage.create(chatData);
   }
 }
