@@ -8,8 +8,8 @@
     <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
   </header>
 
-  <section class="body row">
-    <section class="cell column">
+  <section class="body">
+    <section class="cell">
       {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
       <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
@@ -17,10 +17,10 @@
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.structure"}}:</label></td>
           <td>
-            <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" />
+            <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" min="0" max="{{data.data.sp.max}}" />
           </td>
           <td>
-            <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" />
+            <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" min="0" max="50" />
           </td>
         </tr>
 

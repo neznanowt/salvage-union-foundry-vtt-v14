@@ -43,28 +43,28 @@
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.pilot.health"}}:</label></td>
           <td>
-            <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" />
+            <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" min="0" max="{{data.data.hp.max}}" />
           </td>
           <td>
-            <input type="number" name="data.hp.max" value="{{data.data.hp.max}}" />
+            <input type="number" name="data.hp.max" value="{{data.data.hp.max}}" min="0" max="50" />
           </td>
         </tr>
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}:</label></td>
           <td>
-            <input type="number" name="data.ability-points.value" value="{{data.data.ability-points.value}}" />
+            <input type="number" name="data.ability-points.value" value="{{data.data.ability-points.value}}" min="0" max="{{data.data.ability-points.max}}" />
           </td>
           <td>
-            <input type="number" name="data.ability-points.max" value="{{data.data.ability-points.max}}" />
+            <input type="number" name="data.ability-points.max" value="{{data.data.ability-points.max}}" min="0" max="50" />
           </td>
         </tr>
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.pilot.stress"}}:</label></td>
           <td>
-            <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" />
+            <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" min="0" max="{{data.data.stress.max}}" />
           </td>
           <td>
-            <input type="number" name="data.stress.max" value="{{data.data.stress.max}}" />
+            <input type="number" name="data.stress.max" value="{{data.data.stress.max}}" min="0" max="50" />
           </td>
         </tr>
       </table>

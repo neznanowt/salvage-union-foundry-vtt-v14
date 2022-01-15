@@ -17,47 +17,47 @@
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.structure"}}:</label></td>
           <td>
-            <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" />
+            <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" min="0" max="{{data.data.sp.max}}" />
           </td>
           <td>
-            <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" />
+            <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" min="0" max="50" />
           </td>
         </tr>
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.energy-pts"}}:</label></td>
           <td>
-            <input type="number" name="data.energy-points.value" value="{{data.data.energy-points.value}}" />
+            <input type="number" name="data.energy-points.value" value="{{data.data.energy-points.value}}" min="0" max="{{data.data.energy-points.max}}" />
           </td>
           <td>
-            <input type="number" name="data.energy-points.max" value="{{data.data.energy-points.max}}" />
+            <input type="number" name="data.energy-points.max" value="{{data.data.energy-points.max}}" min="0" max="50" />
           </td>
         </tr>
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}:</label></td>
           <td>
-            <input type="number" name="data.heat.value" value="{{data.data.heat.value}}" />
+            <input type="number" name="data.heat.value" value="{{data.data.heat.value}}" min="0" max="{{data.data.heat.max}}" />
           </td>
           <td>
-            <input type="number" name="data.heat.max" value="{{data.data.heat.max}}" />
+            <input type="number" name="data.heat.max" value="{{data.data.heat.max}}" min="0" max="50" />
           </td>
         </tr>
 
-        <tr>
+        <tr class="{{#if (gt moduleSlots data.data.module-slots)}}danger{{/if}}">
           <td><label>{{localize "salvage-union.sheets.actor.mech.module-slots"}}:</label></td>
-          <td>
+          <td class="center">
             {{moduleSlots}}
           </td>
           <td>
-            <input type="number" name="data.module-slots" value="{{data.data.module-slots}}" />
+            <input type="number" name="data.module-slots" value="{{data.data.module-slots}}" min="0" max="50" />
           </td>
         </tr>
-        <tr>
+        <tr class="{{#if (gt systemSlots data.data.system-slots)}}danger{{/if}}">
           <td><label>{{localize "salvage-union.sheets.actor.mech.system-slots"}}:</label></td>
-          <td>
+          <td class="center">
             {{systemSlots}}
           </td>
           <td>
-            <input type="number" name="data.system-slots" value="{{data.data.system-slots}}" />
+            <input type="number" name="data.system-slots" value="{{data.data.system-slots}}" min="0" max="50" />
           </td>
         </tr>
 

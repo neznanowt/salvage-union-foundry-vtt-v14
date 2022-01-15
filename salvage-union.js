@@ -2,6 +2,7 @@ import { salvage } from "./module/config.js";
 import SalvageUnionItem from "./module/SalvageUnionItem.js";
 import SalvageUnionItemSheet from "./module/sheets/SalvageUnionItemSheet.js";
 import SalvageUnionActorSheet from "./module/sheets/SalvageUnionActorSheet.js";
+import SalvageUnionNPCActorSheet from "./module/sheets/SalvageUnionNPCActorSheet.js";
 import preloadHandlebarsTemplates from "./module/preload.js";
 
 Hooks.once("init", function(){
@@ -15,7 +16,14 @@ Hooks.once("init", function(){
   Items.unregisterSheet("core", ItemSheet);
 
   // Actor sheets
-  Actors.registerSheet("salvage-union", SalvageUnionActorSheet, { makeDefault: true });
+  Actors.registerSheet("salvage-union", SalvageUnionActorSheet, {
+    makeDefault: true,
+    types: ["pilot", "mech"]
+  });
+  Actors.registerSheet("salvage-union", SalvageUnionNPCActorSheet, {
+    makeDefault: true,
+    types: ["npc", "npc-mech"]
+  });
   Actors.unregisterSheet("core", ActorSheet);
 
   // Preload templates

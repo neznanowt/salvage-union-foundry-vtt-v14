@@ -30,6 +30,11 @@
     background: @rust;
     color: @bg-color;
     padding: 0 0.2rem;
+
+    input{
+      border-color: @bg-color !important;
+      color: @bg-color;
+    }
   }
 
   .all-caps{ text-transform: uppercase; }
@@ -99,6 +104,19 @@
         font-weight:bold;
         text-align:right;
         content:counter(item) ".";
+      }
+    }
+  }
+
+  table{
+    tr{
+      td{
+        input, select{
+          width: calc(100% - 4px);
+        }
+        input[type="number"], select{
+          text-align:center;
+        }
       }
     }
   }
