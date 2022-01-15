@@ -196,10 +196,12 @@ button {
 .salvage-union.sheet .sheet-type.equipment .type-name {
   color: #616870;
 }
-.salvage-union.sheet .sheet-type.ability {
+.salvage-union.sheet .sheet-type.ability,
+.salvage-union.sheet .sheet-type.npc-ability {
   background: #84C3DA;
 }
-.salvage-union.sheet .sheet-type.ability .type-name {
+.salvage-union.sheet .sheet-type.ability .type-name,
+.salvage-union.sheet .sheet-type.npc-ability .type-name {
   color: #84C3DA;
 }
 .salvage-union.sheet .sheet-type.chassis {
@@ -248,7 +250,7 @@ button {
   min-height: 40px;
 }
 .salvage-union.sheet .description .editor .tox.tox-tinymce {
-  min-height: 160px;
+  min-height: 200px;
 }
 .salvage-union.sheet input,
 .salvage-union.sheet select,

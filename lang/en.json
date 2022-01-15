@@ -70,7 +70,7 @@
           "ap-cost": "{cost}AP"
         },
         "npc": {
-          "abilities": "Special Abilities",
+          "abilities": "Abilities",
           "hp": "HP"
         }
       }
@@ -83,10 +83,10 @@
     },
     "salvage": {
       "tech-level": "Tech Level",
-      "tech-1": "Tech 1",
-      "tech-2": "Tech 2",
-      "tech-3": "Tech 3",
-      "exotic": "Exotic"
+      "tech-1": "TECH 1",
+      "tech-2": "TECH 2",
+      "tech-3": "TECH 3",
+      "exotic": "EXOTIC"
     }
   }
 }
