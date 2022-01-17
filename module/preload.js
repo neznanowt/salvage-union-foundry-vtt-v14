@@ -3,6 +3,8 @@ export default async function preloadHandlebarsTemplates(){
     "systems/salvage-union/templates/partials/description-editor.hbs",
     "systems/salvage-union/templates/partials/inventory.hbs",
     "systems/salvage-union/templates/partials/item-card.hbs",
+    "systems/salvage-union/templates/partials/chassis-card.hbs",
+    "systems/salvage-union/templates/partials/rolltable.hbs",
     "systems/salvage-union/templates/partials/salvage.hbs"
   ];
 

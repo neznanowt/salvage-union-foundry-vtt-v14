@@ -105,7 +105,14 @@
       "actor-type": "npc"
     },
     "chassis": {
-      "templates": ["mech-item", "has-description", "rollable"]
+      "templates": ["has-description", "rollable", "mech-item"],
+      "size": "standard",
+      "displayName": "",
+      "sp": null,
+      "ep": null,
+      "heat": null,
+      "systemSlots": null,
+      "moduleSlots": null
     },
     "system": {
       "templates": ["mech-item", "has-description", "rollable"]

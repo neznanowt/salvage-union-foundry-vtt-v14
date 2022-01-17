@@ -20,7 +20,7 @@
             <input type="number" name="data.sp.value" value="{{data.data.sp.value}}" min="0" max="{{data.data.sp.max}}" />
           </td>
           <td>
-            <input type="number" name="data.sp.max" value="{{data.data.sp.max}}" min="0" max="50" />
+            <input type="number" value="{{data.data.sp.max}}" min="0" max="50" disabled="true" />
           </td>
         </tr>
         <tr>
@@ -29,7 +29,7 @@
             <input type="number" name="data.energy-points.value" value="{{data.data.energy-points.value}}" min="0" max="{{data.data.energy-points.max}}" />
           </td>
           <td>
-            <input type="number" name="data.energy-points.max" value="{{data.data.energy-points.max}}" min="0" max="50" />
+            <input type="number" value="{{data.data.energy-points.max}}" min="0" max="50" disabled="true" />
           </td>
         </tr>
         <tr>
@@ -38,45 +38,28 @@
             <input type="number" name="data.heat.value" value="{{data.data.heat.value}}" min="0" max="{{data.data.heat.max}}" />
           </td>
           <td>
-            <input type="number" name="data.heat.max" value="{{data.data.heat.max}}" min="0" max="50" />
+            <input type="number" value="{{data.data.heat.max}}" min="0" max="50" disabled="true" />
           </td>
         </tr>
 
-        <tr class="{{#if (gt moduleSlots data.data.module-slots)}}danger{{/if}}">
+        <tr class="{{#if (gt moduleSlotsUsed moduleSlots)}}danger{{/if}}">
           <td><label>{{localize "salvage-union.sheets.actor.mech.module-slots"}}:</label></td>
-          <td class="center">
-            {{moduleSlots}}
-          </td>
+          <td class="center">{{moduleSlotsUsed}}</td>
           <td>
-            <input type="number" name="data.module-slots" value="{{data.data.module-slots}}" min="0" max="50" />
+            <input type="number" value="{{moduleSlots}}" min="0" max="50" disabled="true" />
           </td>
         </tr>
-        <tr class="{{#if (gt systemSlots data.data.system-slots)}}danger{{/if}}">
+        <tr class="{{#if (gt systemSlotsUsed systemSlots)}}danger{{/if}}">
           <td><label>{{localize "salvage-union.sheets.actor.mech.system-slots"}}:</label></td>
-          <td class="center">
-            {{systemSlots}}
-          </td>
+          <td class="center">{{systemSlotsUsed}}</td>
           <td>
-            <input type="number" name="data.system-slots" value="{{data.data.system-slots}}" min="0" max="50" />
-          </td>
-        </tr>
-
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.mech.chassis-type"}}:</label></td>
-          <td colspan="2">
-            <select name="data.chassis">
-              {{#select data.data.chassis}}
-                {{#each config.chassisSizes as |name type|}}
-                  <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-              {{/select}}
-            </select>
+            <input type="number" value="{{systemSlots}}" min="0" max="50" disabled="true" />
           </td>
         </tr>
       </table>
 
       {{#if chassis}}
-      {{> "systems/salvage-union/templates/partials/item-card.hbs" chassis titleClass="invert"}}
+      {{> "systems/salvage-union/templates/partials/chassis-card.hbs" chassis titleClass="invert"}}
       {{/if}}
 
       {{> "systems/salvage-union/templates/partials/inventory.hbs" inventory header="mech.cargo"}}

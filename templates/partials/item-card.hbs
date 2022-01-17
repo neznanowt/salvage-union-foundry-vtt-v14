@@ -1,6 +1,6 @@
 <section class="item {{type}}" data-item-id="{{_id}}">
   <h2 class="title {{titleClass}}">
-    {{#unless npc}}
+    {{#unless (or npc (eq type "chassis"))}}
     {{#if (gt data.ap 0)}}
     <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
       {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=data.ap}}
@@ -20,7 +20,11 @@
     {{/if}}
     {{/unless}}
 
-    <span class="item-context-menu sendToChat" data-item-id="{{_id}}">{{name}}</span>
+    {{#if inChat}}
+    {{name}}
+    {{else}}
+    <span class="item-context-menu sendToChat" data-item-id="{{_id}}"><a>{{name}}</a></span>
+    {{/if}}
 
     {{#if data.tech-level}}
     <small class="invert">{{localize (tr_path "salvage-union.salvage" data.tech-level)}}</small>
@@ -32,20 +36,7 @@
   {{/unless}}
 
   {{#if data.table_id}}
-    <p class="center">
-      <a class="invert all-caps rollable-table-roll" data-table-id="{{data.table_id}}" data-item-id="{{_id}}">
-        <strong>{{localize "salvage-union.common.roll"}}</strong>
-      </a>
-    </p>
-
-    <ul>
-      {{#each results as |result|}}
-      <li>
-        <strong>{{{range result.data.range}}}:</strong>
-        {{result.data.text}}
-      </li>
-      {{/each}}
-    </ul>
+    {{> "systems/salvage-union/templates/partials/rolltable.hbs" data item_id=_id results=results}}
   {{/if}}
 
   {{#if (and data.salvage inChat)}}

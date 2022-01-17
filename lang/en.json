@@ -33,7 +33,17 @@
         "slots": "Slot Size",
         "ep": "Energy Point Cost",
         "ap": "Ability Point Cost",
-        "inventory": "Uses inventory slot?"
+        "inventory": "Uses inventory slot?",
+        "cargo-slots": "Cargo Slots",
+        "chassis": {
+          "display-name": "Display Name",
+          "size": "Size",
+          "ep-max": "Maximum Energy Points",
+          "sp-max": "Maximum Structure",
+          "heat-max": "Maximum Heat",
+          "system-slots": "Maximum System Slots",
+          "module-slots": "Maximum Module Slots"
+        }
       },
       "actor": {
         "mech": {
@@ -49,7 +59,7 @@
           "systems": "Systems",
           "ep-cost": "{cost}EP",
           "light": "Light",
-          "medium": "Medium",
+          "standard": "Standard",
           "heavy": "Heavy"
         },
         "pilot": {
