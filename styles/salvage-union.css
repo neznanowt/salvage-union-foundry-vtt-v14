@@ -270,6 +270,11 @@ button {
   border: 2px solid black;
   border-radius: 0;
 }
+.salvage-union.sheet input:disabled,
+.salvage-union.sheet select:disabled,
+.salvage-union.sheet textarea:disabled {
+  border: none;
+}
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
   border: 1px solid #F47853;
   background: #EFC5A8;

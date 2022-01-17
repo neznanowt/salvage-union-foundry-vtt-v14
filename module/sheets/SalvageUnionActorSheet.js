@@ -70,38 +70,45 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       used: 0,
       items: []
     }
-
+    
     // Common item categories
     let modules, systems, abilities;
-
+    
     switch (context.data.type) {
       case "mech":
         let chassis = filter_items(context.data.items, "chassis")[0];
+        let moduleSlots = 0, systemSlots = 0;
         if(chassis){
+          let chassisDefaults = context.config.chassisTypes[chassis.data.size]
           chassis.results = this.fetchTableResults(chassis);
+
           inventory.capacity += chassis.data.cargo;
+          moduleSlots = chassis.data.moduleSlots || chassisDefaults.modules;
+          systemSlots = chassis.data.systemSlots || chassisDefaults.systems;
         }
         context.chassis = chassis;
+        context.moduleSlots = moduleSlots;
+        context.systemSlots = systemSlots;
 
         modules = filter_items(context.data.items, "module");
-        let moduleSlots = 0;
+        let moduleSlotsUsed = 0;
         modules.forEach(item => {
           item.results = this.fetchTableResults(item);
-          moduleSlots += item.data.slots;
+          moduleSlotsUsed += item.data.slots;
           inventory.capacity += item.data.cargo;
         });
         context.modules = modules;
-        context.moduleSlots = moduleSlots;
+        context.moduleSlotsUsed = moduleSlotsUsed;
 
         systems = filter_items(context.data.items, "system");
-        let systemSlots = 0;
+        let systemSlotsUsed = 0;
         systems.forEach(system => {
           system.results = this.fetchTableResults(system);
-          systemSlots += system.data.slots;
+          systemSlotsUsed += system.data.slots;
           inventory.capacity += system.data.cargo;
         });
         context.systems = systems;
-        context.systemSlots = systemSlots;
+        context.systemSlotsUsed = systemSlotsUsed;
 
         salvage.forEach(item => {
           inventory.items.push(item.name);

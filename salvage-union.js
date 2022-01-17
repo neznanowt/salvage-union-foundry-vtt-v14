@@ -1,6 +1,8 @@
 import { salvage } from "./module/config.js";
+import SalvageUnionActor from "./module/SalvageUnionActor.js";
 import SalvageUnionItem from "./module/SalvageUnionItem.js";
 import SalvageUnionItemSheet from "./module/sheets/SalvageUnionItemSheet.js";
+import SalvageUnionChassisItemSheet from "./module/sheets/SalvageUnionChassisItemSheet.js";
 import SalvageUnionActorSheet from "./module/sheets/SalvageUnionActorSheet.js";
 import SalvageUnionNPCActorSheet from "./module/sheets/SalvageUnionNPCActorSheet.js";
 import preloadHandlebarsTemplates from "./module/preload.js";
@@ -10,9 +12,14 @@ Hooks.once("init", function(){
 
   CONFIG.salvage = salvage;
   CONFIG.Item.documentClass = SalvageUnionItem;
+  CONFIG.Actor.documentClass = SalvageUnionActor;
 
   // Item sheets
   Items.registerSheet("salvage-union", SalvageUnionItemSheet, { makeDefault: true });
+  Items.registerSheet("salvage-union", SalvageUnionChassisItemSheet, {
+    makeDefault: true,
+    types: ["chassis"]
+  })
   Items.unregisterSheet("core", ItemSheet);
 
   // Actor sheets

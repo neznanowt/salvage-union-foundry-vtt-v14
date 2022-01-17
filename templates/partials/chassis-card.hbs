@@ -1,0 +1,21 @@
+<section class="item {{type}}" data-item-id="{{_id}}">
+  <h2 class="title">
+    {{#if inChat}}
+    <span class="invert">{{name}}</span>
+    {{else}}
+    <span class="item-context-menu sendToChat invert" data-item-id="{{_id}}"><a>{{name}}</a></span>
+    {{/if}}
+  </h2>
+
+  {{#unless hideDescription}}
+    {{{addInlineCosts data.description}}}
+  {{/unless}}
+
+  {{#if data.table_id}}
+    {{> "systems/salvage-union/templates/partials/rolltable.hbs" data item_id=_id results=results}}
+  {{/if}}
+
+  {{#if (and data.salvage inChat)}}
+    <p><strong>{{data.salvage}}</strong></p>
+  {{/if}}
+</section>

@@ -29,8 +29,8 @@
           <td colspan="2">
             <select name="data.chassis">
               {{#select data.data.chassis}}
-                {{#each config.chassisSizes as |name type|}}
-                  <option value="{{type}}">{{localize name}}</option>
+                {{#each config.chassisTypes as |type name|}}
+                  <option value="{{name}}">{{localize type.label}}</option>
                 {{/each}}
               {{/select}}
             </select>

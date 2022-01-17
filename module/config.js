@@ -1,10 +1,31 @@
 export const salvage = {};
 
-salvage.chassisSizes = {
-  "light": "salvage-union.sheets.actor.mech.light",
-  "medium": "salvage-union.sheets.actor.mech.medium",
-  "heavy": "salvage-union.sheets.actor.mech.heavy"
-};
+salvage.chassisTypes = {
+  light: {
+    label: "salvage-union.sheets.actor.mech.light",
+    systems: 8,
+    modules: 4,
+    sp: 5,
+    ep: 10,
+    heat: 10
+  },
+  standard: {
+    label: "salvage-union.sheets.actor.mech.standard",
+    systems: 12,
+    modules: 3,
+    sp: 10,
+    ep: 10,
+    heat: 10
+  },
+  heavy: {
+    label: "salvage-union.sheets.actor.mech.heavy",
+    systems: 16,
+    modules: 2,
+    sp: 15,
+    ep: 10,
+    heat: 10
+  }
+}
 
 salvage.colorClasses = {
   "atlas": "coral",
