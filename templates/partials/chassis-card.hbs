@@ -1,9 +1,11 @@
 <section class="item {{type}}" data-item-id="{{_id}}">
   <h2 class="title">
     {{#if inChat}}
-    <span class="invert">{{name}}</span>
+    <span class="invert">{{#if data.displayName}}{{data.displayName}}{{else}}{{name}}{{/if}}</span>
     {{else}}
-    <span class="item-context-menu sendToChat invert" data-item-id="{{_id}}"><a>{{name}}</a></span>
+    <span class="item-context-menu sendToChat invert" data-item-id="{{_id}}">
+      <a>{{#if data.displayName}}{{data.displayName}}{{else}}{{name}}{{/if}}</a>
+    </span>
     {{/if}}
   </h2>
 
