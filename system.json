@@ -6,7 +6,7 @@
   "version": "0.0.16",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/raw/main/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/archive/main/salvage-union-foundry-vtt-unofficial-main.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.0.16/downloads/salvage-union-v0.0.16.zip",
   "minimumCoreVersion": "9.238",
   "compatibleCoreVersion": "9.242",
   "esmodules":[
