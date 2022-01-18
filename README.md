@@ -6,7 +6,7 @@ A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/proj
 ## Installation
 1. Go to the Game Systems tab of the Foundry Configuration and Setup menu.
 2. Click Install System.
-3. In the Manifest URL box at the bottom of the Install System dialog, paste the following URL: `https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/raw/main/system.json`
+3. In the Manifest URL box at the bottom of the Install System dialog, paste the following URL: `https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json`
 4. Click the Install button.
 
 ## Features
