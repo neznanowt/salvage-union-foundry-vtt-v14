@@ -74,6 +74,24 @@
       border: none;
     }
   }
+
+  table.stats{
+    tr{
+      td{
+        width: 125px;
+        &:first-child{
+          width: auto;
+        }
+
+        input, select{
+          width: calc(100% - 4px);
+        }
+        input[type="number"], select{
+          text-align:center;
+        }
+      }
+    }
+  }
 }
 
 @import "./sheets/item.less";

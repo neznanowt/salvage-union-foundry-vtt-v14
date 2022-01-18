@@ -13,7 +13,7 @@
       {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
       <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
-      <table>
+      <table class="stats">
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.structure"}}:</label></td>
           <td>
@@ -41,37 +41,13 @@
 
     <section class="cell equipment">
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
-      {{#if modules}}
-        <div class="item-list">
-          {{#each modules as |item|}}
-            {{> "systems/salvage-union/templates/partials/item-card.hbs" item npc=true}}
-          {{/each}}
-        </div>
-      {{else}}
-        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
-      {{/if}}
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=modules npc=true}}
 
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
-      {{#if systems}}
-        <div class="item-list">
-          {{#each systems as |item|}}
-            {{> "systems/salvage-union/templates/partials/item-card.hbs" item npc=true}}
-          {{/each}}
-        </div>
-      {{else}}
-        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
-      {{/if}}
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=systems npc=true}}
 
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
-      {{#if abilities}}
-        <div class="item-list">
-          {{#each abilities as |item|}}
-            {{> "systems/salvage-union/templates/partials/item-card.hbs" item npc=true}}
-          {{/each}}
-        </div>
-      {{else}}
-        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
-      {{/if}}
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=abilities npc=true}}
     </section>
   </section>
 </form>

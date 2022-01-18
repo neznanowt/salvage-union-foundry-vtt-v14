@@ -1,6 +1,8 @@
 {{#if salvage}}
   <h2><span class="invert">{{localize "salvage-union.common.salvage"}}</span></h2>
+  <div class="item-list">
   {{#each salvage as |item|}}
-    {{> "systems/salvage-union/templates/partials/item-card.hbs" item}}
+    {{> "systems/salvage-union/templates/partials/salvage-card.hbs" item}}
   {{/each}}
+  </div>
 {{/if}}

@@ -39,7 +39,7 @@
       </table>
 
       <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
-      <table>
+      <table class="stats">
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.pilot.health"}}:</label></td>
           <td>
@@ -70,31 +70,15 @@
       </table>
 
       {{> "systems/salvage-union/templates/partials/inventory.hbs" inventory header="pilot.inventory"}}
-      {{> "systems/salvage-union/templates/partials/salvage.hbs" null salvage=salvage }}
+      {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=salvage }}
     </section>
 
     <section id="equipment" class="cell column">
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.equipment"}}</span></h2>
-      {{#if equipment}}
-        <div class="item-list">
-          {{#each equipment as |equip|}}
-            {{> "systems/salvage-union/templates/partials/item-card.hbs" equip}}
-          {{/each}}
-        </div>
-      {{else}}
-        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
-      {{/if}}
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=equipment}}
 
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.abilities"}}</span></h2>
-      {{#if abilities}}
-        <div class="item-list">
-          {{#each abilities as |ability|}}
-            {{> "systems/salvage-union/templates/partials/item-card.hbs" ability}}
-          {{/each}}
-        </div>
-      {{else}}
-        <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
-      {{/if}}
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=abilities}}
     </section>
   </section>
 </form>

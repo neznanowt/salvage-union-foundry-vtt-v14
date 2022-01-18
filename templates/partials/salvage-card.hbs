@@ -1,0 +1,15 @@
+<section class="item {{type}}" data-item-id="{{_id}}">
+  <h3 class="title {{titleClass}}">
+    {{#if inChat}}
+    {{name}}
+    {{else}}
+    <span class="item-context-menu sendToChat" data-item-id="{{_id}}"><a>{{name}}</a></span>
+    {{/if}}
+
+    {{#if data.tech-level}}
+    <small class="invert">{{localize (tr_path "salvage-union.salvage" data.tech-level)}}</small>
+    {{/if}}
+  </h3>
+
+  {{{data.description}}}
+</section>
