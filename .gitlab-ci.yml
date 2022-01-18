@@ -44,7 +44,7 @@ build:
     - apt-get install zip
 
     # zip whitelist of files to distribute
-    - zip $ZIP_FILE_NAME -r images lang module packs/*.db styles/*.css styles/fonts/* styles/images/* templates salvage-union.js README.md system.json template.json
+    - zip $ZIP_FILE_NAME -r images lang module packs/*.db styles/*.css styles/fonts styles/images templates salvage-union.js README.md system.json template.json
   artifacts:
     # include the system json and created zip file as artifacts of the job
     paths:
