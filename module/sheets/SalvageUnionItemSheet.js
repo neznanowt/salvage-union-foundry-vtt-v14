@@ -5,6 +5,13 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     return `systems/salvage-union/templates/sheets/item-sheet.hbs`;
   };
 
+  static get defaultOptions(){
+    return mergeObject(super.defaultOptions, {
+      width: 500,
+      height: 750
+    });
+  }
+
   getData(){
     const context = super.getData();
     context.config = CONFIG.salvage;
@@ -52,8 +59,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     }
     if (data.type !== 'RollTable') return false;
     
-    let item = this.item;
-    item.update({
+    this.item.update({
       data: {
         table_id: data.id
       }
@@ -79,9 +85,9 @@ export default class SalvageUnionItemSheet extends ItemSheet {
    */
   _onEditTable(event){
     event.preventDefault();
-    let element = event.currentTarget;
-    let tableId = element.dataset.tableId;
-    let table = Helpers.fetchTableById(tableId);
+    const element = event.currentTarget;
+    const tableId = element.dataset.tableId;
+    const table = Helpers.fetchTableById(tableId);
     new RollTableConfig(table).render(true);
   }
 };

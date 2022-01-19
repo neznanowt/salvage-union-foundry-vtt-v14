@@ -6,15 +6,15 @@ import * as Helpers from "./helpers.js"
  * @returns A ChatMessage.create response
  */
 export async function RollItemTable(item){
-  let tableId = item.data.table_id;
-  let table = Helpers.fetchTableById(tableId);
+  const tableId = item.data.table_id;
+  const table = Helpers.fetchTableById(tableId);
 
   if(table){
-    let result = await table.draw({displayChat: false});
+    const result = await table.draw({displayChat: false});
 
     // Setup the roll template
     const messageTemplate = "systems/salvage-union/templates/chat/item-table-roll.hbs";
-    let templateContext = {
+    const templateContext = {
       name: item.name,
       result: result.results[0],
       data: item.data,
@@ -22,7 +22,7 @@ export async function RollItemTable(item){
     }
 
     // Setup the chat message
-    let chatData = {
+    const chatData = {
       user: game.user._id,
       speaker: ChatMessage.getSpeaker(),
       roll: result.roll,

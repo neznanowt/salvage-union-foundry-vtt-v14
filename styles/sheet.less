@@ -75,20 +75,27 @@
     }
   }
 
-  table.stats{
-    tr{
-      td{
+  
+  table{
+    tr td{
+      &:first-child{
+        width: auto;
+      }
+      input, select{
+        width: calc(100% - 4px);
+      }
+      input[type="number"], select{
+        text-align:center;
+      }
+    }
+    &.stats{
+      tr td {
         width: 125px;
-        &:first-child{
-          width: auto;
-        }
-
-        input, select{
-          width: calc(100% - 4px);
-        }
-        input[type="number"], select{
-          text-align:center;
-        }
+      }
+    }
+    &.values{
+      tr td{
+        width: 250px;
       }
     }
   }

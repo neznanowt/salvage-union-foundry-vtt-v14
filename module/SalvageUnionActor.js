@@ -29,7 +29,7 @@ export default class SalvageUnionActor extends Actor {
       }
 
       this.update({
-        data:{
+        data: {
           sp: { value: maxSp, max: maxSp },
           "energy-points": { value: maxEp, max: maxEp },
           heat: { value: 0, max: maxHeat }

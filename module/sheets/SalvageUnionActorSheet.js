@@ -76,10 +76,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     
     switch (context.data.type) {
       case "mech":
-        let chassis = filter_items(context.data.items, "chassis")[0];
+        const chassis = filter_items(context.data.items, "chassis")[0];
         let moduleSlots = 0, systemSlots = 0;
         if(chassis){
-          let chassisDefaults = context.config.chassisTypes[chassis.data.size]
+          const chassisDefaults = context.config.chassisTypes[chassis.data.size]
           chassis.results = this.fetchTableResults(chassis);
 
           inventory.capacity += chassis.data.cargo;
@@ -207,7 +207,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
    */
   fetchTableResults(item){
     if(!item) return [];
-    let table = Helpers.fetchTableById(item.data.table_id);
+    const table = Helpers.fetchTableById(item.data.table_id);
     if(!table) return [];
     return Helpers.fetchTableResults(table);
   }
@@ -222,6 +222,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     Dice.RollItemTable(item.data);
   }
 
+  /**
+   * Post an item into the Chat
+   * @param {Event} event The triggering event
+   */
   _sendItemToChat(event){
     event.preventDefault();
     const item = this.actor.items.get(event.currentTarget.dataset.itemId);

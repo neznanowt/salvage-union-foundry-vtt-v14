@@ -8,19 +8,19 @@ export default class SalvageUnionItem extends Item {
    * @returns Promise
    */
   async toChat(){
-    let chatData = {
+    const chatData = {
       user: game.user._id,
       speaker: ChatMessage.getSpeaker()
     };
 
-    let owner_id = (this.actor != undefined ? this.actor.id : null)
+    const owner_id = (this.actor != undefined ? this.actor.id : null)
 
     if(this.data.data.table_id){
       const table = Helpers.fetchTableById(this.data.data.table_id);
       this.data.results = Helpers.fetchTableResults(table);
     }
 
-    let cardData = {
+    const cardData = {
       ...this.data,
       owner: owner_id
     }

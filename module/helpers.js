@@ -5,13 +5,13 @@
  * @param {Boolean} [sort] Whether the collection should be sorted (default false)
  * @returns The filtered, sorted list
  */
- export function filter_items(collection, type, sort=false) {
-  var items = collection.filter((element) => {
+export function filter_items(collection, type, sort=false) {
+  let items = collection.filter(element => {
     return element.type == type;
   });
 
   if(sort){
-    return items.sort((a,b) => {
+    return items.sort((a, b) => {
       if(a.name < b.name) return -1;
       return 1;
     });
@@ -38,7 +38,7 @@ export function fetchTableById(tableId) {
  * @returns The results sorted by range
  */
 export function fetchTableResults(table){
-  return table.data.results.contents.sort((a,b) => {
+  return table.data.results.contents.sort((a, b) => {
     if(a.data.range[0] < b.data.range[1]) return 1;
     return -1;
   });

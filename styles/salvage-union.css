@@ -267,19 +267,22 @@ button {
 .salvage-union.sheet textarea:disabled {
   border: none;
 }
+.salvage-union.sheet table tr td:first-child {
+  width: auto;
+}
+.salvage-union.sheet table tr td input,
+.salvage-union.sheet table tr td select {
+  width: calc(100% - 4px);
+}
+.salvage-union.sheet table tr td input[type="number"],
+.salvage-union.sheet table tr td select {
+  text-align: center;
+}
 .salvage-union.sheet table.stats tr td {
   width: 125px;
 }
-.salvage-union.sheet table.stats tr td:first-child {
-  width: auto;
-}
-.salvage-union.sheet table.stats tr td input,
-.salvage-union.sheet table.stats tr td select {
-  width: calc(100% - 4px);
-}
-.salvage-union.sheet table.stats tr td input[type="number"],
-.salvage-union.sheet table.stats tr td select {
-  text-align: center;
+.salvage-union.sheet table.values tr td {
+  width: 250px;
 }
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
   border: 1px solid #F47853;
