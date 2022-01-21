@@ -13,27 +13,27 @@
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.profile"}}</span></h2>
       <table>
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.callsign"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.callsign"}}</label></td>
           <td><input type="text" name="data.callsign" value="{{data.data.callsign}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.callsign"}}" /></td>
         </tr>
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.background"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.background"}}</label></td>
           <td><input type="text" name="data.background" value="{{data.data.background}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.background"}}" /></td>
         </tr>
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.ideal"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.ideal"}}</label></td>
           <td><input type="text" name="data.ideal" value="{{data.data.ideal}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.ideal"}}" /></td>
         </tr>
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.flaw"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.flaw"}}</label></td>
           <td><input type="text" name="data.flaw" value="{{data.data.flaw}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.flaw"}}" /></td>
         </tr>
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.keepsake"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.keepsake"}}</label></td>
           <td><input type="text" name="data.keepsake" value="{{data.data.keepsake}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.keepsake"}}" /></td>
         </tr>
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.motto"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.motto"}}</label></td>
           <td><input type="text" name="data.motto" value="{{data.data.motto}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.motto"}}" /></td>
         </tr>
       </table>
@@ -41,7 +41,7 @@
       <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
       <table class="stats">
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.health"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.health"}}</label></td>
           <td>
             <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" min="0" max="{{data.data.hp.max}}" />
           </td>
@@ -50,7 +50,7 @@
           </td>
         </tr>
         <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}:</label></td>
+          <td><label>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}</label></td>
           <td>
             <input type="number" name="data.ability-points.value" value="{{data.data.ability-points.value}}" min="0" max="{{data.data.ability-points.max}}" />
           </td>
@@ -58,8 +58,11 @@
             <input type="number" name="data.ability-points.max" value="{{data.data.ability-points.max}}" min="0" max="50" />
           </td>
         </tr>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.stress"}}:</label></td>
+        <tr class="{{#if (gte data.data.stress.value data.data.stress.max)}}danger{{/if}}">
+          <td>
+            <label>{{localize "salvage-union.sheets.actor.pilot.stress"}}</label>
+            <a class="capacityRoll" data-value="{{data.data.stress.value}}" data-type="stress"><i class="fas fa-dice-d20"></i></a>
+          </td>
           <td>
             <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" min="0" max="{{data.data.stress.max}}" />
           </td>

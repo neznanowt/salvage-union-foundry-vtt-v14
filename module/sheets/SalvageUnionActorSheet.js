@@ -77,7 +77,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     switch (context.data.type) {
       case "mech":
         const chassis = filter_items(context.data.items, "chassis")[0];
-        let moduleSlots = 0, systemSlots = 0;
+        let moduleSlots = 0, systemSlots = 0, heatMax = 0;
         if(chassis){
           const chassisDefaults = context.config.chassisTypes[chassis.data.size]
           chassis.results = this.fetchTableResults(chassis);
@@ -85,10 +85,12 @@ export default class SalvageUnionActorSheet extends ActorSheet {
           inventory.capacity += chassis.data.cargo;
           moduleSlots = chassis.data.moduleSlots || chassisDefaults.modules;
           systemSlots = chassis.data.systemSlots || chassisDefaults.systems;
+          heatMax = chassis.data.heat || chassisDefaults.heat;
         }
         context.chassis = chassis;
         context.moduleSlots = moduleSlots;
         context.systemSlots = systemSlots;
+        context.heatMax = heatMax;
 
         modules = filter_items(context.data.items, "module");
         let moduleSlotsUsed = 0;
@@ -190,8 +192,13 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   activateListeners(html){
     if(this.isEditable){
       if(this.actor.isOwner){
-        html.find('.rollable-table-roll').click(this._rollItemTable.bind(this));
         new ContextMenu(html, ".item-context-menu", this.itemContextMenu);
+
+        html.find('.rollable-table-roll').click(this._rollItemTable.bind(this));
+
+        if(this.actor.type == 'mech' || this.actor.type == 'pilot'){
+          html.find('.capacityRoll').click(this._rollCapacity.bind(this));
+        }
       }
     }
     html.find('.sendToChat').click(this._sendItemToChat.bind(this));
@@ -230,5 +237,17 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     event.preventDefault();
     const item = this.actor.items.get(event.currentTarget.dataset.itemId);
     item.toChat();
+  }
+
+  /**
+   * Roll a d20 vs. current Heat and post the result
+   * @param {Event} event The triggering event
+   */
+  _rollCapacity(event){
+    event.preventDefault();
+    const target = event.currentTarget.dataset;
+    const type = target.type
+    const value = target.value;
+    Dice.CapacityRoll(value, type);
   }
 };

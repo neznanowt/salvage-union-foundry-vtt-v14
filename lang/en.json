@@ -89,7 +89,14 @@
       "drop-item-rejected": "Item '{item}' is not permitted on Actor '{actor}'"
     },
     "chat": {
-      "roll-result": "Your roll: {roll}"
+      "roll-result": "Your roll: {roll}",
+      "roll-result-target": "Target: {target} // Roll: {roll}",
+      "heat-roll": "Heat Exceeded",
+      "heat-pass": "<p>Pass!</p>",
+      "heat-fail": "<p>Your Reactor has overloaded! Roll on the <strong>Reactor Overload Table</strong> to see what happens to your Mech.</p>",
+      "stress-roll": "Stress Exceeded",
+      "stress-pass": "<p>Pass!</p>",
+      "stress-fail": "<p>Your Stress has overloaded! Roll on the <strong>Stress Overload Table</strong> to see what happens to your Pilot.</p>"
     },
     "salvage": {
       "tech-level": "Tech Level",

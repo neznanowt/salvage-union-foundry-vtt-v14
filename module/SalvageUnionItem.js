@@ -3,6 +3,15 @@ import * as Helpers from "./helpers.js";
 export default class SalvageUnionItem extends Item {
   chatTemplate = "systems/salvage-union/templates/chat/item.hbs";
 
+  get heatMax(){
+    if(this.type !== "chassis") return null;
+    const chassisDefaults = CONFIG.salvage.chassisTypes[this.data.size];
+    const myHeatValue = this.data.heat;
+
+    if(myHeatValue) return myHeatValue;
+    return chassisDefaults.heat;
+  }
+
   /**
    * Look up an item's details and send it to the chat
    * @returns Promise

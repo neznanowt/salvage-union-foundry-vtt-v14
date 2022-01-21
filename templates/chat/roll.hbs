@@ -1,0 +1,15 @@
+<div class="salvage-union">
+  <section class="item {{type}}">
+    <h2 class="title {{titleClass}}">
+      <span class="item-context-menu">{{localize name}}</span>
+    </h2>
+
+    <p class="center">
+      <span class="invert all-caps {{#if fail}}danger{{/if}}">
+        <strong>{{localize "salvage-union.chat.roll-result-target" target=value roll=roll.total }}</strong>
+      </span>
+    </p>
+
+    {{{localize (tr_path "salvage-union.chat" description)}}}
+  </section>
+</div>

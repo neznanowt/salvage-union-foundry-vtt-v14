@@ -34,3 +34,33 @@ export async function RollItemTable(item){
     return ChatMessage.create(chatData);
   }
 }
+
+export async function CapacityRoll(value, type){
+  const roll = new Roll('1d20');
+  await roll.roll();
+
+  const result = roll.total;
+  const fail = (result <= value);
+
+  const description = fail ? `${type}-fail` : `${type}-pass`;
+  const messageTemplate = "systems/salvage-union/templates/chat/roll.hbs";
+
+  const templateContext = {
+    name: `salvage-union.chat.${type}-roll`,
+    value: value,
+    roll: roll,
+    fail: fail,
+    description: description
+  }
+
+  const chatData = {
+    user: game.user._id,
+    speaker: ChatMessage.getSpeaker(),
+    roll: roll,
+    content: await renderTemplate(messageTemplate, templateContext),
+    sound: CONFIG.sounds.dice,
+    type: CONST.CHAT_MESSAGE_TYPES.ROLL
+  };
+
+  return ChatMessage.create(chatData);
+}
