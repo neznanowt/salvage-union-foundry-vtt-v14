@@ -112,7 +112,8 @@
       "ep": null,
       "heat": null,
       "systemSlots": null,
-      "moduleSlots": null
+      "moduleSlots": null,
+      "status": 0
     },
     "system": {
       "templates": ["mech-item", "has-description", "rollable"]

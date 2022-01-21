@@ -14,7 +14,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
 
   getData(){
     const context = super.getData();
-    context.config = CONFIG.salvage;
+    context.config = CONFIG.SALVAGE;
     
     let table;
     let results;

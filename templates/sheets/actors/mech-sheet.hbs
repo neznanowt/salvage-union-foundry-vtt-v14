@@ -55,10 +55,10 @@
 
     <section class="cell equipment">
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=modules}}
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=modules activeStatus=activeStatus}}
 
       <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=systems}}
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=systems activeStatus=activeStatus}}
     </section>
   </section>
 </form>

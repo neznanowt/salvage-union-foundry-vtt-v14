@@ -89,6 +89,7 @@
       "drop-item-rejected": "Item '{item}' is not permitted on Actor '{actor}'"
     },
     "chat": {
+      "send-to-chat": "Send to Chat",
       "roll-result": "Your roll: {roll}",
       "roll-result-target": "Target: {target} // Roll: {roll}",
       "heat-roll": "Heat Exceeded",
@@ -104,6 +105,12 @@
       "tech-2": "TECH 2",
       "tech-3": "TECH 3",
       "exotic": "EXOTIC"
+    },
+    "status": {
+      "active": "Active",
+      "damaged": "Damaged",
+      "destroyed": "Destroyed",
+      "toggle-status": "Toggle status"
     }
   }
 }

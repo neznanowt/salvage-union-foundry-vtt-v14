@@ -1,4 +1,4 @@
-import { salvage } from "./module/config.js";
+import { SALVAGE } from "./module/config.js";
 import SalvageUnionActor from "./module/SalvageUnionActor.js";
 import SalvageUnionItem from "./module/SalvageUnionItem.js";
 import SalvageUnionItemSheet from "./module/sheets/SalvageUnionItemSheet.js";
@@ -10,7 +10,7 @@ import preloadHandlebarsTemplates from "./module/preload.js";
 Hooks.once("init", function(){
   console.log("salvage-union | Initialising Salvage Union (Unofficial) system...");
 
-  CONFIG.salvage = salvage;
+  CONFIG.SALVAGE = SALVAGE;
   CONFIG.Item.documentClass = SalvageUnionItem;
   CONFIG.Actor.documentClass = SalvageUnionActor;
 
@@ -50,6 +50,14 @@ Hooks.once("init", function(){
     const cost_regex = /{cost=(\d+[EA]P)}/g; // e.g. {cost=3EP}
     if(description) return description.replace(cost_regex, '<span class="item-cost">$1</span>');
     return null;
+  });
+
+  Handlebars.registerHelper("statusClass", status => {
+    return CONFIG.SALVAGE.statusClasses[status];
+  });
+
+  Handlebars.registerHelper("statusLabel", status => {
+    return CONFIG.SALVAGE.statusLabels[status];
   });
 
   // TinyMCE styling

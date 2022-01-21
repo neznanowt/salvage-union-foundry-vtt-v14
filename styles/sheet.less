@@ -99,6 +99,34 @@
       }
     }
   }
+
+  .item{
+    h2{
+      small i{
+        display: none;
+      }
+      &:hover small i{
+        display: inline;
+      }
+    }
+    &.damaged{
+      .item-description{
+        opacity: 0.5;
+      }
+    }
+    &.destroyed{
+      h2{
+        color: @bg-color;
+        background: @rust;
+        .item-slots{
+          border-color: @bg-color;
+        }
+      }
+      .item-description{
+        display: none;
+      }
+    }
+  }
 }
 
 @import "./sheets/item.less";

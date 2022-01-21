@@ -5,7 +5,7 @@ export default class SalvageUnionItem extends Item {
 
   get heatMax(){
     if(this.type !== "chassis") return null;
-    const chassisDefaults = CONFIG.salvage.chassisTypes[this.data.size];
+    const chassisDefaults = CONFIG.SALVAGE.chassisTypes[this.data.size];
     const myHeatValue = this.data.heat;
 
     if(myHeatValue) return myHeatValue;

@@ -1,4 +1,4 @@
-<section class="item {{type}}" data-item-id="{{_id}}">
+<section class="item {{type}} {{statusClass data.status}}" data-item-id="{{_id}}">
   <h2 class="title {{titleClass}}">
     {{#unless (or npc (eq type "chassis"))}}
     {{#if (gt data.ap 0)}}
@@ -23,14 +23,32 @@
     {{#if inChat}}
     {{name}}
     {{else}}
-    <span class="item-context-menu sendToChat" data-item-id="{{_id}}"><a>{{name}}</a></span>
+    <span class="item-context-menu" data-item-id="{{_id}}"><a>{{name}}</a></span>
     {{/if}}
 
     {{#if data.tech-level}}
     <small class="invert">{{localize (tr_path "salvage-union.salvage" data.tech-level)}}</small>
     {{/if}}
+
+    {{#unless inChat}}
+      {{#if (and data.status (gt data.status activeStatus))}}
+        <small class="invert all-caps">{{localize (statusLabel data.status)}}</small>
+      {{/if}}
+
+      <small>
+      <a class="sendToChat" data-item-id="{{_id}}">
+        <i class="fas fa-comments" title="{{localize "salvage-union.chat.send-to-chat"}}"></i>
+      </a>
+      {{#if (or (eq type "module") (eq type "system"))}}
+      <a class="toggleDamage" data-item-id="{{_id}}">
+        <i class="fas fa-hammer" title="{{localize "salvage-union.status.toggle-status"}}"></i>
+      </a>
+      {{/if}}
+      </small>
+    {{/unless}}
   </h2>
 
+  <div class="item-description">
   {{#unless hideDescription}}
     {{{addInlineCosts data.description}}}
   {{/unless}}
@@ -42,4 +60,5 @@
   {{#if (and data.salvage inChat)}}
     <p><strong>{{data.salvage}}</strong></p>
   {{/if}}
+  </div>
 </section>

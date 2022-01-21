@@ -58,7 +58,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
   getData(){
     const context = super.getData();
-    context.config = CONFIG.salvage;
+    context.config = CONFIG.SALVAGE;
 
     // Fetch all the salvage
     let salvage = filter_items(context.data.items, "salvage");
@@ -76,6 +76,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     
     switch (context.data.type) {
       case "mech":
+        context.activeStatus = CONFIG.SALVAGE.statusTypes.ACTIVE;
+
         const chassis = filter_items(context.data.items, "chassis")[0];
         let moduleSlots = 0, systemSlots = 0, heatMax = 0;
         if(chassis){
@@ -199,6 +201,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         if(this.actor.type == 'mech' || this.actor.type == 'pilot'){
           html.find('.capacityRoll').click(this._rollCapacity.bind(this));
         }
+        if(this.actor.type == 'mech'){
+          html.find('.toggleDamage').click(this._toggleDamage.bind(this));
+        }
       }
     }
     html.find('.sendToChat').click(this._sendItemToChat.bind(this));
@@ -249,5 +254,21 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const type = target.type
     const value = target.value;
     Dice.CapacityRoll(value, type);
+  }
+
+  /**
+   * Change a mech's System or Module repair status
+   * @param {Event} event The triggering event
+   */
+  _toggleDamage(event){
+    event.preventDefault();
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
+    let newStatus = (item.data.data.status || 0) + 1;
+    if(newStatus > 2) newStatus = 0;
+    item.update({
+      data: {
+        status: newStatus
+      }
+    });
   }
 };
