@@ -1,5 +1,5 @@
 <div class="salvage-union">
-  <section class="item {{type}}">
+  <section class="item {{type}} {{statusClass data.status}}">
     <h2 class="title {{titleClass}}">
       {{#if (gt data.ap 0)}}
       <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
@@ -14,6 +14,10 @@
       {{/if}}
 
       <span class="item-context-menu">{{name}}</span>
+
+      {{#if (and data.status (gt data.status 0))}}
+      <small class="invert all-caps">{{localize (statusLabel data.status)}}</small>
+      {{/if}}
     </h2>
 
     {{{data.description}}}

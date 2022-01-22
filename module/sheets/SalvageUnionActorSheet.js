@@ -201,7 +201,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         if(this.actor.type == 'mech' || this.actor.type == 'pilot'){
           html.find('.capacityRoll').click(this._rollCapacity.bind(this));
         }
-        if(this.actor.type == 'mech'){
+        if(this.actor.type == 'mech' || this.actor.type == 'npc-mech'){
           html.find('.toggleDamage').click(this._toggleDamage.bind(this));
         }
       }

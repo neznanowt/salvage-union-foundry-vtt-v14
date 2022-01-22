@@ -110,7 +110,7 @@
       "active": "Active",
       "damaged": "Damaged",
       "destroyed": "Destroyed",
-      "toggle-status": "Toggle status"
+      "toggle-status": "Toggle Damage"
     }
   }
 }

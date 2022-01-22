@@ -23,28 +23,24 @@
     {{#if inChat}}
     {{name}}
     {{else}}
-    <span class="item-context-menu" data-item-id="{{_id}}"><a>{{name}}</a></span>
+    <span class="item-context-menu sendToChat" data-item-id="{{_id}}"><a>{{name}}</a></span>
     {{/if}}
 
     {{#if data.tech-level}}
     <small class="invert">{{localize (tr_path "salvage-union.salvage" data.tech-level)}}</small>
     {{/if}}
+    {{#if (and data.status (gt data.status 0))}}
+      <small class="invert all-caps">{{localize (statusLabel data.status)}}</small>
+    {{/if}}
 
     {{#unless inChat}}
-      {{#if (and data.status (gt data.status activeStatus))}}
-        <small class="invert all-caps">{{localize (statusLabel data.status)}}</small>
-      {{/if}}
-
-      <small>
-      <a class="sendToChat" data-item-id="{{_id}}">
-        <i class="fas fa-comments" title="{{localize "salvage-union.chat.send-to-chat"}}"></i>
-      </a>
       {{#if (or (eq type "module") (eq type "system"))}}
+      <small>
       <a class="toggleDamage" data-item-id="{{_id}}">
-        <i class="fas fa-hammer" title="{{localize "salvage-union.status.toggle-status"}}"></i>
+        <i class="fas fa-tools" title="{{localize "salvage-union.status.toggle-status"}}"></i>
       </a>
-      {{/if}}
       </small>
+      {{/if}}
     {{/unless}}
   </h2>
 

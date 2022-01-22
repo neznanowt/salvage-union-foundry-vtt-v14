@@ -107,6 +107,18 @@
       }
     }
   }
+
+  .item{
+    h2 small a.toggleDamage{
+      color: @grey;
+      &:hover{ color: @text-color; }
+    }
+    &.damaged, &.destroyed{
+      h2 small a.toggleDamage{ color: @rust; }
+    }
+    &.damaged h2 .invert{ background-color: @coral; }
+    &.destroyed h2 .invert{ background-color: @rust; }
+  }
 }
 
 @import "./sheet.less";

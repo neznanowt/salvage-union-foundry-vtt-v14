@@ -156,6 +156,22 @@ button {
   text-align: right;
   content: counter(item) ".";
 }
+.salvage-union .item h2 small a.toggleDamage {
+  color: #B0B0B0;
+}
+.salvage-union .item h2 small a.toggleDamage:hover {
+  color: black;
+}
+.salvage-union .item.damaged h2 small a.toggleDamage,
+.salvage-union .item.destroyed h2 small a.toggleDamage {
+  color: #A64735;
+}
+.salvage-union .item.damaged h2 .invert {
+  background-color: #F47853;
+}
+.salvage-union .item.destroyed h2 .invert {
+  background-color: #A64735;
+}
 .salvage-union.sheet {
   color: black;
   background: white;
@@ -284,24 +300,9 @@ button {
 .salvage-union.sheet table.values tr td {
   width: 250px;
 }
-.salvage-union.sheet .item h2 small i {
-  display: none;
-}
-.salvage-union.sheet .item h2:hover small i {
-  display: inline;
-}
-.salvage-union.sheet .item.damaged .item-description {
-  opacity: 0.5;
-}
-.salvage-union.sheet .item.destroyed h2 {
-  color: white;
-  background: #A64735;
-}
-.salvage-union.sheet .item.destroyed h2 .item-slots {
-  border-color: white;
-}
-.salvage-union.sheet .item.destroyed .item-description {
-  display: none;
+.salvage-union.sheet .capacityRoll {
+  display: inline-block;
+  margin: 0 0.5rem 0;
 }
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
   border: 1px solid #F47853;

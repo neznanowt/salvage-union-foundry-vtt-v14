@@ -61,7 +61,7 @@
         <tr class="{{#if (gte data.data.stress.value data.data.stress.max)}}danger{{/if}}">
           <td>
             <label>{{localize "salvage-union.sheets.actor.pilot.stress"}}</label>
-            <a class="capacityRoll" data-value="{{data.data.stress.value}}" data-type="stress"><i class="fas fa-dice-d20"></i></a>
+            <a class="capacityRoll pull-right" data-value="{{data.data.stress.value}}" data-type="stress"><i class="fas fa-dice-d20"></i></a>
           </td>
           <td>
             <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" min="0" max="{{data.data.stress.max}}" />
