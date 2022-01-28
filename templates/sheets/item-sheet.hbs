@@ -58,31 +58,31 @@
     </table>
 
     {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
-  </section>
 
-  {{#if table}}
-    <p class="center"><span class="invert all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
-    <ul class="roll-table-results">
-    {{#each results as |result|}}
-      <li>
-        <strong>{{{range result.data.range}}}:</strong>
-        {{result.data.text}}
-      </li>
-    {{/each}}
-    </ul>
-    <p class="right">
-      <a class="rollable-table-edit" data-table-id="{{table.id}}">
-        <i class="fas fa-edit" title="{{localize "salvage-union.common.edit"}}"></i>
-        {{localize "salvage-union.sheets.items.edit-rollable-table"}}
-      </a>
-      <a class="rollable-table-clear">
-        <i class="fas fa-ban" title="{{localize "salvage-union.common.delete"}}"></i>
-        {{localize "salvage-union.sheets.items.clear-rollable-table"}}
-      </a>
-    </p>
-  {{else}}
-    <div class="rollable-table-drop-target">
-      {{localize "salvage-union.sheets.items.drop-rollable-table"}}
-    </div>
-  {{/if}}
+    {{#if table}}
+      <p class="center"><span class="invert all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
+      <ul class="roll-table-results">
+      {{#each results as |result|}}
+        <li>
+          <strong>{{{range result.data.range}}}:</strong>
+          {{result.data.text}}
+        </li>
+      {{/each}}
+      </ul>
+      <p class="right">
+        <a class="rollable-table-edit" data-table-id="{{table.id}}">
+          <i class="fas fa-edit" title="{{localize "salvage-union.common.edit"}}"></i>
+          {{localize "salvage-union.sheets.items.edit-rollable-table"}}
+        </a>
+        <a class="rollable-table-clear">
+          <i class="fas fa-ban" title="{{localize "salvage-union.common.delete"}}"></i>
+          {{localize "salvage-union.sheets.items.clear-rollable-table"}}
+        </a>
+      </p>
+    {{else}}
+      <div class="rollable-table-drop-target">
+        {{localize "salvage-union.sheets.items.drop-rollable-table"}}
+      </div>
+    {{/if}}
+  </section>
 </form>

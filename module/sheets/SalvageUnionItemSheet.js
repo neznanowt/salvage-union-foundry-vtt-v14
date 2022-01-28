@@ -2,29 +2,24 @@ import * as Helpers from "../helpers.js";
 
 export default class SalvageUnionItemSheet extends ItemSheet {
   get template(){
-    return `systems/salvage-union/templates/sheets/item-sheet.hbs`;
+    return 'systems/salvage-union/templates/sheets/item-sheet.hbs';
   };
 
   static get defaultOptions(){
-    return mergeObject(super.defaultOptions, {
-      width: 500,
-      height: 750
-    });
+    return mergeObject(super.defaultOptions, { width: 500, height: 750 });
   }
 
   getData(){
     const context = super.getData();
     context.config = CONFIG.SALVAGE;
     
-    let table;
-    let results;
+    let table, results;
     try {
       table = Helpers.fetchTableById(context.data.data.table_id);
       results = Helpers.fetchTableResults(table);
     } catch (error) {
       console.log(error);
     }
-    context.rollable = context.data.data.rollable;
     context.table = table;
     context.results = results;
 
@@ -57,13 +52,9 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     catch(err){
       return false;
     }
-    if (data.type !== 'RollTable') return false;
+    if(data === undefined || data.type !== 'RollTable') return false;
     
-    this.item.update({
-      data: {
-        table_id: data.id
-      }
-    });
+    this.item.update({ data: { table_id: data.id } });
   }
 
   /**
@@ -72,11 +63,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
    */
   _onClear(event){
     event.preventDefault();
-    this.item.update({
-      data: {
-        table_id: null
-      }
-    });
+    this.item.update({ data: { table_id: null } });
   }
 
   /**

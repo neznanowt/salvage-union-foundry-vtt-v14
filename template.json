@@ -90,7 +90,8 @@
         "slots": 0,
         "cargo": 0,
         "actor-type": "mech",
-        "salvage": ""
+        "salvage": "",
+        "status": 0
       }
     },
     "equipment": {
@@ -112,8 +113,7 @@
       "ep": null,
       "heat": null,
       "systemSlots": null,
-      "moduleSlots": null,
-      "status": 0
+      "moduleSlots": null
     },
     "system": {
       "templates": ["mech-item", "has-description", "rollable"]
