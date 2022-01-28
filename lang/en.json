@@ -60,7 +60,8 @@
           "ep-cost": "{cost}EP",
           "light": "Light",
           "standard": "Standard",
-          "heavy": "Heavy"
+          "heavy": "Heavy",
+          "roll-heat": "Roll Heat"
         },
         "pilot": {
           "profile": "Profile",
@@ -77,7 +78,8 @@
           "inventory": "Inventory",
           "equipment": "Equipment",
           "abilities": "Abilities",
-          "ap-cost": "{cost}AP"
+          "ap-cost": "{cost}AP",
+          "roll-stress": "Roll Stress"
         },
         "npc": {
           "abilities": "Abilities",

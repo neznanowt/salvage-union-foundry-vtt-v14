@@ -3,10 +3,10 @@
   "title": "Salvage Union (Unofficial)",
   "description": "Unofficial system for Salvage Union",
   "author": "aniki21",
-  "version": "0.0.19",
+  "version": "0.1.0",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.0.19/downloads/salvage-union-v0.0.19.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.1.0/downloads/salvage-union-v0.1.0.zip",
   "minimumCoreVersion": "9",
   "compatibleCoreVersion": "9",
   "esmodules":[

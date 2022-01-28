@@ -6,10 +6,8 @@
 </h3>
 <ol class="inventory">
   {{#each items as |item|}}
-    <li>
-      <span class="{{#if (gte @index ../capacity)}}danger{{/if}}">
-        {{#if item}}{{item}}{{else}}&mdash;{{/if}}
-      </span>
+    <li class="{{#if (gte @index ../capacity)}}danger{{/if}}">
+      {{#if item}}{{item}}{{else}}&mdash;{{/if}}
     </li>
   {{/each}}
 </ol>

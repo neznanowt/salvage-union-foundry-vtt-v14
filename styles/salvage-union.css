@@ -139,22 +139,25 @@ button {
   flex: 3 !important;
 }
 .salvage-union ol.inventory {
-  counter-reset: item;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
 }
 .salvage-union ol.inventory > li {
-  margin: 0;
+  margin: 0 1rem 0.5rem 0;
   padding: 0;
-  text-indent: -2em;
-  list-style-type: none;
-  counter-increment: item;
+  list-style-position: inside;
+  flex: 1;
+  min-width: calc(50% - 1rem);
+  max-width: calc(50% - 1rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.salvage-union ol.inventory > li:before {
-  display: inline-block;
-  width: 1.5em;
-  padding-right: 0.3em;
+.salvage-union ol.inventory > li::marker {
   font-weight: bold;
-  text-align: right;
-  content: counter(item) ".";
 }
 .salvage-union .item h2 small a.toggleDamage {
   color: #B0B0B0;
@@ -302,7 +305,7 @@ button {
 }
 .salvage-union.sheet .capacityRoll {
   display: inline-block;
-  margin: 0 0.5rem 0;
+  margin: 0 0.5rem;
 }
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
   border: 1px solid #F47853;

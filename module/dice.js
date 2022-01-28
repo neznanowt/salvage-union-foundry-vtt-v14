@@ -1,4 +1,4 @@
-import * as Helpers from "./helpers.js"
+import * as Helpers from './helpers.js'
 
 /**
  * Roll on the RollTable associated with an Item.
@@ -10,15 +10,16 @@ export async function RollItemTable(item){
   const table = Helpers.fetchTableById(tableId);
 
   if(table){
-    const result = await table.draw({displayChat: false});
+    const result = await table.draw({ displayChat: false });
 
     // Setup the roll template
-    const messageTemplate = "systems/salvage-union/templates/chat/item-table-roll.hbs";
+    const messageTemplate = 'systems/salvage-union/templates/chat/item-table-roll.hbs';
     const templateContext = {
       name: item.name,
       result: result.results[0],
       data: item.data,
-      roll: result.roll
+      roll: result.roll,
+      activeStatus: CONFIG.SALVAGE.statusTypes.ACTIVE
     }
 
     // Setup the chat message
@@ -36,14 +37,13 @@ export async function RollItemTable(item){
 }
 
 export async function CapacityRoll(value, type){
-  const roll = new Roll('1d20');
-  await roll.roll();
+  const roll = await new Roll('1d20').roll();
 
   const result = roll.total;
   const fail = (result <= value);
 
   const description = fail ? `${type}-fail` : `${type}-pass`;
-  const messageTemplate = "systems/salvage-union/templates/chat/roll.hbs";
+  const messageTemplate = 'systems/salvage-union/templates/chat/roll.hbs';
 
   const templateContext = {
     name: `salvage-union.chat.${type}-roll`,

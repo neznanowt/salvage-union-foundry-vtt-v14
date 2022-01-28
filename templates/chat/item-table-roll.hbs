@@ -15,7 +15,7 @@
 
       <span class="item-context-menu">{{name}}</span>
 
-      {{#if (and data.status (gt data.status 0))}}
+      {{#if (and data.status (gt data.status activeStatus))}}
       <small class="invert all-caps">{{localize (statusLabel data.status)}}</small>
       {{/if}}
     </h2>
