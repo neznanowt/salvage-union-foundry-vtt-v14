@@ -64,3 +64,17 @@ Hooks.once('init', function(){
   CONFIG.TinyMCE.toolbar = 'styleselect bullist numlist hr link removeformat code save';
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css';
 });
+
+Hooks.on('renderSettings', (_app, html) => {
+  const url = 'https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/wikis/home';
+  const label = game.i18n.localize('salvage-union.common.documentation')
+
+  let helpButton = $(`<button id="salvage-union-help-btn" data-action="salvage-union-help"><i class="fas fa-question-circle"></i> ${label}</button>`);
+  html.find('button[data-action="controls"]').after(helpButton);
+
+  helpButton.on('click', ev => {
+    ev.preventDefault();
+    window.open(url, 'salvage-union-help', 'width=1032,height=720');
+  });
+
+});
