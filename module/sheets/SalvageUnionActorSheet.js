@@ -211,8 +211,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   _toggleDamage(event){
     event.preventDefault();
     const item = this.actor.items.get(event.currentTarget.dataset.itemId);
-    let newStatus = (item.data.data.status || 0) + 1;
-    if(newStatus > 2) newStatus = 0;
+    let newStatus = (item.data.data.status || CONFIG.SALVAGE.statusTypes.ACTIVE) + 1;
+    if(newStatus > CONFIG.SALVAGE.statusTypes.DESTROYED) newStatus = CONFIG.SALVAGE.statusTypes.ACTIVE;
     item.update({
       data: {
         status: newStatus

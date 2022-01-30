@@ -18,7 +18,7 @@ export default class SalvageUnionActor extends Actor {
     if(this.type == 'mech'){
       let maxSp = 0, maxEp = 0, maxHeat = 0;
 
-      const chassis = this.items.contents.filter(item => { return item.type == 'chassis' })[0];
+      const chassis = this.items.find(item => { return item.type == 'chassis' });
       if(chassis){
         const chassisData = chassis.data.data;
         const chassisDefaults = CONFIG.SALVAGE.chassisTypes[chassisData.size];

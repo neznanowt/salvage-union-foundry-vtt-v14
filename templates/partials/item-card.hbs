@@ -29,7 +29,7 @@
     {{#if data.tech-level}}
     <small class="invert">{{localize (tr_path "salvage-union.salvage" data.tech-level)}}</small>
     {{/if}}
-    {{#if (and data.status (gt data.status activeStatus))}}
+    {{#if (and data.status (gt data.status @root.activeStatus))}}
       <small class="invert all-caps">{{localize (statusLabel data.status)}}</small>
     {{/if}}
 

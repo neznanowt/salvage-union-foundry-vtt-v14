@@ -32,6 +32,7 @@ export function filter_items(collection, type, sort=false) {
 export function fetchTableResultsForItem(item){
   if(!item) return [];
   const table_id = item.data.table_id;
+  if(!table_id) return [];
   const table = fetchTableById(table_id);
   if(!table) return [];
   return fetchTableResults(table);
@@ -44,9 +45,9 @@ export function fetchTableResultsForItem(item){
  * @returns the RollTable instance or null
  */
 export function fetchTableById(tableId) {
-  return game.tables.contents.filter(table => {
+  return game.tables.find(table => {
     return table.id == tableId;
-  })[0];
+  });
 }
 
 /**

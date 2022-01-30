@@ -7,8 +7,9 @@ import * as Helpers from './helpers.js'
  */
 export async function RollItemTable(item){
   const tableId = item.data.table_id;
-  const table = Helpers.fetchTableById(tableId);
+  if(!tableId) return null;
 
+  const table = Helpers.fetchTableById(tableId);
   if(table){
     const result = await table.draw({ displayChat: false });
 
