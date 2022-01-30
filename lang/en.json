@@ -5,7 +5,8 @@
       "delete": "Delete",
       "edit": "Edit",
       "none": "None",
-      "salvage": "Salvage"
+      "salvage": "Salvage",
+      "documentation": "System Documentation"
     },
     "sheets": {
       "name": "Name",
@@ -61,6 +62,7 @@
           "light": "Light",
           "standard": "Standard",
           "heavy": "Heavy",
+          "undefined": "None",
           "roll-heat": "Roll Heat"
         },
         "pilot": {
