@@ -3,7 +3,7 @@ import * as Helpers from './helpers.js'
 /**
  * Roll on the RollTable associated with an Item.
  * @param {SalvageUnionItem} item The item
- * @returns A ChatMessage.create response
+ * @returns Promise
  */
 export async function RollItemTable(item){
   const tableId = item.data.table_id;
@@ -13,7 +13,6 @@ export async function RollItemTable(item){
   if(table){
     const result = await table.draw({ displayChat: false });
 
-    // Setup the roll template
     const messageTemplate = 'systems/salvage-union/templates/chat/item-table-roll.hbs';
     const templateContext = {
       name: item.name,
@@ -23,20 +22,19 @@ export async function RollItemTable(item){
       activeStatus: CONFIG.SALVAGE.statusTypes.ACTIVE
     }
 
-    // Setup the chat message
-    const chatData = {
-      user: game.user._id,
-      speaker: ChatMessage.getSpeaker(),
-      roll: result.roll,
-      content: await renderTemplate(messageTemplate, templateContext),
-      sound: CONFIG.sounds.dice,
-      type: CONST.CHAT_MESSAGE_TYPES.ROLL
-    };
+    const content = await renderTemplate(messageTemplate, templateContext);
+    const chatData = await buildChatData(result.roll, content);
 
     return ChatMessage.create(chatData);
   }
 }
 
+/**
+ * Roll a d20 against an Actor's stress or heat value
+ * @param {Integer} value The target number to roll under
+ * @param {String} type stress or heat
+ * @returns Promise
+ */
 export async function CapacityRoll(value, type){
   const roll = await new Roll('1d20').roll();
 
@@ -54,14 +52,25 @@ export async function CapacityRoll(value, type){
     description: description
   }
 
-  const chatData = {
+  const content = await renderTemplate(messageTemplate, templateContext);
+  const chatData = await buildChatData(roll, content);
+
+  return ChatMessage.create(chatData);
+}
+
+/**
+ * Build common data for Roll messages in chat
+ * @param {Roll} roll The Roll object
+ * @param {String} content The HTML to display in the ChatMessage
+ * @returns An Object to pass to ChatMessage.create()
+ */
+export async function buildChatData(roll, content){
+  return {
     user: game.user._id,
     speaker: ChatMessage.getSpeaker(),
     roll: roll,
-    content: await renderTemplate(messageTemplate, templateContext),
+    content: content,
     sound: CONFIG.sounds.dice,
     type: CONST.CHAT_MESSAGE_TYPES.ROLL
-  };
-
-  return ChatMessage.create(chatData);
+  }
 }

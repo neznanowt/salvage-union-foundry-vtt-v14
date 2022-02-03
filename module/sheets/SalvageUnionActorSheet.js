@@ -38,8 +38,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       icon: '<i class="fas fa-edit"></i>',
       callback: element => {
         let itemId = element.closest('.item-context-menu').data('item-id');
-        const item = this.actor.items.get(itemId);
-        item.sheet.render(true);
+        this.actor.items.get(itemId).sheet.render(true);
       }
     },
     {

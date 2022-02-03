@@ -78,3 +78,56 @@ Hooks.on('renderSettings', (_app, html) => {
   });
 
 });
+
+Hooks.once('diceSoNiceReady', (dice3d) => {
+  dice3d.addSystem(
+    {
+      id: 'salvage-union',
+      name: 'Salvage Union'
+    },
+    'preferred'
+  );
+
+  dice3d.addColorset({
+    name: 'salvage-orange',
+    description: 'Corpo Orange',
+    category: 'Salvage Union',
+    foreground: '#FFFFFF',
+    background: '#ea2610',
+    edge: '#ea2610',
+    outline: '#000000',
+    visibility: 'visible',
+    font: 'Roboto Regular',
+    fontScale: 0.4,
+    material: 'metal',
+    texture: 'metal'
+  }, 'default');
+
+  dice3d.addColorset({
+    name: 'salvage-blue',
+    description: 'Salvager Blue',
+    category: 'Salvage Union',
+    foreground: '#FFFFFF',
+    background: '#3FC3FC',
+    edge: '#3FC3FC',
+    outline: '#000000',
+    visibility: 'visible',
+    font: 'Roboto Regular',
+    fontScale: '0.5',
+    material: 'metal',
+    texture: 'metal'
+  }, 'default');
+
+  dice3d.addDicePreset({
+    type: 'd20',
+    labels: [
+      '1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19',
+      'systems/salvage-union/images/d20.png'
+    ],
+    bumpMaps: [,,,,,,,,,,,,,,,,,,,
+      'systems/salvage-union/images/d20-b.png'
+    ],
+    system: 'salvage-union'
+  });
+  
+});
