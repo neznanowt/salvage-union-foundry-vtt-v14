@@ -14,6 +14,9 @@ export default class SalvageUnionActor extends Actor {
     this.updateMaximums();
   }
 
+  /**
+   * Update the Maximum values for this Actor's stats
+   */
   async updateMaximums(){
     if(this.type == 'mech'){
       let maxSp = 0, maxEp = 0, maxHeat = 0;
