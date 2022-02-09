@@ -4,10 +4,17 @@ A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/proj
 ![Screenshot of the Pilot and Mech actor sheets in Foundry](https://i.imgur.com/CabyBbb.png)
 
 ## Installation
+### Automatic
 1. Go to the Game Systems tab of the Foundry Configuration and Setup menu.
-2. Click Install System.
-3. In the Manifest URL box at the bottom of the Install System dialog, paste the following URL: `https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json`
-4. Click the Install button.
+2. Click the Install System button.
+3. Search for `Salvage Union` in the Filter Packages text box.
+4. Click the Install button next to the Salvage Union (Unofficial) search result entry.
+
+### Manual
+1. Find the desired version on the [Releases page](https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases).
+2. Download the `salvage-union-vx.x.x.zip` file for the chosen version.
+3. Unzip the file to your FoundryVTT Data `systems` folder (see [here](https://foundryvtt.com/article/configuration/#where-user-data) for details).
+4. Close and reopen FoundryVTT, if required.
 
 ## Features
 
