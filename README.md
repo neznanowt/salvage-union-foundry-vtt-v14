@@ -21,6 +21,8 @@ A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/proj
 Usage instructions can be found on the [project wiki](https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/wikis/home) (still a work in progress).
 
 ## Credits
+RollTable Compendiums contain text from the Salvage Union Quickstart Beta, reproduced under licence from Leyline Press for use in FoundryVTT only.
+
 The Roboto family of fonts are licensed under the Apache License, Version 2.0. For more details, see [fonts.google.com/specimen/Roboto](https://fonts.google.com/specimen/Roboto).
 
 Icons from [Game-Icons.net](https://www.game-icons.net) licensed under [CC-BY-3.0](http://creativecommons.org/licenses/by/3.0/).
