@@ -80,6 +80,33 @@ Hooks.on('renderSettings', (_app, html) => {
 });
 
 Hooks.once('diceSoNiceReady', (dice3d) => {
+  const commonDice = {
+    category: 'Salvage Union',
+    foreground: '#FFFFFF',
+    outline: '#000000',
+    visibility: 'visible',
+    font: 'Roboto Regular',
+    fontScale: { 'd20': '0.75' },
+    material: 'metal',
+    texture: 'metal'
+  }
+
+  dice3d.addColorset({
+    ...commonDice,
+    name: 'salvage-orange',
+    description: 'Corpo Orange',
+    background: '#ea2610',
+    edge: '#ea2610'
+  }, 'default');
+
+  dice3d.addColorset({
+    ...commonDice,
+    name: 'salvage-blue',
+    description: 'Salvager Blue',
+    background: '#3FC3FC',
+    edge: '#3FC3FC'
+  }, 'default');
+
   dice3d.addSystem(
     {
       id: 'salvage-union',
@@ -87,36 +114,6 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
     },
     'preferred'
   );
-
-  dice3d.addColorset({
-    name: 'salvage-orange',
-    description: 'Corpo Orange',
-    category: 'Salvage Union',
-    foreground: '#FFFFFF',
-    background: '#ea2610',
-    edge: '#ea2610',
-    outline: '#000000',
-    visibility: 'visible',
-    font: 'Roboto Regular',
-    fontScale: 0.4,
-    material: 'metal',
-    texture: 'metal'
-  }, 'default');
-
-  dice3d.addColorset({
-    name: 'salvage-blue',
-    description: 'Salvager Blue',
-    category: 'Salvage Union',
-    foreground: '#FFFFFF',
-    background: '#3FC3FC',
-    edge: '#3FC3FC',
-    outline: '#000000',
-    visibility: 'visible',
-    font: 'Roboto Regular',
-    fontScale: '0.5',
-    material: 'metal',
-    texture: 'metal'
-  }, 'default');
 
   dice3d.addDicePreset({
     type: 'd20',
