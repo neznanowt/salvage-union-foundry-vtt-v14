@@ -1,14 +1,25 @@
 {
+  "id": "salvage-union",
   "name": "salvage-union",
   "title": "Salvage Union (Unofficial)",
   "description": "Unofficial system for Salvage Union",
-  "author": "aniki21",
-  "version": "0.1.2",
+  "authors": [
+    {
+      "name": "aniki21",
+      "url": "https://dice.camp/@aniki21",
+      "discord": "demondownload#5359"
+    }
+  ],
+  "version": "0.2.0",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.1.2/downloads/salvage-union-v0.1.2.zip",
-  "minimumCoreVersion": "9",
-  "compatibleCoreVersion": "9",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.0/downloads/salvage-union-v0.2.0.zip",
+  "minimumCoreVersion": "10",
+  "compatibleCoreVersion": "10.286",
+  "compatibility": {
+    "minimum": "10",
+    "verified": "10"
+  },
   "esmodules":[
     "salvage-union.js"
   ],

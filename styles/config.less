@@ -18,6 +18,11 @@
   src: url(fonts/Roboto-Regular.ttf);
 }
 
+@font-face {
+  font-family: "Roboto Mono";
+  src: url(fonts/RobotoMono-VariableFont_wght.ttf);
+}
+
 .font-black(){
   font-family: "Roboto Black";
 }
@@ -30,29 +35,36 @@
   font-family: "Roboto Regular";
 }
 
+.font-mono(){
+  font-family: "Roboto Mono";
+}
+
 /*
  * Colours
  */
 
 @bg-color: white;
 @text-color: black;
+@border-color: #222;
 @grey: #B0B0B0;
 @smoke: #EEE;
 
 @peach: #EFC5A8;
-@sky: #84C3DA;
+@sky: #6BCEF3;
 @steel: #616870;
 @blue: #32506A;
 @neon: #30EAD7;
 @rust: #A64735;
 @pink: #D0579A;
 @olive: #7C7A63;
-@coral: #F47853;
+@coral: #F68A50;
 
 /*
  * Dimensions
  */
 @editor-height: 40px;
+
+@border: 1px solid @border-color;
 
 /*
  * Misc functions
@@ -62,4 +74,14 @@
   .type-name{
     color: @hcolor;
   }
+}
+
+.bordered(){
+  border: @border;
+  border-radius: 0;
+}
+
+.border-bottom(){
+  border: none;
+  border-bottom: 1px solid @border-color;
 }

@@ -1,0 +1,57 @@
+<form class="salvage-union sheet actor-sheet {{cssClass}}" autocomplete="off">
+  <section class="sheet-type {{actor.type}}">
+    <span class="type-name all-caps">{{localize (tr_path "salvage-union.sheets.type" actor.type)}}</span>
+  </section>
+
+  <header class="sheet-header">
+    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64"/>
+    <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
+  </header>
+
+  <section class="body">
+    <section class="cell row">
+      <section class="cell cell-2 column">
+        <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
+        <table class="stats">
+          <tr>
+            <td><label for="system.type">{{localize "salvage-union.sheets.actor.crawler.type"}}</label></td>
+            <td colspan="2">
+              <input type="text" name="system.type" value="{{system.type}}" placeholder="{{localize "salvage-union.sheets.actor.crawler.type"}}" />
+            </td>
+          </tr>
+          <tr>
+            <td><label for="system.techLevel">{{localize "salvage-union.salvage.tech-level"}}</label></td>
+            <td colspan="2">
+              <select name="system.techLevel">
+                {{#select system.techLevel}}
+                  {{#each config.techLevels as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                  {{/each}}
+                {{/select}}
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="system.sp.value">{{localize "salvage-union.sheets.actor.mech.structure"}}</label></td>
+            <td>
+              <input type="number" name="system.sp.value" value="{{system.sp.value}}" min="0" max="{{system.sp.max}}" />
+            </td>
+            <td>
+              <input type="number" name="system.sp.max" value="{{system.sp.max}}" min="0" max="50" />
+            </td>
+          </tr>
+        </table>
+
+        {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+      </section>
+
+      <section class="cell cell-3">
+        <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.bays"}}</span></h2>
+        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.bays}}
+
+        <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.npcs"}}</span></h2>
+        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.npcs}}
+      </section>
+    </section>
+  </section>
+</form>

@@ -5,23 +5,18 @@
  * @param {Boolean} [sort] Whether the collection should be sorted (default false)
  * @returns The filtered, sorted list
  */
-export function filter_items(collection, type, sort=false) {
-  let items = collection.filter(element => {
-    return element.type == type;
-  });
+export function filter_items(collection, type, sort = false) {
+  let items = collection.filter(element => element.type === type);
 
   items.forEach(item => {
     item.results = fetchTableResultsForItem(item);
   });
 
   if(sort){
-    return items.sort((a, b) => {
-      if(a.name < b.name) return -1;
-      return 1;
-    });
+    return items.sort((a, b) => (a.name < b.name) ? -1 : 1)
   }
 
-  return items;
+  return items.sort((a, b) => a.sort < b.sort ? -1 : 1);
 };
 
 /**
@@ -31,23 +26,21 @@ export function filter_items(collection, type, sort=false) {
  */
 export function fetchTableResultsForItem(item){
   if(!item) return [];
-  const table_id = item.data.table_id;
+  const table_id = item.system.table_id;
   if(!table_id) return [];
   const table = fetchTableById(table_id);
   if(!table) return [];
   return fetchTableResults(table);
 }
 
-
 /**
  * Fetch a RollTable using its ID
  * @param {String} tableId The ID of the table to look for
  * @returns the RollTable instance or null
  */
-export function fetchTableById(tableId) {
-  return game.tables.find(table => {
-    return table.id == tableId;
-  });
+export function fetchTableById(uuid) {
+  const tableId = uuid.split('.')[1];
+  return game.tables.get(tableId);
 }
 
 /**
@@ -58,8 +51,5 @@ export function fetchTableById(tableId) {
  */
 export function fetchTableResults(table){
   if(!table) return null;
-  return table.data.results.contents.sort((a, b) => {
-    if(a.data.range[0] < b.data.range[1]) return 1;
-    return -1;
-  });
+  return table.results.contents.sort((a, b) =>  ( a.range[0] < b.range[1] ) ? 1 : -1 );
 }

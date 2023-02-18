@@ -9,63 +9,57 @@
   </header>
 
   <section class="body row">
-    <section class="cell column">
-      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
-
-      <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
+    <section class="cell cell-2 column">
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
       <table class="stats">
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.structure"}}</label></td>
-          <td><input type="number" name="data.sp.value" value="{{data.data.sp.value}}" min="0" max="{{data.data.sp.max}}" /></td>
-          <td><input type="number" value="{{data.data.sp.max}}" min="0" max="50" disabled="true" /></td>
+          <td><input type="number" name="system.sp.value" value="{{system.sp.value}}" min="0" max="{{system.sp.max}}" /></td>
+          <td><input type="number" value="{{system.sp.max}}" min="0" max="50" disabled="true" /></td>
         </tr>
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.energy-pts"}}</label></td>
-          <td><input type="number" name="data.energy-points.value" value="{{data.data.energy-points.value}}" min="0" max="{{data.data.energy-points.max}}" /></td>
-          <td><input type="number" value="{{data.data.energy-points.max}}" min="0" max="50" disabled="true" /></td>
+          <td><input type="number" name="system.energy-points.value" value="{{system.energy-points.value}}" min="0" max="{{system.energy-points.max}}" /></td>
+          <td><input type="number" value="{{system.energy-points.max}}" min="0" max="50" disabled="true" /></td>
         </tr>
-        <tr class="{{#if (gte data.data.heat.value data.data.heat.max)}}danger{{/if}}">
+        <tr class="{{#if (gte system.heat.value system.heat.max)}}danger{{/if}}">
           <td>
             <label>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</label>
-            <a class="capacityRoll pull-right" data-value="{{data.data.heat.value}}" data-type="heat" title="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i class="fas fa-dice-d20"></i></a>
+            <a class="capacityRoll pull-right" data-value="{{system.heat.value}}" data-type="heat" title="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i class="fas fa-dice-d20"></i></a>
           </td>
-          <td><input type="number" name="data.heat.value" value="{{data.data.heat.value}}" min="0" max="{{data.data.heat.max}}" /></td>
-          <td><input type="number" name="data.heat.max" value="{{data.data.heat.max}}" min="0" max="{{heatMax}}" placeholder="{{heatMax}}" /></td>
+          <td><input type="number" name="system.heat.value" value="{{system.heat.value}}" min="0" max="{{system.heat.max}}" /></td>
+          <td><input type="number" name="system.heat.max" value="{{system.heat.max}}" min="0" max="{{heatMax}}" placeholder="{{heatMax}}" /></td>
         </tr>
 
-        <tr class="{{#if (gt moduleSlotsUsed moduleSlots)}}danger{{/if}}">
-          <td><label>{{localize "salvage-union.sheets.actor.mech.module-slots"}}</label></td>
-          <td class="center">{{moduleSlotsUsed}}</td>
-          <td><input type="number" value="{{moduleSlots}}" min="0" max="50" disabled="true" /></td>
-        </tr>
-        <tr class="{{#if (gt systemSlotsUsed systemSlots)}}danger{{/if}}">
+        <tr class="{{#if (gt system.systemSlotsUsed system.systemSlots)}}danger{{/if}}">
           <td><label>{{localize "salvage-union.sheets.actor.mech.system-slots"}}</label></td>
-          <td class="center">{{systemSlotsUsed}}</td>
-          <td><input type="number" value="{{systemSlots}}" min="0" max="50" disabled="true" /></td>
+          <td><input type="number" value="{{system.systemSlotsUsed}}" min="0" max="50" disabled="true" /></td>
+          <td><input type="number" value="{{system.systemSlots}}" min="0" max="50" disabled="true" /></td>
         </tr>
 
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.mech.chassis-type"}}</label></td>
-          <td colspan="2" class="center">
-            <input type="text" value="{{localize (tr_path "salvage-union.sheets.actor.mech" chassisSize)}}" disabled="true" />
-          </td>
+        <tr class="{{#if (gt system.moduleSlotsUsed system.moduleSlots)}}danger{{/if}}">
+          <td><label>{{localize "salvage-union.sheets.actor.mech.module-slots"}}</label></td>
+          <td><input type="number" value="{{system.moduleSlotsUsed}}" min="0" max="50" disabled="true" /></td>
+          <td><input type="number" value="{{system.moduleSlots}}" min="0" max="50" disabled="true" /></td>
         </tr>
       </table>
 
+      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+
       {{#if chassis}}
-      {{> "systems/salvage-union/templates/partials/chassis-card.hbs" chassis titleClass="invert"}}
+      {{> "systems/salvage-union/templates/partials/chassis-card.hbs" item=system.chassis titleClass="inverted"}}
       {{/if}}
 
-      {{> "systems/salvage-union/templates/partials/inventory.hbs" inventory header="mech.cargo"}}
-      {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=salvage }}
+      {{> "systems/salvage-union/templates/partials/inventory.hbs" system.inventory header="mech.cargo"}}
+      {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=system.salvage }}
     </section>
 
-    <section class="cell equipment">
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=modules}}
+    <section class="cell cell-3 column equipment">
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.modules}}
 
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=systems}}
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems}}
     </section>
   </section>
 </form>

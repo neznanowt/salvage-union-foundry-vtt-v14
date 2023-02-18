@@ -9,79 +9,19 @@
   </header>
 
   <section class="body row">
-    <section class="cell column">
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.profile"}}</span></h2>
-      <table>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.callsign"}}</label></td>
-          <td><input type="text" name="data.callsign" value="{{data.data.callsign}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.callsign"}}" /></td>
-        </tr>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.background"}}</label></td>
-          <td><input type="text" name="data.background" value="{{data.data.background}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.background"}}" /></td>
-        </tr>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.ideal"}}</label></td>
-          <td><input type="text" name="data.ideal" value="{{data.data.ideal}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.ideal"}}" /></td>
-        </tr>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.flaw"}}</label></td>
-          <td><input type="text" name="data.flaw" value="{{data.data.flaw}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.flaw"}}" /></td>
-        </tr>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.keepsake"}}</label></td>
-          <td><input type="text" name="data.keepsake" value="{{data.data.keepsake}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.keepsake"}}" /></td>
-        </tr>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.motto"}}</label></td>
-          <td><input type="text" name="data.motto" value="{{data.data.motto}}" placeholder="{{localize "salvage-union.sheets.actor.pilot.motto"}}" /></td>
-        </tr>
-      </table>
-
-      <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
-      <table class="stats">
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.health"}}</label></td>
-          <td>
-            <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" min="0" max="{{data.data.hp.max}}" />
-          </td>
-          <td>
-            <input type="number" name="data.hp.max" value="{{data.data.hp.max}}" min="0" max="50" />
-          </td>
-        </tr>
-        <tr>
-          <td><label>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}</label></td>
-          <td>
-            <input type="number" name="data.ability-points.value" value="{{data.data.ability-points.value}}" min="0" max="{{data.data.ability-points.max}}" />
-          </td>
-          <td>
-            <input type="number" name="data.ability-points.max" value="{{data.data.ability-points.max}}" min="0" max="50" />
-          </td>
-        </tr>
-        <tr class="{{#if (gte data.data.stress.value data.data.stress.max)}}danger{{/if}}">
-          <td>
-            <label>{{localize "salvage-union.sheets.actor.pilot.stress"}}</label>
-            <a class="capacityRoll pull-right" data-value="{{data.data.stress.value}}" data-type="stress" title="{{localize "salvage-union.sheets.actor.pilot.roll-stress"}}"><i class="fas fa-dice-d20"></i></a>
-          </td>
-          <td>
-            <input type="number" name="data.stress.value" value="{{data.data.stress.value}}" min="0" max="{{data.data.stress.max}}" />
-          </td>
-          <td>
-            <input type="number" name="data.stress.max" value="{{data.data.stress.max}}" min="0" max="50" />
-          </td>
-        </tr>
-      </table>
-
-      {{> "systems/salvage-union/templates/partials/inventory.hbs" inventory header="pilot.inventory"}}
-      {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=salvage }}
+    <section class="cell cell-2 column">
+      {{> "systems/salvage-union/templates/partials/pilot-stats.hbs"}}
+      {{> "systems/salvage-union/templates/partials/pilot-profile.hbs"}}
+      {{> "systems/salvage-union/templates/partials/inventory.hbs" system.inventory header="pilot.inventory"}}
+      {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=system.salvage }}
     </section>
 
-    <section id="equipment" class="cell column">
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.equipment"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=equipment}}
+    <section id="equipment" class="cell cell-3 column">
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.equipment"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.equipment}}
 
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.pilot.abilities"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=abilities}}
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.abilities"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.abilities}}
     </section>
   </section>
 </form>

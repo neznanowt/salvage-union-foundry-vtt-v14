@@ -16,6 +16,7 @@
       "type": {
         "pilot": "Pilot",
         "mech": "Mech",
+        "union-crawler": "Union Crawler",
         "equipment": "Equipment",
         "ability": "Ability",
         "chassis": "Chassis",
@@ -24,7 +25,9 @@
         "salvage": "Salvage",
         "npc-mech": "NPC Mech",
         "npc": "NPC",
-        "npc-ability": "Special Ability"
+        "npc-ability": "Special Ability",
+        "crawler-bay": "Crawler Bay",
+        "crawler-npc": "Crawler NPC"
       },
       "items": {
         "table-id": "Rollable Table ID",
@@ -36,21 +39,24 @@
         "ap": "Ability Point Cost",
         "inventory": "Uses inventory slot?",
         "cargo-slots": "Cargo Slots",
+        "salvage-value": "Salvage Value",
+        "level": "Ability Level",
         "chassis": {
-          "display-name": "Display Name",
+          "ability": "Chassis Ability",
           "size": "Size",
-          "ep-max": "Maximum Energy Points",
-          "sp-max": "Maximum Structure",
-          "heat-max": "Maximum Heat",
-          "system-slots": "Maximum System Slots",
-          "module-slots": "Maximum Module Slots"
+          "ep-max": "Energy Pts.",
+          "sp-max": "Structure Pts.",
+          "heat-max": "Heat Cap",
+          "system-slots": "System Slots",
+          "module-slots": "Module Slots",
+          "cargo-cap": "Cargo Cap."
         }
       },
       "actor": {
         "mech": {
           "spec": "Spec",
-          "structure": "Structure",
-          "energy-pts": "Energy Pts",
+          "structure": "Structure Pts.",
+          "energy-pts": "Energy Pts.",
           "heat-cap": "Heat Cap",
           "system-slots": "System Slots",
           "module-slots": "Module Slots",
@@ -67,21 +73,27 @@
         },
         "pilot": {
           "profile": "Profile",
+          "class": "Class",
           "callsign": "Callsign",
           "background": "Background",
-          "ideal": "Ideal",
-          "flaw": "Flaw",
-          "keepsake": "Keepsake",
           "motto": "Motto",
+          "keepsake": "Keepsake",
+          "appearance": "Appearance",
           "stats": "Stats",
           "health": "Health",
-          "ability-pts": "Ability Pts",
-          "stress": "Stress",
+          "ability-pts": "Ability Pts.",
           "inventory": "Inventory",
           "equipment": "Equipment",
           "abilities": "Abilities",
           "ap-cost": "{cost}AP",
-          "roll-stress": "Roll Stress"
+          "roll-stress": "Roll Stress",
+          "inventory-slots": "Inventory Slots",
+          "skill-points": "Skill Pts."
+        },
+        "crawler": {
+          "bays": "Bays",
+          "npcs": "NPCs",
+          "type": "Crawler Type"
         },
         "npc": {
           "abilities": "Abilities",
@@ -94,21 +106,20 @@
     },
     "chat": {
       "send-to-chat": "Send to Chat",
-      "roll-result": "Your roll: {roll}",
-      "roll-result-target": "Target: {target} // Roll: {roll}",
+      "roll-result": "Result: {roll}",
+      "roll-result-target": "Target: {target} // Result: {roll}",
       "heat-roll": "Heat Exceeded",
       "heat-pass": "<p>Pass!</p>",
-      "heat-fail": "<p>Your Reactor has overloaded! Roll on the <strong>Reactor Overload Table</strong> to see what happens to your Mech.</p>",
-      "stress-roll": "Stress Exceeded",
-      "stress-pass": "<p>Pass!</p>",
-      "stress-fail": "<p>Your Stress has overloaded! Roll on the <strong>Stress Overload Table</strong> to see what happens to your Pilot.</p>"
+      "heat-fail": "<p>Your Reactor has overloaded! Roll on the <strong>Reactor Overload Table</strong> to see what happens to your Mech.</p>"
     },
     "salvage": {
       "tech-level": "Tech Level",
-      "tech-1": "TECH 1",
-      "tech-2": "TECH 2",
-      "tech-3": "TECH 3",
-      "exotic": "EXOTIC"
+      "T1": "TECH 1",
+      "T2": "TECH 2",
+      "T3": "TECH 3",
+      "T4": "TECH 4",
+      "T5": "TECH 5",
+      "T6": "TECH 6"
     },
     "status": {
       "active": "Active",

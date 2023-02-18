@@ -25,7 +25,7 @@ Hooks.once('init', function(){
   // Actor sheets
   Actors.registerSheet('salvage-union', SalvageUnionActorSheet, {
     makeDefault: true,
-    types: ['pilot', 'mech']
+    types: ['pilot', 'mech', 'union-crawler']
   });
   Actors.registerSheet('salvage-union', SalvageUnionNPCActorSheet, {
     makeDefault: true,
@@ -38,12 +38,8 @@ Hooks.once('init', function(){
 
   // Handlebar helpers
   Handlebars.registerHelper('range', function(range) {
-    if(range[0] == range[1]) return range[0];
+    if(range[0] === range[1]) return range[0];
     return ''+range[0]+'&ndash;'+range[1];
-  });
-
-  Handlebars.registerHelper('tr_path', function(path, key){
-    return path+'.'+key;
   });
 
   Handlebars.registerHelper('addInlineCosts', function(description){
@@ -52,16 +48,13 @@ Hooks.once('init', function(){
     return null;
   });
 
-  Handlebars.registerHelper('statusClass', status => {
-    return CONFIG.SALVAGE.statusClasses[status];
-  });
-
-  Handlebars.registerHelper('statusLabel', status => {
-    return CONFIG.SALVAGE.statusLabels[status];
-  });
+  Handlebars.registerHelper('tr_path', (path, key) => path+'.'+key );
+  Handlebars.registerHelper('statusClass', status => CONFIG.SALVAGE.statusClasses[status]);
+  Handlebars.registerHelper('statusLabel', status => CONFIG.SALVAGE.statusLabels[status]);
+  Handlebars.registerHelper('enrichHTML', html => TextEditor.enrichHTML(html, { async: false }));
+  Handlebars.registerHelper('not', condition => !condition);
 
   // TinyMCE styling
-  CONFIG.TinyMCE.toolbar = 'styleselect bullist numlist hr link removeformat code save';
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css';
 });
 
@@ -95,16 +88,16 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
     ...commonDice,
     name: 'salvage-orange',
     description: 'Corpo Orange',
-    background: '#ea2610',
-    edge: '#ea2610'
+    background: '#f68a50',
+    edge: '#f68a50'
   }, 'default');
 
   dice3d.addColorset({
     ...commonDice,
     name: 'salvage-blue',
     description: 'Salvager Blue',
-    background: '#3FC3FC',
-    edge: '#3FC3FC'
+    background: '#6bcef3',
+    edge: '#6bcef3'
   }, 'default');
 
   dice3d.addSystem(
@@ -126,5 +119,4 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
     ],
     system: 'salvage-union'
   });
-  
 });

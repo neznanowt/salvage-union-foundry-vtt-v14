@@ -12,8 +12,9 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   getData(){
     const context = super.getData();
     context.config = CONFIG.SALVAGE;
-    
-    const tableId = context.data.data.table_id;
+    context.system = this.item.system;
+
+    const tableId = this.item.system.table_id;
     let table, results;
     if(tableId){
       table = Helpers.fetchTableById(tableId);
@@ -44,16 +45,16 @@ export default class SalvageUnionItemSheet extends ItemSheet {
    */
   _onDrop(event){
     event.preventDefault();
-    let data;
+    let dropData;
     try{
-      data = JSON.parse(event.dataTransfer.getData('text/plain'));
+      dropData = JSON.parse(event.dataTransfer.getData('text/plain'));
     }
     catch(err){
       return false;
     }
-    if(data === undefined || data.type !== 'RollTable') return false;
-    
-    this.item.update({ data: { table_id: data.id } });
+    if(dropData === undefined || dropData.type !== 'RollTable') return false;
+
+    this.item.update({ data: { table_id: dropData.uuid } });
   }
 
   /**
