@@ -11,78 +11,101 @@
 
   <section class="body">
     <table class="values">
-      {{#if (eq data.data.actor-type "mech")}}
-      <tr>
-        <td><label for="data.slots">{{localize "salvage-union.sheets.items.slots"}}</label></td>
-        <td><input type="number" name="data.slots" value="{{item.data.data.slots}}"></td>
-      </tr>
-      <tr>
-        <td><label for="data.ep">{{localize "salvage-union.sheets.items.ep"}}</label></td>
-        <td><input type="number" name="data.ep" value="{{item.data.data.ep}}"></td>
-      </tr>
-      <tr>
-        <td><label for="data.cargo">Cargo capacity</label></td>
-        <td><input type="number" name="data.cargo" value="{{item.data.data.cargo}}" /></td>
-      </tr>
-      {{#unless (eq item.type "salvage")}}
+      {{#if (or (eq system.actor-type "mech") (eq item.type "equipment"))}}
         <tr>
-          <td><label for="data.salvage">{{localize "salvage-union.common.salvage"}}</label></td>
-          <td><input type="text" name="data.salvage" value="{{data.data.salvage}}" /></td>
+          <td><label for="system.techLevel">{{localize "salvage-union.salvage.tech-level"}}</label></td>
+          <td>
+            <select name="system.techLevel">
+              {{#select system.techLevel}}
+                {{#each config.techLevels as |name type|}}
+                  <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+              {{/select}}
+            </select>
+          </td>
         </tr>
-      {{/unless}}
       {{/if}}
-      {{#if (eq data.data.actor-type "pilot")}}
-      <tr>
-        <td><label for="data.ap">{{localize "salvage-union.sheets.items.ap"}}</label></td>
-        <td><input type="number" name="data.ap" value="{{ item.data.data.ap }}"></td>
-      </tr>
-      <tr>
-        <td><label for="data.inventorySlot">{{localize "salvage-union.sheets.items.inventory"}}</label></td>
-        <td><input type="checkbox" name="data.inventorySlot" {{checked data.data.inventorySlot}} /></td>
-      </tr>
+      {{#if (eq system.actor-type "mech")}}
+        <tr>
+          <td><label for="system.slots">{{localize "salvage-union.sheets.items.slots"}}</label></td>
+          <td><input type="number" name="system.slots" value="{{item.system.slots}}" min="0"></td>
+        </tr>
+        <tr>
+          <td><label for="system.ep">{{localize "salvage-union.sheets.items.ep"}}</label></td>
+          <td><input type="number" name="system.ep" value="{{item.system.ep}}" min="0"></td>
+        </tr>
+        <tr>
+          <td><label for="system.cargo">Cargo capacity</label></td>
+          <td><input type="number" name="system.cargo" value="{{item.system.cargo}}" min="0" /></td>
+        </tr>
+        <tr>
+          <td><label for="system.salvageValue">{{localize "salvage-union.sheets.items.salvage-value"}}</label></td>
+          <td><input type="number" name="system.salvageValue" value="{{system.salvageValue}}" placeholder="0" min="0" /></td>
+        </tr>
       {{/if}}
-      {{#if (eq data.type "salvage")}}
-      <tr>
-        <td><label for="data.tech-level">{{localize "salvage-union.salvage.tech-level"}}</label></td>
-        <td>
-          <select name="data.tech-level">
-            {{#select data.data.tech-level}}
-              {{#each config.techLevels as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-              {{/each}}
-            {{/select}}
-          </select>
-        </td>
-      </tr>
+      {{#if (eq system.actor-type "pilot")}}
+        {{#if (eq item.type "ability")}}
+          <tr>
+            <td><label for="system.level">{{localize "salvage-union.sheets.items.level"}}</label></td>
+            <td><input type="number" name="system.level" value="{{ item.system.level }}"></td>
+          </tr>
+        {{/if}}
+        <tr>
+          <td><label for="system.ap">{{localize "salvage-union.sheets.items.ap"}}</label></td>
+          <td><input type="number" name="system.ap" value="{{ item.system.ap }}"></td>
+        </tr>
+        <tr>
+          <td><label for="system.inventorySlot">{{localize "salvage-union.sheets.items.inventory"}}</label></td>
+          <td><input type="checkbox" name="system.inventorySlot" {{checked system.inventorySlot}} /></td>
+        </tr>
+      {{/if}}
+      {{#if (eq system.actor-type "crawler")}}
+        {{#if (eq item.type "crawler-npc")}}
+          <tr>
+            <td><label for="system.keepsake">{{localize "salvage-union.sheets.actor.pilot.keepsake"}}</label></td>
+            <td colspan="2"><input type="text" name="system.keepsake" value="{{item.system.keepsake}}" /></td>
+          </tr>
+          <tr>
+            <td><label for="system.motto">{{localize "salvage-union.sheets.actor.pilot.motto"}}</label></td>
+            <td colspan="2"><input type="text" name="system.motto" value="{{item.system.motto}}" /></td>
+          </tr>
+          <tr>
+            <td><label for="system.hp.value">{{localize "salvage-union.sheets.actor.pilot.health"}}</label></td>
+            <td><input type="number" name="system.hp.value" value="{{ item.system.hp.value }}"></td>
+            <td><input type="number" name="system.hp.max" value="{{ item.system.hp.max }}"></td>
+          </tr>
+        {{/if}}
       {{/if}}
     </table>
 
     {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
-    {{#if table}}
-      <p class="center"><span class="invert all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
-      <ul class="roll-table-results">
-      {{#each results as |result|}}
-        <li>
-          <strong>{{{range result.data.range}}}:</strong>
-          {{result.data.text}}
-        </li>
-      {{/each}}
-      </ul>
-      <p class="right">
-        <a class="rollable-table-edit" data-table-id="{{table.id}}">
-          <i class="fas fa-edit" title="{{localize "salvage-union.common.edit"}}"></i>
-          {{localize "salvage-union.sheets.items.edit-rollable-table"}}
-        </a>
-        <a class="rollable-table-clear">
-          <i class="fas fa-ban" title="{{localize "salvage-union.common.delete"}}"></i>
-          {{localize "salvage-union.sheets.items.clear-rollable-table"}}
-        </a>
-      </p>
-    {{else}}
-      <div class="rollable-table-drop-target">
-        {{localize "salvage-union.sheets.items.drop-rollable-table"}}
-      </div>
-    {{/if}}
+    {{#unless (eq item.type "crawler-npc")}}
+      {{#if table}}
+        <p class="center"><span class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
+        <ul class="roll-table-results">
+        {{#each results as |result|}}
+          <li>
+            <strong>{{{range result.range}}}:</strong>
+            {{result.text}}
+          </li>
+        {{/each}}
+        </ul>
+        <p class="right">
+          <a class="rollable-table-edit" data-table-id="{{table.id}}">
+            <i class="fas fa-edit" title="{{localize "salvage-union.common.edit"}}"></i>
+            {{localize "salvage-union.sheets.items.edit-rollable-table"}}
+          </a>
+          <a class="rollable-table-clear">
+            <i class="fas fa-ban" title="{{localize "salvage-union.common.delete"}}"></i>
+            {{localize "salvage-union.sheets.items.clear-rollable-table"}}
+          </a>
+        </p>
+      {{else}}
+        <div class="rollable-table-drop-target">
+          {{localize "salvage-union.sheets.items.drop-rollable-table"}}
+        </div>
+      {{/if}}
+    {{/unless}}
   </section>
 </form>

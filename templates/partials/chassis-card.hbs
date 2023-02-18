@@ -1,13 +1,13 @@
-<section class="item {{type}}" data-item-id="{{_id}}">
-  <h2 class="title">
-    <span class="item-context-menu sendToChat invert" data-item-id="{{_id}}">
-      <a>{{#if data.displayName}}{{data.displayName}}{{else}}{{name}}{{/if}}</a>
+<section class="item {{item.type}}" data-item-id="{{item.id}}">
+  <h2 class="">
+    <span class="item-context-menu sendToChat inverted" data-item-id="{{item.id}}">
+      <a>{{localize "salvage-union.sheets.items.chassis.ability"}}</a>
     </span>
   </h2>
 
-  {{{addInlineCosts data.description}}}
+  {{{addInlineCosts item.system.description}}}
 
-  {{#if data.table_id}}
-    {{> "systems/salvage-union/templates/partials/rolltable.hbs" data item_id=_id results=results}}
+  {{#if system.table_id}}
+    {{> "systems/salvage-union/templates/partials/rolltable.hbs" item.system results=results}}
   {{/if}}
 </section>

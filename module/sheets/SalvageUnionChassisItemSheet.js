@@ -7,7 +7,7 @@ export default class SalvageUnionChassisItemSheet extends SalvageUnionItemSheet 
 
   getData(){
     const context = super.getData();
-    context.chassisDefaults = CONFIG.SALVAGE.chassisTypes[context.data.data.size];
+    context.chassisDefaults = CONFIG.SALVAGE.chassisTypes[context.system.size];
     return context;
   }
 }

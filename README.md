@@ -38,6 +38,4 @@ Icons from [Game-Icons.net](https://www.game-icons.net) licensed under [CC-BY-3.
 * _Reactor_ by [sbed](http://opengameart.org/content/95-game-icons)
 
 ## Disclaimer
-This System is based on the [Salvage Union Beta Quickstart](https://leyline.press/products/salvage-union-beta-quickstart-digital-edition-pdf), and may be subject to change in the final version.
-
 This project is not endorsed by or affiliated with Leyline Press, and is for personal use only.

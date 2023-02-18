@@ -10,27 +10,27 @@
 
   <section class="body">
     <section class="cell">
-      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
-
-      <h2><span class="invert all-caps">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
       <table class="stats">
         <tr>
-          <td><label for="data.hp.value">{{localize "salvage-union.sheets.actor.npc.hp"}}:</label></td>
+          <td><label for="system.hp.value">{{localize "salvage-union.sheets.actor.pilot.health"}}</label></td>
           <td>
-            <input type="number" name="data.hp.value" value="{{data.data.hp.value}}" min="0" max="{{data.data.hp.max}}" />
+            <input type="number" name="system.hp.value" value="{{system.hp.value}}" min="0" max="{{system.hp.max}}" />
           </td>
           <td>
-            <input type="number" name="data.hp.max" value="{{data.data.hp.max}}" min="0" max="50" />
+            <input type="number" name="system.hp.max" value="{{system.hp.max}}" min="0" max="50" />
           </td>
         </tr>
       </table>
+
+      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
     </section>
 
     <section class="cell equipment">
-      <h2><span class="invert">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=abilities npc=true}}
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.abilities npc=true}}
 
-      {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=salvage }}
+      {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=system.salvage }}
     </section>
   </section>
 </form>

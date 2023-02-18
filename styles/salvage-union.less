@@ -19,13 +19,33 @@
     .font-bold();
   }
 
-  .invert{
+  a{
+    &:hover {
+      text-shadow: none;
+      color: @steel;
+    }
+
+    &.inverted{
+      &:hover{
+        color: @bg-color;
+        background: @steel;
+      }
+    }
+  }
+
+  .inverted{
     background: @text-color;
     color: @bg-color;
-    padding: 2px;
+    padding: 2px 4px;
     display: inline-block;
+    min-width: 0.8rem;
+    text-align: center;
   }
-  
+
+  small {
+    font-size: 0.8rem;
+  }
+
   .danger{
     background: @rust;
     color: @bg-color;
@@ -53,14 +73,30 @@
     background-repeat: no-repeat;
     color: @bg-color;
     padding: 0 0.5rem 0 0.1rem;
+    font-weight: bold;
+    &:after{
+      content: ' ';
+    }
+  }
+
+  .item-slots, .salvage-value{
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    color: @bg-color;
+    display: inline-block;
+    width: 1.8rem;
+    line-height: 1.8rem;
+    font-size: 0.8rem;
+    text-align: center;
   }
 
   .item-slots{
-    border: 2px solid @text-color;
-    border-radius: 0.5rem;
-    display: inline-block;
-    width: 1.9rem;
-    text-align: center;
+    background-image: url(images/slots.png);
+  }
+
+  .salvage-value{
+    background-image: url(images/salvage.png);
   }
 
   // Flex
@@ -93,7 +129,7 @@
     flex-wrap: wrap;
     padding: 0;
     margin: 0;
-   
+
     &>li {
       margin: 0 1rem 0.5rem 0;
       padding: 0;
@@ -104,7 +140,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    
+
       &::marker{
         font-weight: bold;
       }
@@ -112,6 +148,9 @@
   }
 
   .item{
+    .title {
+      margin-bottom: 0;
+    }
     h2 small a.toggleDamage{
       color: @grey;
       &:hover{ color: @text-color; }
@@ -119,8 +158,8 @@
     &.damaged, &.destroyed{
       h2 small a.toggleDamage{ color: @rust; }
     }
-    &.damaged h2 .invert{ background-color: @coral; }
-    &.destroyed h2 .invert{ background-color: @rust; }
+    &.damaged h2 .inverted.status{ background-color: @coral; }
+    &.destroyed h2 .inverted.status{ background-color: @rust; }
   }
 }
 

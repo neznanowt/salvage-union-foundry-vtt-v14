@@ -25,14 +25,14 @@
       padding: 0 0.5rem;
     }
 
-    &.mech, &.npc-mech{ .sheet-header(@coral); }
-    &.pilot, &.npc{ .sheet-header(@blue); }
+    &.mech, &.npc-mech{ .sheet-header(@olive); }
+    &.pilot, &.npc, &.crawler-npc{ .sheet-header(@coral); }
 
     &.equipment{ .sheet-header(@steel); }
     &.ability, &.npc-ability{ .sheet-header(@sky); }
 
-    &.chassis{ .sheet-header(@pink); }
-    &.module{ .sheet-header(@rust); }
+    &.chassis, &.union-crawler{ .sheet-header(@pink); }
+    &.module, &.crawler-bay{ .sheet-header(@rust); }
     &.system{ .sheet-header(@olive); }
 
     &.salvage{ .sheet-header(@neon); }
@@ -50,9 +50,8 @@
 
   .description{
     min-height: @editor-height;
-    border-bottom: 2px solid @text-color;
+
     background: @smoke;
-    margin-bottom: 1rem;
     padding: 0.5rem;
     .editor{
       min-height: @editor-height;
@@ -63,25 +62,57 @@
         min-height: @editor-height * 5;
       }
     }
+  }
 
+  div.description{
+    border-top: 1px solid @border-color;
+    border-bottom: 1px solid @border-color;
+    margin-bottom: 0.5rem;
+  }
+
+  tr.description{
+    td:first-child{
+      vertical-align: top;
+      padding-top: 0.5rem;
+    }
+    .editor {
+      .bordered();
+      width: calc(100% - 2px);
+      background: rgba(255,255,255,0.25);
+
+      .editor-content{
+        padding: 1px 3px;
+      }
+    }
   }
 
   input, select, textarea{
-    border: 2px solid @text-color;
-    border-radius: 0;
+    .bordered();
+    background: rgba(255,255,255,0.25);
 
     &:disabled{
-      border: none;
+      border-color: transparent;
     }
   }
 
   table{
+    background: @smoke;
+    margin-bottom: 0.5rem;
+
+    tr{
+      background: transparent;
+
+      &.danger{
+        background: @rust;
+      }
+    }
+
     tr td{
       &:first-child{
-        width: auto;
+        min-width: 100px;
       }
       input, select{
-        width: calc(100% - 4px);
+        width: calc(100% - 2px);
       }
       input[type="number"], select{
         text-align:center;

@@ -1,6 +1,11 @@
 import * as Helpers from './helpers.js';
 
 export default class SalvageUnionItem extends Item {
+  _preCreate(data, _options, _userId){
+    const img = CONFIG.SALVAGE.defaultTokens[data.type];
+    this.updateSource({ img: img });
+  }
+
   chatTemplate = 'systems/salvage-union/templates/chat/item.hbs';
 
   /**
@@ -13,21 +18,20 @@ export default class SalvageUnionItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    const owner_id = (this.actor != undefined ? this.actor.id : null)
+    const owner_id = (this.actor !== undefined ? this.actor.id : null)
 
-    if(this.data.data.table_id){
-      const table = Helpers.fetchTableById(this.data.data.table_id);
-      this.data.results = Helpers.fetchTableResults(table);
+    if(this.system.table_id){
+      const table = Helpers.fetchTableById(this.system.table_id);
+      this.system.results = Helpers.fetchTableResults(table);
     }
 
     const cardData = {
-      ...this.data,
+      item: this,
       activeStatus: CONFIG.SALVAGE.statusTypes.ACTIVE,
       owner: owner_id
     }
-    
+
     chatData.content = await renderTemplate(this.chatTemplate, cardData);
-    chatData.roll = true;
     return ChatMessage.create(chatData);
   }
 }

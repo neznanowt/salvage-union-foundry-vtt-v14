@@ -6,7 +6,7 @@ import * as Helpers from './helpers.js'
  * @returns Promise
  */
 export async function RollItemTable(item){
-  const tableId = item.data.table_id;
+  const tableId = item.system.table_id;
   if(!tableId) return null;
 
   const table = Helpers.fetchTableById(tableId);
@@ -17,7 +17,7 @@ export async function RollItemTable(item){
     const templateContext = {
       name: item.name,
       result: result.results[0],
-      data: item.data,
+      data: item.system,
       roll: result.roll,
       activeStatus: CONFIG.SALVAGE.statusTypes.ACTIVE
     }
@@ -36,7 +36,7 @@ export async function RollItemTable(item){
  * @returns Promise
  */
 export async function CapacityRoll(value, type){
-  const roll = await new Roll('1d20').roll();
+  const roll = await new Roll('1d20').roll({async: true});
 
   const result = roll.total;
   const fail = (result <= value);
