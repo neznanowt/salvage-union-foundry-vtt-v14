@@ -1,3 +1,5 @@
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B11L4PE)
+
 # Salvage Union
 A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/projects/leyline-press/salvage-union) by [Leyline Press](https://leyline.press/).
 
