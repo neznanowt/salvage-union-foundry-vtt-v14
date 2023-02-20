@@ -5,7 +5,7 @@
     </span>
   </h2>
 
-  {{{addInlineCosts item.system.description}}}
+  {{{addInlineCosts (enrichHTML item.system.description)}}}
 
   {{#if system.table_id}}
     {{> "systems/salvage-union/templates/partials/rolltable.hbs" item.system results=results}}

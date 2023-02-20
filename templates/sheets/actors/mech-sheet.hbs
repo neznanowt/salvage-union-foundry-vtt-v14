@@ -46,7 +46,7 @@
 
       {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
-      {{#if chassis}}
+      {{#if system.chassis}}
       {{> "systems/salvage-union/templates/partials/chassis-card.hbs" item=system.chassis titleClass="inverted"}}
       {{/if}}
 
@@ -55,11 +55,11 @@
     </section>
 
     <section class="cell cell-3 column equipment">
-      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.modules}}
-
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
       {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems}}
+
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.modules}}
     </section>
   </section>
 </form>

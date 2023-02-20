@@ -1,6 +1,21 @@
 @import "./config.less";
 @import "./core-overrides.less";
 
+#logo {
+  content: url(images/logo.png);
+  width: 50px;
+  margin-left: 37px;
+}
+
+#pause {
+  img { content: url(images/spinner.png) }
+
+  figcaption {
+    .font-black();
+    text-transform: uppercase;
+  }
+}
+
 .salvage-union{
   .font-regular();
   background: @bg-color;

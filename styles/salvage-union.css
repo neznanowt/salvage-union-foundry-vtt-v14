@@ -56,6 +56,18 @@ ol.table-results li:nth-child(even) {
 button {
   font-family: "Roboto Bold";
 }
+#logo {
+  content: url(images/logo.png);
+  width: 50px;
+  margin-left: 37px;
+}
+#pause img {
+  content: url(images/spinner.png);
+}
+#pause figcaption {
+  font-family: "Roboto Black";
+  text-transform: uppercase;
+}
 .salvage-union {
   font-family: "Roboto Regular";
   background: white;
