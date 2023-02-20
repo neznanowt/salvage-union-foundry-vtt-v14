@@ -70,7 +70,7 @@
     <p><strong>{{localize "salvage-union.sheets.actor.pilot.health"}}:</strong> {{item.system.hp.value}} / {{item.system.hp.max}}
   {{/if}}
   {{#unless hideDescription}}
-    {{{addInlineCosts item.system.description}}}
+    {{{addInlineCosts (enrichHTML item.system.description)}}}
   {{/unless}}
 
   {{#if item.system.table_id}}
