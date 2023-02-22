@@ -66,19 +66,24 @@
   </h2>
 
   <div class="item-description">
-  {{#if (eq item.type "crawler-npc")}}
-    <p><strong>{{localize "salvage-union.sheets.actor.pilot.health"}}:</strong> {{item.system.hp.value}} / {{item.system.hp.max}}
-  {{/if}}
-  {{#unless hideDescription}}
-    {{{addInlineCosts (enrichHTML item.system.description)}}}
-  {{/unless}}
+    {{#if (eq item.type "crawler-npc")}}
+      <p>
+        <strong>{{localize "salvage-union.sheets.actor.pilot.health"}}:</strong>
+        {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="-1" title="{{localize "salvage-union.sheets.items.crawler-npc.hp-minus"}}"><i class="fas fa-minus"></i></a>{{/unless}}
+        {{item.system.hp.value}} / {{item.system.hp.max}}
+        {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="1" title="{{localize "salvage-union.sheets.items.crawler-npc.hp-plus"}}"><i class="fas fa-plus"></i></a>{{/unless}}
+      </p>
+    {{/if}}
+    {{#unless hideDescription}}
+      {{{addInlineCosts (enrichHTML item.system.description)}}}
+    {{/unless}}
 
-  {{#if item.system.table_id}}
-    {{> "systems/salvage-union/templates/partials/rolltable.hbs" data item_id=item.id results=item.results}}
-  {{/if}}
+    {{#if item.system.table_id}}
+      {{> "systems/salvage-union/templates/partials/rolltable.hbs" data item_id=item.id results=item.results}}
+    {{/if}}
 
-  {{#if (and item.system.salvage inChat)}}
-    <p><strong>{{system.salvage}}</strong></p>
-  {{/if}}
+    {{#if (and item.system.salvage inChat)}}
+      <p><strong>{{system.salvage}}</strong></p>
+    {{/if}}
   </div>
 </section>

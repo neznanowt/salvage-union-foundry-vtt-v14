@@ -1,6 +1,6 @@
 <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
 <table class="stats">
-  <tr>
+  <tr class="{{#if (lte system.hp.value 0)}}danger{{/if}}">
     <td><label>{{localize "salvage-union.sheets.actor.pilot.health"}}</label></td>
     <td>
       <input type="number" name="system.hp.value" value="{{system.hp.value}}" min="0" max="{{system.hp.max}}" />

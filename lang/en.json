@@ -50,6 +50,10 @@
           "system-slots": "System Slots",
           "module-slots": "Module Slots",
           "cargo-cap": "Cargo Cap."
+        },
+        "crawler-npc": {
+          "hp-minus": "Decrease current HP",
+          "hp-plus": "Increase current HP"
         }
       },
       "actor": {
@@ -102,7 +106,8 @@
       }
     },
     "notifications": {
-      "drop-item-rejected": "Item '{item}' is not permitted on Actor '{actor}'"
+      "drop-item-rejected": "{item} items are not permitted on {actor} Actors",
+      "drop-item-max": "Only one {type} item is permitted on this Actor"
     },
     "chat": {
       "send-to-chat": "Send to Chat",

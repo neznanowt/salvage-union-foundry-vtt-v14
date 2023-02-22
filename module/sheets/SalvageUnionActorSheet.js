@@ -1,5 +1,6 @@
 import * as Dice from '../dice.js';
 import { fieldToChat } from '../chat.js';
+import { clamp } from '../helpers.js';
 
 export default class SalvageUnionActorSheet extends ActorSheet {
   get template(){
@@ -19,10 +20,20 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const items = Array.isArray(itemData) ? itemData : [ itemData ];
 
     for (const item of items) {
-      if(this.actor.type.includes(item.system['actor-type']) || item.system['actor-type'] === 'all'){
+      const itemType = game.i18n.localize(`salvage-union.sheets.type.${item.type}`);
+      if(item.system['actor-types'].includes(this.actor.type)){
+        if(["chassis"].includes(item.type)){
+          const count = this.actor.items.filter(i => i.type === item.type).length
+          if(count > 0) {
+            const message = game.i18n.format('salvage-union.notifications.drop-item-max', { type: itemType })
+            ui.notifications.error(message);
+            return null;
+          }
+        }
         return await super._onDropItemCreate(itemData);
       } else {
-        let message = game.i18n.format('salvage-union.notifications.drop-item-rejected', { item: item.type, actor: this.actor.type })
+        const actorType = game.i18n.localize(`salvage-union.sheets.type.${this.actor.type}`);
+        const message = game.i18n.format('salvage-union.notifications.drop-item-rejected', { item: itemType, actor: actorType })
         ui.notifications.error(message);
         return null;
       }
@@ -74,6 +85,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         }
         if(this.actor.type === 'mech' || this.actor.type === 'npc-mech' || this.actor.type === 'union-crawler'){
           html.find('.toggleDamage').click(this._toggleDamage.bind(this));
+        }
+        if(this.actor.type === 'union-crawler') {
+          html.find('.crawler-npc-hp').click(this._adjustCrawlerNpcHealth.bind(this))
         }
       }
     }
@@ -134,6 +148,31 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     item.update({
       system: {
         status: newStatus
+      }
+    });
+  }
+
+  /**
+   * Change a Crawler NPC's health
+   * @param {Event} event The triggering event
+   */
+  _adjustCrawlerNpcHealth = (event) => {
+    event.preventDefault();
+    const dataset = event.currentTarget.dataset;
+    const itemId = dataset.itemId;
+    const change = parseInt(dataset.change);
+
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
+    if(!item) return;
+
+    const value = item.system.hp.value + change;
+    const max = item.system.hp.max;
+
+    item.update({
+      system: {
+        hp: {
+          value: clamp(value, max)
+        }
       }
     });
   }
