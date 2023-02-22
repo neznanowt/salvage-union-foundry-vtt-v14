@@ -92,7 +92,6 @@
       },
       "pilot-item": {
         "ap": 0,
-        "actor-type": "pilot",
         "inventorySlot": false
       },
       "mech-item":{
@@ -101,22 +100,24 @@
         "heat": 0,
         "slots": 0,
         "cargo": 0,
-        "actor-type": "mech",
+        "actor-types": ["mech", "npc-mech"],
         "salvageValue": 0,
         "status": 0
       }
     },
     "equipment": {
       "templates": ["pilot-item", "has-description", "rollable"],
+      "actor-types": ["pilot", "npc"],
       "inventorySlot": true
     },
     "ability": {
       "templates": ["pilot-item", "has-description", "rollable"],
+      "actor-types": ["pilot"],
       "level": 1
     },
     "npc-ability": {
       "templates": ["has-description", "rollable"],
-      "actor-type": "npc"
+      "actor-types": ["npc"]
     },
     "chassis": {
       "templates": ["has-description", "rollable", "mech-item"],
@@ -134,11 +135,11 @@
     },
     "salvage": {
       "templates": ["has-description"],
-      "actor-type": "all"
+      "actor-types": ["mech", "pilot", "npc-mech"]
     },
     "crawler-bay": {
       "templates": ["has-description", "rollable"],
-      "actor-type": "crawler",
+      "actor-types": ["crawler"],
       "status": 0
     },
     "crawler-npc": {
@@ -149,7 +150,7 @@
         "max": 4,
         "value": 4
       },
-      "actor-type": "crawler"
+      "actor-types": ["crawler"]
     }
   }
 }

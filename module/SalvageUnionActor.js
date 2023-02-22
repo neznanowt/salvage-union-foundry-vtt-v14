@@ -77,6 +77,7 @@ export default class SalvageUnionActor extends Actor {
       this.system.systemSlots = chassis.system.systemSlots;
       this.system.heatMax = chassis.system.heat;
       this.system.chassisSize = chassis.system.size;
+      this.system.sp.max = chassis.system.sp;
     }
     this.system.chassis = chassis;
 
@@ -106,13 +107,15 @@ export default class SalvageUnionActor extends Actor {
   }
 
   _prepareNPCData(){
+    // Equipment
+    this.system.equipment = Helpers.filter_items(this.items, "equipment");
     // Abilities
     this.system.abilities = Helpers.filter_items(this.items, 'npc-ability');
   }
 
   _prepareNPCMechData(){
     // Abilities
-    this._prepareNPCData();
+    this._prepareMechData();
 
     // Modules
     this.system.modules = Helpers.filter_items(this.items, 'module');

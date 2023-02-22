@@ -1,3 +1,9 @@
+## v0.2.2
+
+* Add functionality to adjust Crawler NPC HP from the Crawler sheet
+* Add `clamp` helper method
+* Use arrow functions for helpers
+
 ## v0.2.1
 
 * Fix mech Chassis sheet

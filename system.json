@@ -10,10 +10,10 @@
       "discord": "demondownload#5359"
     }
   ],
-  "version": "0.2.1",
+  "version": "0.2.2",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.1/downloads/salvage-union-v0.2.1.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.2/downloads/salvage-union-v0.2.2.zip",
   "minimumCoreVersion": "10",
   "compatibleCoreVersion": "10.286",
   "compatibility": {

@@ -12,7 +12,7 @@
     <section class="cell">
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
       <table class="stats">
-        <tr>
+        <tr class="{{#if (lte system.hp.value 0)}}danger{{/if}}">
           <td><label for="system.hp.value">{{localize "salvage-union.sheets.actor.pilot.health"}}</label></td>
           <td>
             <input type="number" name="system.hp.value" value="{{system.hp.value}}" min="0" max="{{system.hp.max}}" />
@@ -27,6 +27,9 @@
     </section>
 
     <section class="cell equipment">
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.equipment"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.equipment npc=true}}
+
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
       {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.abilities npc=true}}
 

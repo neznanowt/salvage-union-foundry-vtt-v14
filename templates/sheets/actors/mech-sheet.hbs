@@ -12,7 +12,7 @@
     <section class="cell cell-2 column">
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
       <table class="stats">
-        <tr>
+        <tr class="{{#if (lte system.sp.value 0)}}danger{{/if}}">
           <td><label>{{localize "salvage-union.sheets.actor.mech.structure"}}</label></td>
           <td><input type="number" name="system.sp.value" value="{{system.sp.value}}" min="0" max="{{system.sp.max}}" /></td>
           <td><input type="number" value="{{system.sp.max}}" min="0" max="50" disabled="true" /></td>
@@ -47,7 +47,7 @@
       {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
       {{#if system.chassis}}
-      {{> "systems/salvage-union/templates/partials/chassis-card.hbs" item=system.chassis titleClass="inverted"}}
+        {{> "systems/salvage-union/templates/partials/chassis-card.hbs" item=system.chassis titleClass="inverted"}}
       {{/if}}
 
       {{> "systems/salvage-union/templates/partials/inventory.hbs" system.inventory header="mech.cargo"}}
