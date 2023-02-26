@@ -4,8 +4,10 @@
   </section>
 
   <header class="sheet-header">
-    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64"/>
-    <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
+    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64" />
+    <h1>
+      <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}" />
+    </h1>
   </header>
 
   <section class="body">
@@ -16,7 +18,8 @@
           <tr>
             <td><label for="system.type">{{localize "salvage-union.sheets.actor.crawler.type"}}</label></td>
             <td colspan="2">
-              <input type="text" name="system.type" value="{{system.type}}" placeholder="{{localize "salvage-union.sheets.actor.crawler.type"}}" />
+              <input type="text" name="system.type" value="{{system.type}}"
+                placeholder="{{localize "salvage-union.sheets.actor.crawler.type"}}" />
             </td>
           </tr>
           <tr>

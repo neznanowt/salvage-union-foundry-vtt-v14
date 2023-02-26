@@ -428,3 +428,7 @@ button {
   background: #F68A50;
   border-color: #F68A50;
 }
+.chat-message.ic header.message-header {
+  background: #7C7A63;
+  border-color: #7C7A63;
+}

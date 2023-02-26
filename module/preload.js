@@ -1,4 +1,4 @@
-export default async function preloadHandlebarsTemplates(){
+export default async function preloadHandlebarsTemplates() {
   const templatePaths = [
     'systems/salvage-union/templates/partials/chassis-card.hbs',
     'systems/salvage-union/templates/partials/description-editor.hbs',
@@ -9,8 +9,8 @@ export default async function preloadHandlebarsTemplates(){
     'systems/salvage-union/templates/partials/pilot-stats.hbs',
     'systems/salvage-union/templates/partials/rolltable.hbs',
     'systems/salvage-union/templates/partials/salvage-card.hbs',
-    'systems/salvage-union/templates/partials/salvage.hbs'
-  ];
+    'systems/salvage-union/templates/partials/salvage.hbs',
+  ]
 
-  return loadTemplates(templatePaths);
-};
+  return loadTemplates(templatePaths)
+}

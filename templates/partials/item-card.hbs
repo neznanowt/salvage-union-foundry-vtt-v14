@@ -2,11 +2,15 @@
   <h2 class="title {{titleClass}}">
     {{#unless (or npc (eq type "chassis"))}}
       {{#if (gt system.ap 0)}}
-        <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">{{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=item.system.ap}}</span>
+        <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
+          {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=item.system.ap}}
+        </span>
       {{/if}}
 
       {{#if (gt system.ep 0)}}
-        <span class="item-cost" title="{{localize "salvage-union.sheets.items.ep"}}">{{localize "salvage-union.sheets.actor.mech.ep-cost" cost=item.system.ep}}</span>
+        <span class="item-cost" title="{{localize "salvage-union.sheets.items.ep"}}">
+          {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=item.system.ep}}
+        </span>
       {{/if}}
     {{/unless}}
 
@@ -20,15 +24,13 @@
 
     {{#if (eq item.type "ability")}}
       {{#unless inChat}}
-        <small class="inverted"
-          title="{{localize "salvage-union.sheets.items.level"}}">
+        <small class="inverted" title="{{localize "salvage-union.sheets.items.level"}}">
           {{item.system.level}}
         </small>
       {{/unless}}
     {{else}}
       {{#if item.system.techLevel}}
-        <small class="inverted"
-          title="{{localize (tr_path "salvage-union.salvage" item.system.techLevel)}}">
+        <small class="inverted" title="{{localize (tr_path "salvage-union.salvage" item.system.techLevel)}}">
           {{item.system.techLevel}}
         </small>
       {{/if}}
@@ -36,15 +38,13 @@
 
     {{#unless (or npc (eq item.type "chassis"))}}
       {{#if (gt item.system.slots 0)}}
-      <small class="item-slots"
-        title="{{localize "salvage-union.sheets.items.slots"}}">
-        {{item.system.slots}}
-      </small>
+        <small class="item-slots" title="{{localize "salvage-union.sheets.items.slots"}}">
+          {{item.system.slots}}
+        </small>
       {{/if}}
 
       {{#if (gt item.system.salvageValue 0)}}
-        <small class="salvage-value"
-          title="{{localize "salvage-union.sheets.items.salvage-value"}}">
+        <small class="salvage-value" title="{{localize "salvage-union.sheets.items.salvage-value"}}">
           {{item.system.salvageValue}}
         </small>
       {{/if}}
@@ -56,11 +56,11 @@
 
     {{#unless inChat}}
       {{#if (or (eq type "module") (eq type "system") (eq type "crawler-bay"))}}
-      <small>
-      <a class="toggleDamage" data-item-id="{{item.id}}">
-        <i class="fas fa-tools" title="{{localize "salvage-union.status.toggle-status"}}"></i>
-      </a>
-      </small>
+        <small>
+          <a class="toggleDamage" data-item-id="{{item.id}}">
+            <i class="fas fa-tools" title="{{localize "salvage-union.status.toggle-status"}}"></i>
+          </a>
+        </small>
       {{/if}}
     {{/unless}}
   </h2>
@@ -69,9 +69,13 @@
     {{#if (eq item.type "crawler-npc")}}
       <p>
         <strong>{{localize "salvage-union.sheets.actor.pilot.health"}}:</strong>
-        {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="-1" title="{{localize "salvage-union.sheets.items.crawler-npc.hp-minus"}}"><i class="fas fa-minus"></i></a>{{/unless}}
+        {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="-1"
+            title="{{localize "salvage-union.sheets.items.crawler-npc.hp-minus"}}"><i
+              class="fas fa-minus"></i></a>{{/unless}}
         {{item.system.hp.value}} / {{item.system.hp.max}}
-        {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="1" title="{{localize "salvage-union.sheets.items.crawler-npc.hp-plus"}}"><i class="fas fa-plus"></i></a>{{/unless}}
+        {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="1"
+            title="{{localize "salvage-union.sheets.items.crawler-npc.hp-plus"}}"><i
+              class="fas fa-plus"></i></a>{{/unless}}
       </p>
     {{/if}}
     {{#unless hideDescription}}

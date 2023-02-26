@@ -1,12 +1,6 @@
 {
   "Actor": {
-    "types": [
-      "pilot",
-      "mech",
-      "union-crawler",
-      "npc",
-      "npc-mech"
-    ],
+    "types": ["pilot", "mech", "union-crawler", "npc", "npc-mech"],
     "templates": {
       "has-hp": {
         "hp": {
@@ -14,7 +8,7 @@
           "max": 10
         }
       },
-      "has-sp":{
+      "has-sp": {
         "sp": {
           "value": 10,
           "max": 10
@@ -94,7 +88,7 @@
         "ap": 0,
         "inventorySlot": false
       },
-      "mech-item":{
+      "mech-item": {
         "techLevel": 1,
         "ep": 0,
         "heat": 0,
