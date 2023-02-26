@@ -8,7 +8,9 @@
 }
 
 #pause {
-  img { content: url(images/spinner.png) }
+  img {
+    content: url(images/spinner.png)
+  }
 
   figcaption {
     .font-black();
@@ -16,39 +18,43 @@
   }
 }
 
-.salvage-union{
+.salvage-union {
   .font-regular();
   background: @bg-color;
 
-  h1, h2, h3, h4{
+  h1,
+  h2,
+  h3,
+  h4 {
     .font-black();
     border: none;
     margin: 0.5rem 0;
   }
 
-  p{
+  p {
     margin: 0 0 0.5rem;
   }
 
-  strong, label{
+  strong,
+  label {
     .font-bold();
   }
 
-  a{
+  a {
     &:hover {
       text-shadow: none;
       color: @steel;
     }
 
-    &.inverted{
-      &:hover{
+    &.inverted {
+      &:hover {
         color: @bg-color;
         background: @steel;
       }
     }
   }
 
-  .inverted{
+  .inverted {
     background: @text-color;
     color: @bg-color;
     padding: 2px 4px;
@@ -61,40 +67,52 @@
     font-size: 0.8rem;
   }
 
-  .danger{
+  .danger {
     background: @rust;
     color: @bg-color;
     padding: 0 0.2rem;
 
-    input{
+    input {
       border-color: @bg-color !important;
       color: @bg-color;
     }
   }
 
-  .all-caps{ text-transform: uppercase; }
+  .all-caps {
+    text-transform: uppercase;
+  }
 
-  .center{ text-align: center; }
-  .right{ text-align: right; }
-  .pull-right { float: right; }
+  .center {
+    text-align: center;
+  }
 
-  .item{
+  .right {
+    text-align: right;
+  }
+
+  .pull-right {
+    float: right;
+  }
+
+  .item {
     margin-bottom: 1.25rem;
   }
 
-  .item-cost{
+  .item-cost {
     background-image: url('images/ap-ep-bg.png');
     background-position: center right;
     background-repeat: no-repeat;
     color: @bg-color;
     padding: 0 0.5rem 0 0.1rem;
     font-weight: bold;
-    &:after{
+
+    &:after {
       content: ' ';
     }
   }
 
-  .item-slots, .salvage-value{
+  .item-slots,
+  .salvage-value {
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
@@ -106,36 +124,42 @@
     text-align: center;
   }
 
-  .item-slots{
+  .item-slots {
     background-image: url(images/slots.png);
   }
 
-  .salvage-value{
+  .salvage-value {
     background-image: url(images/salvage.png);
   }
 
   // Flex
-  .row{
+  .row {
     display: flex;
     flex: 0;
     flex-direction: row;
   }
 
-  .column{
+  .column {
     display: flex;
     flex: 1;
     flex-direction: column;
   }
+
   .cell {
     flex: 1;
     margin-right: 1rem;
 
-    &:last-child{
+    &:last-child {
       margin-right: 0;
     }
 
-    &.cell-2{ flex: 2 !important; }
-    &.cell-3{ flex: 3 !important; }
+    &.cell-2 {
+      flex: 2 !important;
+    }
+
+    &.cell-3 {
+      flex: 3 !important;
+    }
   }
 
   ol.inventory {
@@ -156,25 +180,39 @@
       overflow: hidden;
       text-overflow: ellipsis;
 
-      &::marker{
+      &::marker {
         font-weight: bold;
       }
     }
   }
 
-  .item{
+  .item {
     .title {
       margin-bottom: 0;
     }
-    h2 small a.toggleDamage{
+
+    h2 small a.toggleDamage {
       color: @grey;
-      &:hover{ color: @text-color; }
+
+      &:hover {
+        color: @text-color;
+      }
     }
-    &.damaged, &.destroyed{
-      h2 small a.toggleDamage{ color: @rust; }
+
+    &.damaged,
+    &.destroyed {
+      h2 small a.toggleDamage {
+        color: @rust;
+      }
     }
-    &.damaged h2 .inverted.status{ background-color: @coral; }
-    &.destroyed h2 .inverted.status{ background-color: @rust; }
+
+    &.damaged h2 .inverted.status {
+      background-color: @coral;
+    }
+
+    &.destroyed h2 .inverted.status {
+      background-color: @rust;
+    }
   }
 }
 

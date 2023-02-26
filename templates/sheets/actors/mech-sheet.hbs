@@ -4,8 +4,10 @@
   </section>
 
   <header class="sheet-header">
-    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64"/>
-    <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}"/></h1>
+    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64" />
+    <h1>
+      <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "salvage-union.sheets.name"}}" />
+    </h1>
   </header>
 
   <section class="body row">
@@ -14,21 +16,26 @@
       <table class="stats">
         <tr class="{{#if (lte system.sp.value 0)}}danger{{/if}}">
           <td><label>{{localize "salvage-union.sheets.actor.mech.structure"}}</label></td>
-          <td><input type="number" name="system.sp.value" value="{{system.sp.value}}" min="0" max="{{system.sp.max}}" /></td>
+          <td><input type="number" name="system.sp.value" value="{{system.sp.value}}" min="0" max="{{system.sp.max}}" />
+          </td>
           <td><input type="number" value="{{system.sp.max}}" min="0" max="50" disabled="true" /></td>
         </tr>
         <tr>
           <td><label>{{localize "salvage-union.sheets.actor.mech.energy-pts"}}</label></td>
-          <td><input type="number" name="system.energy-points.value" value="{{system.energy-points.value}}" min="0" max="{{system.energy-points.max}}" /></td>
+          <td><input type="number" name="system.energy-points.value" value="{{system.energy-points.value}}" min="0"
+              max="{{system.energy-points.max}}" /></td>
           <td><input type="number" value="{{system.energy-points.max}}" min="0" max="50" disabled="true" /></td>
         </tr>
         <tr class="{{#if (gte system.heat.value system.heat.max)}}danger{{/if}}">
           <td>
             <label>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</label>
-            <a class="capacityRoll pull-right" data-value="{{system.heat.value}}" data-type="heat" title="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i class="fas fa-dice-d20"></i></a>
+            <a class="capacityRoll pull-right" data-value="{{system.heat.value}}" data-type="heat"
+              title="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i class="fas fa-dice-d20"></i></a>
           </td>
-          <td><input type="number" name="system.heat.value" value="{{system.heat.value}}" min="0" max="{{system.heat.max}}" /></td>
-          <td><input type="number" name="system.heat.max" value="{{system.heat.max}}" min="0" max="{{heatMax}}" placeholder="{{heatMax}}" /></td>
+          <td><input type="number" name="system.heat.value" value="{{system.heat.value}}" min="0"
+              max="{{system.heat.max}}" /></td>
+          <td><input type="number" name="system.heat.max" value="{{system.heat.max}}" min="0" max="{{heatMax}}"
+              placeholder="{{heatMax}}" /></td>
         </tr>
 
         <tr class="{{#if (gt system.systemSlotsUsed system.systemSlots)}}danger{{/if}}">

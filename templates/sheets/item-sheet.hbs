@@ -6,7 +6,7 @@
     <h1 class="title">
       <input name="name" type="text" value="{{item.name}}" placeholder="Name" class="editable" />
     </h1>
-    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" height="64" width="64"/>
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" height="64" width="64" />
   </header>
 
   <section class="body">
@@ -40,7 +40,8 @@
         </tr>
         <tr>
           <td><label for="system.salvageValue">{{localize "salvage-union.sheets.items.salvage-value"}}</label></td>
-          <td><input type="number" name="system.salvageValue" value="{{system.salvageValue}}" placeholder="0" min="0" /></td>
+          <td><input type="number" name="system.salvageValue" value="{{system.salvageValue}}" placeholder="0" min="0" />
+          </td>
         </tr>
       {{/if}}
       {{#if (eq system.actor-type "pilot")}}
@@ -82,14 +83,15 @@
 
     {{#unless (eq item.type "crawler-npc")}}
       {{#if table}}
-        <p class="center"><span class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
+        <p class="center"><span
+            class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
         <ul class="roll-table-results">
-        {{#each results as |result|}}
-          <li>
-            <strong>{{{range result.range}}}:</strong>
-            {{result.text}}
-          </li>
-        {{/each}}
+          {{#each results as |result|}}
+            <li>
+              <strong>{{{range result.range}}}:</strong>
+              {{result.text}}
+            </li>
+          {{/each}}
         </ul>
         <p class="right">
           <a class="rollable-table-edit" data-table-id="{{table.id}}">

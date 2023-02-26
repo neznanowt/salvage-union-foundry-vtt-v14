@@ -10,22 +10,18 @@
       "discord": "demondownload#5359"
     }
   ],
-  "version": "0.2.2",
+  "version": "0.2.3",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.2/downloads/salvage-union-v0.2.2.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.3/downloads/salvage-union-v0.2.3.zip",
   "minimumCoreVersion": "10",
   "compatibleCoreVersion": "10.286",
   "compatibility": {
     "minimum": "10",
     "verified": "10"
   },
-  "esmodules":[
-    "salvage-union.js"
-  ],
-  "styles": [
-    "styles/salvage-union.css"
-  ],
+  "esmodules": ["salvage-union.js"],
+  "styles": ["styles/salvage-union.css"],
   "packs": [
     {
       "name": "tables",

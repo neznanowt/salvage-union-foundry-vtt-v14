@@ -6,7 +6,7 @@
     <h1 class="title">
       <input name="name" type="text" value="{{item.name}}" placeholder="Name" class="editable" />
     </h1>
-    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" height="64" width="64"/>
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" height="64" width="64" />
   </header>
 
   <section class="body">
@@ -25,11 +25,13 @@
       </tr>
       <tr>
         <td><label for="system.systemSlots">System Slots</label></td>
-        <td><input type="number" name="system.systemSlots" value="{{system.systemSlots}}" placeholder="0" min="0" /></td>
+        <td><input type="number" name="system.systemSlots" value="{{system.systemSlots}}" placeholder="0" min="0" />
+        </td>
       </tr>
       <tr>
         <td><label for="system.moduleSlots">Module Slots</label></td>
-        <td><input type="number" name="system.moduleSlots" value="{{system.moduleSlots}}" placeholder="0" min="0" /></td>
+        <td><input type="number" name="system.moduleSlots" value="{{system.moduleSlots}}" placeholder="0" min="0" />
+        </td>
       </tr>
       <tr>
         <td><label for="system.cargo">{{localize "salvage-union.sheets.items.chassis.cargo-cap"}}</label></td>
@@ -49,21 +51,23 @@
       </tr>
       <tr>
         <td><label for="system.salvageValue">{{localize "salvage-union.sheets.items.salvage-value"}}</label></td>
-        <td><input type="number" name="system.salvageValue" value="{{system.salvageValue}}" placeholder="0" min="0" /></td>
+        <td><input type="number" name="system.salvageValue" value="{{system.salvageValue}}" placeholder="0" min="0" />
+        </td>
       </tr>
     </table>
 
     {{> "systems/salvage-union/templates/partials/description-editor.hbs" header="salvage-union.sheets.items.chassis.ability" }}
 
     {{#if table}}
-      <p class="center"><span class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span></p>
+      <p class="center"><span class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span>
+      </p>
       <ul class="roll-table-results">
-      {{#each results as |result|}}
-        <li>
-          <strong>{{{range result.range}}}:</strong>
-          {{result.system.text}}
-        </li>
-      {{/each}}
+        {{#each results as |result|}}
+          <li>
+            <strong>{{{range result.range}}}:</strong>
+            {{result.system.text}}
+          </li>
+        {{/each}}
       </ul>
       <p class="right">
         <a class="rollable-table-edit" data-table-id="{{table.id}}">
