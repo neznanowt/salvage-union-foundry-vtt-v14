@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.4
+
+- Add Bio-Titan Actor
+- Add Tagging for Items
+- Bug fixes around RollableTables attached from a Compendium
+
 ## v0.2.3
 
 - No functionality changes, just code cleanup and some icon colour adjustment.
