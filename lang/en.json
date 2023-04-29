@@ -27,7 +27,8 @@
         "npc": "NPC",
         "npc-ability": "Special Ability",
         "crawler-bay": "Crawler Bay",
-        "crawler-npc": "Crawler NPC"
+        "crawler-npc": "Crawler NPC",
+        "bio-titan": "Bio-Titan"
       },
       "items": {
         "table-id": "Rollable Table ID",
@@ -40,15 +41,46 @@
         "inventory": "Uses inventory slot?",
         "cargo-slots": "Cargo Slots",
         "salvage-value": "Salvage Value",
-        "level": "Ability Level",
+        "level": {
+          "label": "Ability Level",
+          "core": "Core",
+          "advanced": "Advanced",
+          "hybrid": "Hybrid",
+          "legendary": "Legendary"
+        },
+        "traits": {
+          "label": "Traits",
+          "add": "Add Trait",
+          "remove": "Remove Trait"
+        },
+        "action": {
+          "label": "Action Type",
+          "p": "Passive",
+          "f": "Free Action",
+          "r": "Reaction",
+          "t": "Turn Action",
+          "s": "Short Action",
+          "l": "Long Action",
+          "d": "Downtime Action"
+        },
+        "range": {
+          "label": "Range",
+          "melee": "Melee",
+          "close": "Close",
+          "medium": "Medium",
+          "long": "Long",
+          "far": "Far",
+          "trait": "Range: {range}"
+        },
+        "damage": {
+          "label": "Damage",
+          "trait": "Damage: {damage}"
+        },
         "chassis": {
           "ability": "Chassis Ability",
-          "size": "Size",
           "ep-max": "Energy Pts.",
           "sp-max": "Structure Pts.",
           "heat-max": "Heat Cap",
-          "system-slots": "System Slots",
-          "module-slots": "Module Slots",
           "cargo-cap": "Cargo Cap."
         },
         "crawler-npc": {

@@ -1,14 +1,14 @@
-import * as Dice from '../dice.js';
-import { fieldToChat } from '../chat.js';
-import { clamp } from '../helpers.js';
+import * as Dice from '../dice.js'
+import { fieldToChat } from '../chat.js'
+import { clamp } from '../helpers.js'
 
 export default class SalvageUnionActorSheet extends ActorSheet {
-  get template(){
-    return `systems/salvage-union/templates/sheets/actors/${this.actor.type}-sheet.hbs`;
-  };
+  get template() {
+    return `systems/salvage-union/templates/sheets/actors/${this.actor.type}-sheet.hbs`
+  }
 
-  static get defaultOptions(){
-    return mergeObject(super.defaultOptions, { width: 1000, height: 750 });
+  static get defaultOptions() {
+    return mergeObject(super.defaultOptions, { width: 1000, height: 750 })
   }
 
   /**
@@ -17,25 +17,37 @@ export default class SalvageUnionActorSheet extends ActorSheet {
    * @returns
    */
   async _onDropItemCreate(itemData) {
-    const items = Array.isArray(itemData) ? itemData : [ itemData ];
+    const items = Array.isArray(itemData) ? itemData : [itemData]
 
     for (const item of items) {
-      const itemType = game.i18n.localize(`salvage-union.sheets.type.${item.type}`);
-      if(item.system['actor-types'].includes(this.actor.type)){
-        if(["chassis"].includes(item.type)){
-          const count = this.actor.items.filter(i => i.type === item.type).length
-          if(count > 0) {
-            const message = game.i18n.format('salvage-union.notifications.drop-item-max', { type: itemType })
-            ui.notifications.error(message);
-            return null;
+      const itemType = game.i18n.localize(
+        `salvage-union.sheets.type.${item.type}`,
+      )
+      if (item.system['actor-types'].includes(this.actor.type)) {
+        if (['chassis'].includes(item.type)) {
+          const count = this.actor.items.filter(
+            (i) => i.type === item.type,
+          ).length
+          if (count > 0) {
+            const message = game.i18n.format(
+              'salvage-union.notifications.drop-item-max',
+              { type: itemType },
+            )
+            ui.notifications.error(message)
+            return null
           }
         }
-        return await super._onDropItemCreate(itemData);
+        return await super._onDropItemCreate(itemData)
       } else {
-        const actorType = game.i18n.localize(`salvage-union.sheets.type.${this.actor.type}`);
-        const message = game.i18n.format('salvage-union.notifications.drop-item-rejected', { item: itemType, actor: actorType })
-        ui.notifications.error(message);
-        return null;
+        const actorType = game.i18n.localize(
+          `salvage-union.sheets.type.${this.actor.type}`,
+        )
+        const message = game.i18n.format(
+          'salvage-union.notifications.drop-item-rejected',
+          { item: itemType, actor: actorType },
+        )
+        ui.notifications.error(message)
+        return null
       }
     }
   }
@@ -47,109 +59,117 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     {
       name: game.i18n.localize('salvage-union.common.edit'),
       icon: '<i class="fas fa-edit"></i>',
-      callback: element => {
-        let itemId = element.closest('.item-context-menu').data('item-id');
-        this.actor.items.get(itemId).sheet.render(true);
-      }
+      callback: (element) => {
+        let itemId = element.closest('.item-context-menu').data('item-id')
+        this.actor.items.get(itemId).sheet.render(true)
+      },
     },
     {
       name: game.i18n.localize('salvage-union.common.delete'),
       icon: '<i class="fas fa-trash"></i>',
-      callback: element => {
-        let itemId = element.closest('.item-context-menu').data('item-id');
+      callback: (element) => {
+        let itemId = element.closest('.item-context-menu').data('item-id')
         this.actor.deleteEmbeddedDocuments('Item', [itemId])
-      }
-    }
-  ];
+      },
+    },
+  ]
 
-  getData(){
-    const context = super.getData();
-    context.config = CONFIG.SALVAGE;
-    context.activeStatus = CONFIG.SALVAGE.statusTypes.ACTIVE;
+  getData() {
+    const context = super.getData()
+    context.config = CONFIG.SALVAGE
+    context.activeStatus = CONFIG.SALVAGE.statusTypes.ACTIVE
 
-    context.system = this.actor.system;
+    context.system = this.actor.system
 
-    return context;
+    return context
   }
 
-  activateListeners(html){
-    if(this.isEditable){
-      if(this.actor.isOwner){
-        new ContextMenu(html, '.item-context-menu', this.itemContextMenu);
+  activateListeners(html) {
+    if (this.isEditable) {
+      if (this.actor.isOwner) {
+        new ContextMenu(html, '.item-context-menu', this.itemContextMenu)
 
-        html.find('.rollable-table-roll').click(this._rollItemTable.bind(this));
-        html.find('.sendFieldToChat').click(this._sendFieldToChat.bind(this));
+        html.find('.rollable-table-roll').click(this._rollItemTable.bind(this))
+        html.find('.sendFieldToChat').click(this._sendFieldToChat.bind(this))
 
-        if(this.actor.type === 'mech' || this.actor.type === 'pilot'){
-          html.find('.capacityRoll').click(this._rollCapacity.bind(this));
+        if (this.actor.type === 'mech' || this.actor.type === 'pilot') {
+          html.find('.capacityRoll').click(this._rollCapacity.bind(this))
         }
-        if(this.actor.type === 'mech' || this.actor.type === 'npc-mech' || this.actor.type === 'union-crawler'){
-          html.find('.toggleDamage').click(this._toggleDamage.bind(this));
+        if (
+          this.actor.type === 'mech' ||
+          this.actor.type === 'npc-mech' ||
+          this.actor.type === 'union-crawler'
+        ) {
+          html.find('.toggleDamage').click(this._toggleDamage.bind(this))
         }
-        if(this.actor.type === 'union-crawler') {
-          html.find('.crawler-npc-hp').click(this._adjustCrawlerNpcHealth.bind(this))
+        if (this.actor.type === 'union-crawler') {
+          html
+            .find('.crawler-npc-hp')
+            .click(this._adjustCrawlerNpcHealth.bind(this))
         }
       }
     }
-    html.find('.sendToChat').click(this._sendItemToChat.bind(this));
+    html.find('.sendToChat').click(this._sendItemToChat.bind(this))
 
-    super.activateListeners(html);
+    super.activateListeners(html)
   }
 
   /**
    * Roll on the table associated with an Item
    * @param {Event} event The triggering event
    */
-  _rollItemTable(event){
-    event.preventDefault();
-    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
-    Dice.RollItemTable(item);
+  _rollItemTable(event) {
+    event.preventDefault()
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId)
+    Dice.RollItemTable(item)
   }
 
   /**
    * Post an item into the Chat
    * @param {Event} event The triggering event
    */
-  _sendItemToChat(event){
-    event.preventDefault();
-    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
-    item.toChat();
+  _sendItemToChat(event) {
+    event.preventDefault()
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId)
+    item.toChat()
   }
 
-  _sendFieldToChat(event){
-    event.preventDefault();
-    const field = event.currentTarget.dataset.fieldName;
+  _sendFieldToChat(event) {
+    event.preventDefault()
+    const field = event.currentTarget.dataset.fieldName
 
     fieldToChat(
       game.i18n.localize(`salvage-union.sheets.actor.pilot.${field}`),
-      this.actor.system[field]
-    );
+      this.actor.system[field],
+    )
   }
 
   /**
    * Roll a d20 vs. current Heat and post the result
    * @param {Event} event The triggering event
    */
-  _rollCapacity(event){
-    event.preventDefault();
-    const target = event.currentTarget.dataset;
-    Dice.CapacityRoll(target.value, target.type);
+  _rollCapacity(event) {
+    event.preventDefault()
+    const target = event.currentTarget.dataset
+    Dice.CapacityRoll(target.value, target.type)
   }
 
   /**
    * Change a mech's System or Module repair status
    * @param {Event} event The triggering event
    */
-  _toggleDamage(event){
-    event.preventDefault();
-    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
-    let newStatus = (item.system.status || CONFIG.SALVAGE.statusTypes.ACTIVE) + 1;
-    if(newStatus > CONFIG.SALVAGE.statusTypes.DESTROYED) newStatus = CONFIG.SALVAGE.statusTypes.ACTIVE;
+  _toggleDamage(event) {
+    event.preventDefault()
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId)
+    let newStatus =
+      (item.system.status || CONFIG.SALVAGE.statusTypes.ACTIVE) + 1
+    if (newStatus > CONFIG.SALVAGE.statusTypes.DESTROYED)
+      newStatus = CONFIG.SALVAGE.statusTypes.ACTIVE
     item.update({
       system: {
-        status: newStatus
-      }
-    });
+        status: newStatus,
+      },
+    })
   }
 
   /**
@@ -157,23 +177,23 @@ export default class SalvageUnionActorSheet extends ActorSheet {
    * @param {Event} event The triggering event
    */
   _adjustCrawlerNpcHealth = (event) => {
-    event.preventDefault();
-    const dataset = event.currentTarget.dataset;
-    const itemId = dataset.itemId;
-    const change = parseInt(dataset.change);
+    event.preventDefault()
+    const dataset = event.currentTarget.dataset
+    const itemId = dataset.itemId
+    const change = parseInt(dataset.change)
 
-    const item = this.actor.items.get(event.currentTarget.dataset.itemId);
-    if(!item) return;
+    const item = this.actor.items.get(event.currentTarget.dataset.itemId)
+    if (!item) return
 
-    const value = item.system.hp.value + change;
-    const max = item.system.hp.max;
+    const value = item.system.hp.value + change
+    const max = item.system.hp.max
 
     item.update({
       system: {
         hp: {
-          value: clamp(value, max)
-        }
-      }
-    });
+          value: clamp(value, max),
+        },
+      },
+    })
   }
-};
+}

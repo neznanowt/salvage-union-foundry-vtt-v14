@@ -1,6 +1,6 @@
 {
   "Actor": {
-    "types": ["pilot", "mech", "union-crawler", "npc", "npc-mech"],
+    "types": ["pilot", "mech", "union-crawler", "npc", "npc-mech", "bio-titan"],
     "templates": {
       "has-hp": {
         "hp": {
@@ -63,6 +63,9 @@
     "npc-mech": {
       "templates": ["has-sp", "has-description"],
       "chassis": "medium"
+    },
+    "bio-titan": {
+      "templates": ["has-sp", "has-description"]
     }
   },
   "Item": {
@@ -81,6 +84,9 @@
       "has-description": {
         "description": ""
       },
+      "has-traits": {
+        "traits": []
+      },
       "rollable": {
         "table_id": ""
       },
@@ -89,29 +95,34 @@
         "inventorySlot": false
       },
       "mech-item": {
+        "actor-types": ["mech", "npc-mech"],
         "techLevel": 1,
         "ep": 0,
         "heat": 0,
         "slots": 0,
         "cargo": 0,
-        "actor-types": ["mech", "npc-mech"],
         "salvageValue": 0,
         "status": 0
       }
     },
     "equipment": {
-      "templates": ["pilot-item", "has-description", "rollable"],
+      "templates": ["pilot-item", "has-description", "rollable", "has-traits"],
       "actor-types": ["pilot", "npc"],
-      "inventorySlot": true
+      "inventorySlot": true,
+      "range": "",
+      "action": "",
+      "damage": ""
     },
     "ability": {
-      "templates": ["pilot-item", "has-description", "rollable"],
+      "templates": ["pilot-item", "has-description", "rollable", "has-traits"],
       "actor-types": ["pilot"],
-      "level": 1
+      "level": "core",
+      "range": "",
+      "action": ""
     },
     "npc-ability": {
-      "templates": ["has-description", "rollable"],
-      "actor-types": ["npc"]
+      "templates": ["has-description", "rollable", "has-traits"],
+      "actor-types": ["npc", "npc-mech", "bio-titan"]
     },
     "chassis": {
       "templates": ["has-description", "rollable", "mech-item"],
@@ -122,10 +133,16 @@
       "moduleSlots": 0
     },
     "system": {
-      "templates": ["mech-item", "has-description", "rollable"]
+      "templates": ["mech-item", "has-description", "rollable", "has-traits"],
+      "range": "",
+      "action": "",
+      "damage": ""
     },
     "module": {
-      "templates": ["mech-item", "has-description", "rollable"]
+      "templates": ["mech-item", "has-description", "rollable", "has-traits"],
+      "range": "",
+      "action": "",
+      "damage": ""
     },
     "salvage": {
       "templates": ["has-description"],

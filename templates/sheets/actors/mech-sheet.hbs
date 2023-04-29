@@ -11,7 +11,7 @@
   </header>
 
   <section class="body row">
-    <section class="cell cell-2 column">
+    <section class="cell column">
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
       <table class="stats">
         <tr class="{{#if (lte system.sp.value 0)}}danger{{/if}}">
@@ -51,7 +51,6 @@
         </tr>
       </table>
 
-      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
       {{#if system.chassis}}
         {{> "systems/salvage-union/templates/partials/chassis-card.hbs" item=system.chassis titleClass="inverted"}}
@@ -59,9 +58,10 @@
 
       {{> "systems/salvage-union/templates/partials/inventory.hbs" system.inventory header="mech.cargo"}}
       {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=system.salvage }}
+      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
     </section>
 
-    <section class="cell cell-3 column equipment">
+    <section class="cell cell-2 column equipment">
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
       {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems}}
 

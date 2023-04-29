@@ -1,13 +1,13 @@
 <section class="item {{item.type}} {{statusClass item.system.status}}" data-item-id="{{item.id}}">
   <h2 class="title {{titleClass}}">
-    {{#unless (or npc (eq type "chassis"))}}
-      {{#if (gt system.ap 0)}}
+    {{#unless (or npc (eq item.type "chassis"))}}
+      {{#if item.system.ap}}
         <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
           {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=item.system.ap}}
         </span>
       {{/if}}
 
-      {{#if (gt system.ep 0)}}
+      {{#if item.system.ep}}
         <span class="item-cost" title="{{localize "salvage-union.sheets.items.ep"}}">
           {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=item.system.ep}}
         </span>
@@ -23,32 +23,30 @@
     {{#if (and inChat (not (or (eq item.type "ability") (eq item.type "crawler-npc"))))}}<br />{{/if}}
 
     {{#if (eq item.type "ability")}}
-      {{#unless inChat}}
-        <small class="inverted" title="{{localize "salvage-union.sheets.items.level"}}">
-          {{item.system.level}}
-        </small>
-      {{/unless}}
+      <small class="tech-tier {{item.system.level}}" title="{{localize "salvage-union.sheets.items.level.label"}}">
+        {{localize (trPath "salvage-union.sheets.items.level" item.system.level)}}
+      </small>
     {{else}}
       {{#if item.system.techLevel}}
-        <small class="inverted" title="{{localize (tr_path "salvage-union.salvage" item.system.techLevel)}}">
+        <small class="tech-tier" title="{{localize (trPath "salvage-union.salvage" item.system.techLevel)}}">
           {{item.system.techLevel}}
         </small>
       {{/if}}
     {{/if}}
 
-    {{#unless (or npc (eq item.type "chassis"))}}
+    {{#unless npc}}
       {{#if (gt item.system.slots 0)}}
         <small class="item-slots" title="{{localize "salvage-union.sheets.items.slots"}}">
           {{item.system.slots}}
         </small>
       {{/if}}
-
-      {{#if (gt item.system.salvageValue 0)}}
-        <small class="salvage-value" title="{{localize "salvage-union.sheets.items.salvage-value"}}">
-          {{item.system.salvageValue}}
-        </small>
-      {{/if}}
     {{/unless}}
+
+    {{#if (gt item.system.salvageValue 0)}}
+      <small class="salvage-value" title="{{localize "salvage-union.sheets.items.salvage-value"}}">
+        {{item.system.salvageValue}}
+      </small>
+    {{/if}}
 
     {{#if (and item.system.status (gt item.system.status @root.activeStatus))}}
       <small class="inverted all-caps status">{{localize (statusLabel item.system.status)}}</small>
@@ -77,17 +75,32 @@
             title="{{localize "salvage-union.sheets.items.crawler-npc.hp-plus"}}"><i
               class="fas fa-plus"></i></a>{{/unless}}
       </p>
+      <p>
+        {{#if item.system.keepsake}}
+          <strong>Keepsake:</strong> {{item.system.keepsake}}
+        {{/if}}
+        {{#if (and item.system.keepsake item.system.motto)}}
+          {{#if inChat}}<br />{{else}}//{{/if}}
+        {{/if}}
+        {{#if item.system.motto}}
+          <strong>Motto:</strong> {{item.system.motto}}
+        {{/if}}
+      </p>
     {{/if}}
+
     {{#unless hideDescription}}
+      {{#if item.system.combinedTraits}}
+        <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
+      {{/if}}
       {{{addInlineCosts (enrichHTML item.system.description)}}}
     {{/unless}}
 
     {{#if item.system.table_id}}
-      {{> "systems/salvage-union/templates/partials/rolltable.hbs" data item_id=item.id results=item.results}}
+      {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults}}
     {{/if}}
 
     {{#if (and item.system.salvage inChat)}}
-      <p><strong>{{system.salvage}}</strong></p>
+      <p><strong>{{item.system.salvage}}</strong></p>
     {{/if}}
   </div>
 </section>

@@ -5,7 +5,12 @@ import SalvageUnionItemSheet from './module/sheets/SalvageUnionItemSheet.js'
 import SalvageUnionChassisItemSheet from './module/sheets/SalvageUnionChassisItemSheet.js'
 import SalvageUnionActorSheet from './module/sheets/SalvageUnionActorSheet.js'
 import SalvageUnionNPCActorSheet from './module/sheets/SalvageUnionNPCActorSheet.js'
-import preloadHandlebarsTemplates from './module/preload.js'
+import {
+  preloadHandlebarsTemplates,
+  registerSystemSettings,
+} from './module/preload.js'
+import * as Migrations from './module/migrate.js'
+import * as Chat from './module/chat.js'
 
 Hooks.once('init', function () {
   console.log(
@@ -15,6 +20,9 @@ Hooks.once('init', function () {
   CONFIG.SALVAGE = SALVAGE
   CONFIG.Item.documentClass = SalvageUnionItem
   CONFIG.Actor.documentClass = SalvageUnionActor
+
+  // Register system settings
+  registerSystemSettings()
 
   // Item sheets
   Items.registerSheet('salvage-union', SalvageUnionItemSheet, {
@@ -33,7 +41,7 @@ Hooks.once('init', function () {
   })
   Actors.registerSheet('salvage-union', SalvageUnionNPCActorSheet, {
     makeDefault: true,
-    types: ['npc', 'npc-mech'],
+    types: ['npc', 'npc-mech', 'bio-titan'],
   })
   Actors.unregisterSheet('core', ActorSheet)
 
@@ -56,7 +64,7 @@ Hooks.once('init', function () {
     return null
   })
 
-  Handlebars.registerHelper('tr_path', (path, key) => path + '.' + key)
+  Handlebars.registerHelper('trPath', (path, key) => path + '.' + key)
   Handlebars.registerHelper(
     'statusClass',
     (status) => CONFIG.SALVAGE.statusClasses[status],
@@ -69,9 +77,35 @@ Hooks.once('init', function () {
     TextEditor.enrichHTML(html, { async: false }),
   )
   Handlebars.registerHelper('not', (condition) => !condition)
+  Handlebars.registerHelper('arrayContains', (array, element) => {
+    return array.includes(element)
+  })
+  Handlebars.registerHelper('join', (array, separator) => array.join(separator))
 
   // TinyMCE styling
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css'
+})
+
+Hooks.once('ready', () => {
+  if (!game.user.isGM) return
+
+  const currentVersion = game.settings.get(
+    'salvage-union',
+    'systemMigrationVersion',
+  )
+  const NEEDS_MIGRATION_VERSION = '0.2.4'
+
+  const needsMigration =
+    !currentVersion || isNewerVersion(NEEDS_MIGRATION_VERSION, currentVersion)
+
+  if (needsMigration) {
+    Migrations.migrateWorld()
+    game.settings.set(
+      'salvage-union',
+      'systemMigrationVersion',
+      NEEDS_MIGRATION_VERSION,
+    )
+  }
 })
 
 Hooks.on('renderSettings', (_app, html) => {
@@ -80,15 +114,19 @@ Hooks.on('renderSettings', (_app, html) => {
   const label = game.i18n.localize('salvage-union.common.documentation')
 
   let helpButton = $(
-    `<button id="salvage-union-help-btn" data-action="salvage-union-help"><i class="fas fa-question-circle"></i> ${label}</button>`,
+    `<button id="salvage-union-help-btn" data-action="salvage-union-help">
+      <i class="fas fa-gear"></i> ${label}
+    </button>`,
   )
-  html.find('button[data-action="controls"]').after(helpButton)
+  html.find('button[data-action="support"]').before(helpButton)
 
   helpButton.on('click', (ev) => {
     ev.preventDefault()
     window.open(url, 'salvage-union-help', 'width=1032,height=720')
   })
 })
+
+Hooks.on('renderChatMessage', Chat.onRenderChatMessage.bind(this))
 
 Hooks.once('diceSoNiceReady', (dice3d) => {
   const commonDice = {
@@ -154,7 +192,7 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
       '17',
       '18',
       '19',
-      'systems/salvage-union/images/d20.png',
+      'systems/salvage-union/images/d20.webp',
     ],
     bumpMaps: [
       ,
@@ -176,7 +214,7 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
       ,
       ,
       ,
-      'systems/salvage-union/images/d20-b.png',
+      'systems/salvage-union/images/d20-b.webp',
     ],
     system: 'salvage-union',
   })

@@ -29,19 +29,20 @@ SALVAGE.statusLabels = {
 
 SALVAGE.defaultTokens = {
   // Actors
-  pilot: 'systems/salvage-union/images/tokens/pilot.png',
-  mech: 'systems/salvage-union/images/tokens/mech.png',
-  'union-crawler': 'systems/salvage-union/images/tokens/union-crawler.png',
-  npc: 'systems/salvage-union/images/tokens/pilot.png',
-  'npc-mech': 'systems/salvage-union/images/tokens/mech.png',
+  pilot: 'systems/salvage-union/images/tokens/pilot.webp',
+  mech: 'systems/salvage-union/images/tokens/mech.webp',
+  'union-crawler': 'systems/salvage-union/images/tokens/union-crawler.webp',
+  npc: 'systems/salvage-union/images/tokens/pilot.webp',
+  'npc-mech': 'systems/salvage-union/images/tokens/mech.webp',
+  'bio-titan': 'systems/salvage-union/images/tokens/bio-titan.webp',
   // Items
-  equipment: 'systems/salvage-union/images/tokens/equipment.png',
-  ability: 'systems/salvage-union/images/tokens/ability.png',
-  'npc-ability': 'systems/salvage-union/images/tokens/ability.png',
-  chassis: 'systems/salvage-union/images/tokens/chassis.png',
-  system: 'systems/salvage-union/images/tokens/system.png',
-  module: 'systems/salvage-union/images/tokens/module.png',
-  salvage: 'systems/salvage-union/images/tokens/salvage.png',
+  equipment: 'systems/salvage-union/images/tokens/equipment.webp',
+  ability: 'systems/salvage-union/images/tokens/ability.webp',
+  'npc-ability': 'systems/salvage-union/images/tokens/ability.webp',
+  chassis: 'systems/salvage-union/images/tokens/chassis.webp',
+  system: 'systems/salvage-union/images/tokens/system.webp',
+  module: 'systems/salvage-union/images/tokens/module.webp',
+  salvage: 'systems/salvage-union/images/tokens/salvage.webp',
 }
 
 SALVAGE.crawlerTech = {
@@ -52,3 +53,51 @@ SALVAGE.crawlerTech = {
   5: { sp: 40 },
   6: { sp: 50 },
 }
+
+SALVAGE.abilityLevels = {
+  core: 'salvage-union.sheets.items.level.core',
+  advanced: 'salvage-union.sheets.items.level.advanced',
+  hybrid: 'salvage-union.sheets.items.level.hybrid',
+  legendary: 'salvage-union.sheets.items.level.legendary',
+}
+
+SALVAGE.actionTypes = {
+  p: 'salvage-union.sheets.items.action.p',
+  f: 'salvage-union.sheets.items.action.f',
+  r: 'salvage-union.sheets.items.action.r',
+  t: 'salvage-union.sheets.items.action.t',
+  s: 'salvage-union.sheets.items.action.s',
+  l: 'salvage-union.sheets.items.action.l',
+  d: 'salvage-union.sheets.items.action.d',
+}
+
+SALVAGE.ranges = {
+  melee: 'salvage-union.sheets.items.range.melee',
+  close: 'salvage-union.sheets.items.range.close',
+  medium: 'salvage-union.sheets.items.range.medium',
+  long: 'salvage-union.sheets.items.range.long',
+  far: 'salvage-union.sheets.items.range.far',
+}
+
+SALVAGE.itemsWithTraits = [
+  'equipment',
+  'ability',
+  'system',
+  'module',
+  'npc-ability',
+]
+SALVAGE.itemsWithDamage = ['equipment', 'system', 'module', 'npc-ability']
+SALVAGE.itemsWithRange = [
+  'equipment',
+  'ability',
+  'system',
+  'module',
+  'npc-ability',
+]
+SALVAGE.itemsWithAction = [
+  'equipment',
+  'ability',
+  'system',
+  'module',
+  'npc-ability',
+]
