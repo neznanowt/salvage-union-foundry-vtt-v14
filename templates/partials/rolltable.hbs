@@ -1,7 +1,11 @@
 <p class="center">
-  <a class="inverted all-caps rollable-table-roll" data-table-id="{{table_id}}" data-item-id="{{item_id}}">
-    <strong>{{localize "salvage-union.common.roll"}}</strong>
-  </a>
+  {{#if inChat}}
+    <strong class="inverted all-caps">{{localize "salvage-union.common.roll"}}</strong>
+  {{else}}
+    <a class="inverted rollable-table-roll" data-item-id="{{item_id}}">
+      <strong class="all-caps">{{localize "salvage-union.common.roll"}}</strong>
+    </a>
+  {{/if}}
 </p>
 
 <ul>

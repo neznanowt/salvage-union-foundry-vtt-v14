@@ -1,6 +1,6 @@
 <form class="salvage-union sheet item-sheet {{cssClass}}" autocomplete="off">
   <section class="sheet-type {{item.type}}">
-    <span class="type-name all-caps">{{localize (tr_path "salvage-union.sheets.type" item.type)}}</span>
+    <span class="type-name all-caps">{{localize (trPath "salvage-union.sheets.type" item.type)}}</span>
   </section>
   <header class="sheet-header">
     <h1 class="title">
@@ -12,24 +12,24 @@
   <section class="body">
     <table class="values">
       <tr>
-        <td><label for="system.sp">{{localize "salvage-union.sheets.items.chassis.sp-max"}}</label></td>
+        <td><label for="system.sp">{{localize "salvage-union.sheets.actor.mech.structure"}}</label></td>
         <td><input type="number" name="system.sp" value="{{system.sp}}" placeholder="0" min="0" /></td>
       </tr>
       <tr>
-        <td><label for="system.ep">{{localize "salvage-union.sheets.items.chassis.ep-max"}}</label></td>
+        <td><label for="system.ep">{{localize "salvage-union.sheets.actor.mech.energy-pts"}}</label></td>
         <td><input type="number" name="system.ep" value="{{system.ep}}" placeholder="0" min="0" /></td>
       </tr>
       <tr>
-        <td><label for="system.heat">{{localize "salvage-union.sheets.items.chassis.heat-max"}}</label></td>
+        <td><label for="system.heat">{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</label></td>
         <td><input type="number" name="system.heat" value="{{system.heat}}" placeholder="0" min="0" /></td>
       </tr>
       <tr>
-        <td><label for="system.systemSlots">System Slots</label></td>
+        <td><label for="system.systemSlots">{{localize "salvage-union.sheets.actor.mech.system-slots"}}</label></td>
         <td><input type="number" name="system.systemSlots" value="{{system.systemSlots}}" placeholder="0" min="0" />
         </td>
       </tr>
       <tr>
-        <td><label for="system.moduleSlots">Module Slots</label></td>
+        <td><label for="system.moduleSlots">{{localize "salvage-union.sheets.actor.mech.module-slots"}}</label></td>
         <td><input type="number" name="system.moduleSlots" value="{{system.moduleSlots}}" placeholder="0" min="0" />
         </td>
       </tr>
@@ -58,31 +58,6 @@
 
     {{> "systems/salvage-union/templates/partials/description-editor.hbs" header="salvage-union.sheets.items.chassis.ability" }}
 
-    {{#if table}}
-      <p class="center"><span class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span>
-      </p>
-      <ul class="roll-table-results">
-        {{#each results as |result|}}
-          <li>
-            <strong>{{{range result.range}}}:</strong>
-            {{result.system.text}}
-          </li>
-        {{/each}}
-      </ul>
-      <p class="right">
-        <a class="rollable-table-edit" data-table-id="{{table.id}}">
-          <i class="fas fa-edit" title="{{localize "salvage-union.common.edit"}}"></i>
-          {{localize "salvage-union.sheets.items.edit-rollable-table"}}
-        </a>
-        <a class="rollable-table-clear">
-          <i class="fas fa-ban" title="{{localize "salvage-union.common.delete"}}"></i>
-          {{localize "salvage-union.sheets.items.clear-rollable-table"}}
-        </a>
-      </p>
-    {{else}}
-      <div class="rollable-table-drop-target">
-        {{localize "salvage-union.sheets.items.drop-rollable-table"}}
-      </div>
-    {{/if}}
+    {{> "systems/salvage-union/templates/partials/item-rolltable.hbs" results=system.tableResults}}
   </section>
 </form>

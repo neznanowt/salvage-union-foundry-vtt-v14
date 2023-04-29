@@ -36,6 +36,10 @@ export default class SalvageUnionActor extends Actor {
         this._prepareNPCMechData()
         break
 
+      case 'bio-titan':
+        this._prepareBioTitanData()
+        break
+
       default:
         break
     }
@@ -46,7 +50,7 @@ export default class SalvageUnionActor extends Actor {
     this.system.inventory.capacity = this.system.inventorySlots
 
     // Abilities
-    this.system.abilities = Helpers.filter_items(this.items, 'ability')
+    this.system.abilities = Helpers.filterItems(this.items, 'ability')
     this.system.abilities.forEach((item) => {
       if (item.system.inventorySlot) {
         this.system.inventory.items.push(item.name)
@@ -55,7 +59,7 @@ export default class SalvageUnionActor extends Actor {
     })
 
     // Equipment
-    this.system.equipment = Helpers.filter_items(this.items, 'equipment')
+    this.system.equipment = Helpers.filterItems(this.items, 'equipment')
     this.system.equipment.forEach((item) => {
       if (item.system.inventorySlot) {
         this.system.inventory.items.push({ name: item.name, size: 1 })
@@ -69,7 +73,7 @@ export default class SalvageUnionActor extends Actor {
 
   _prepareMechData() {
     // Chassis
-    const chassis = Helpers.filter_items(this.items, 'chassis')[0]
+    const chassis = Helpers.filterItems(this.items, 'chassis')[0]
     if (chassis) {
       this.system.inventory.capacity += chassis.system.cargo
       this.system.moduleSlots = chassis.system.moduleSlots
@@ -82,7 +86,7 @@ export default class SalvageUnionActor extends Actor {
 
     // Modules
     this.system.moduleSlotsUsed = 0
-    this.system.modules = Helpers.filter_items(this.items, 'module')
+    this.system.modules = Helpers.filterItems(this.items, 'module')
     this.system.modules.forEach((item) => {
       this.system.moduleSlotsUsed += item.system.slots
       this.system.inventory.capacity += item.system.cargo
@@ -90,7 +94,7 @@ export default class SalvageUnionActor extends Actor {
 
     // Systems
     this.system.systemSlotsUsed = 0
-    this.system.systems = Helpers.filter_items(this.items, 'system')
+    this.system.systems = Helpers.filterItems(this.items, 'system')
     this.system.systems.forEach((item) => {
       this.system.systemSlotsUsed += item.system.slots
       this.system.inventory.capacity += item.system.cargo
@@ -101,30 +105,29 @@ export default class SalvageUnionActor extends Actor {
   }
 
   _prepareCrawlerData() {
-    this.system.bays = Helpers.filter_items(this.items, 'crawler-bay')
-    this.system.npcs = Helpers.filter_items(this.items, 'crawler-npc')
+    this.system.bays = Helpers.filterItems(this.items, 'crawler-bay')
+    this.system.npcs = Helpers.filterItems(this.items, 'crawler-npc')
   }
 
   _prepareNPCData() {
     // Equipment
-    this.system.equipment = Helpers.filter_items(this.items, 'equipment')
+    this.system.equipment = Helpers.filterItems(this.items, 'equipment')
     // Abilities
-    this.system.abilities = Helpers.filter_items(this.items, 'npc-ability')
+    this.system.abilities = Helpers.filterItems(this.items, 'npc-ability')
   }
 
   _prepareNPCMechData() {
-    // Abilities
     this._prepareMechData()
+    // Abilities
+    this.system.abilities = Helpers.filterItems(this.items, 'npc-ability')
+  }
 
-    // Modules
-    this.system.modules = Helpers.filter_items(this.items, 'module')
-
-    // Systems
-    this.system.systems = Helpers.filter_items(this.items, 'system')
+  _prepareBioTitanData() {
+    this._prepareNPCData()
   }
 
   _prepareSalvage(salvageSize = 1) {
-    this.system.salvage = Helpers.filter_items(this.items, 'salvage')
+    this.system.salvage = Helpers.filterItems(this.items, 'salvage')
     this.system.salvage.forEach((item) => {
       this.system.inventory.items.push({ name: item.name, size: salvageSize })
       this.system.inventory.used += salvageSize
@@ -173,15 +176,11 @@ export default class SalvageUnionActor extends Actor {
         maxEp = 0,
         maxHeat = 0
 
-      const chassis = this.items.find((item) => {
-        return item.type == 'chassis'
-      })
+      const chassis = this.items.find((item) => item.type == 'chassis')
       if (chassis) {
-        const chassisData = chassis.system
-
-        maxSp = chassisData.sp
-        maxEp = chassisData.ep
-        maxHeat = chassisData.heat
+        maxSp = chassis.system.sp
+        maxEp = chassis.system.ep
+        maxHeat = chassis.system.heat
       }
 
       this.update({

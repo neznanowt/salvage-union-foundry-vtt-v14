@@ -4,7 +4,7 @@
 
 A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/projects/leyline-press/salvage-union) by [Leyline Press](https://leyline.press/).
 
-![Screenshot of the Pilot and Mech actor sheets in Foundry](https://i.imgur.com/CabyBbb.png)
+![Screenshot of the Pilot actor sheet in Foundry](https://i.imgur.com/0mRZK5m.png)
 
 ## Installation
 
@@ -42,7 +42,7 @@ The Roboto family of fonts are licensed under the Apache License, Version 2.0. F
 
 Icons from [Game-Icons.net](https://www.game-icons.net) licensed under [CC-BY-3.0](http://creativecommons.org/licenses/by/3.0/).
 
-- _Auto repair_, _Brain_, _Cogsplosion_, _Internal injury_, _Lightning spanner_, _Missile mech_, _Pokecog_, _Processor_, _Robot golem_ and _Run_ by [Lorc](https://lorcblog.blogspot.com)
+- _Auto repair_, _Brain_, _Cogsplosion_, _Gluttonous smile_, _Internal injury_, _Lightning spanner_, _Missile mech_, _Pokecog_, _Processor_, _Robot golem_ and _Run_ by [Lorc](https://lorcblog.blogspot.com)
 - _Dice 20 faces 20_ and _Shrug_ by [Delapouite](https://delapouite.com)
 - _Reactor_ by [sbed](http://opengameart.org/content/95-game-icons)
 - _Tank tread_ by [Skoll](https://game-icons.net)

@@ -2,14 +2,14 @@
 @import "./core-overrides.less";
 
 #logo {
-  content: url(images/logo.png);
+  content: url(images/logo.webp);
   width: 50px;
   margin-left: 37px;
 }
 
 #pause {
   img {
-    content: url(images/spinner.png)
+    content: url(images/spinner.webp)
   }
 
   figcaption {
@@ -33,6 +33,10 @@
 
   p {
     margin: 0 0 0.5rem;
+
+    &.margin-v {
+      margin: 0.5rem 0;
+    }
   }
 
   strong,
@@ -55,12 +59,19 @@
   }
 
   .inverted {
-    background: @text-color;
-    color: @bg-color;
-    padding: 2px 4px;
-    display: inline-block;
-    min-width: 0.8rem;
-    text-align: center;
+    .inverted();
+
+    &.core {
+      .inverted(@rust);
+    }
+
+    &.advanced {
+      .inverted(@coral);
+    }
+
+    &.legendary {
+      .inverted(@pink);
+    }
   }
 
   small {
@@ -99,7 +110,7 @@
   }
 
   .item-cost {
-    background-image: url('images/ap-ep-bg.png');
+    background-image: url('images/ap-ep-bg.webp');
     background-position: center right;
     background-repeat: no-repeat;
     color: @bg-color;
@@ -109,6 +120,11 @@
     &:after {
       content: ' ';
     }
+  }
+
+  .tech-tier {
+    .inverted();
+    border-radius: 0.25rem;
   }
 
   .item-slots,
@@ -125,11 +141,11 @@
   }
 
   .item-slots {
-    background-image: url(images/slots.png);
+    background-image: url(images/slots.webp);
   }
 
   .salvage-value {
-    background-image: url(images/salvage.png);
+    background-image: url(images/salvage.webp);
   }
 
   // Flex
@@ -153,12 +169,20 @@
       margin-right: 0;
     }
 
+    &.cell-0 {
+      flex: 0 !important;
+    }
+
     &.cell-2 {
       flex: 2 !important;
     }
 
     &.cell-3 {
       flex: 3 !important;
+    }
+
+    &.cell-4 {
+      flex: 4 !important;
     }
   }
 
@@ -212,6 +236,10 @@
 
     &.destroyed h2 .inverted.status {
       background-color: @rust;
+    }
+
+    &.chassis {
+      margin-bottom: 0;
     }
   }
 }

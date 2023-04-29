@@ -1,13 +1,19 @@
 <section class="item {{item.type}}" data-item-id="{{item.id}}">
-  <h2 class="">
-    <span class="item-context-menu sendToChat inverted" data-item-id="{{item.id}}">
-      <a>{{localize "salvage-union.sheets.items.chassis.ability"}}</a>
+  <h2>
+    <span class="item-context-menu sendToChat" data-item-id="{{item.id}}">
+      <a class="inverted">{{item.name}}</a>
+      <small class="tech-tier" title="{{localize (trPath "salvage-union.salvage" item.system.techLevel)}}">
+        {{item.system.techLevel}}
+      </small>
+      <small class="salvage-value" title="{{localize "salvage-union.sheets.items.salvage-value"}}">
+        {{item.system.salvageValue}}
+      </small>
     </span>
   </h2>
 
   {{{addInlineCosts (enrichHTML item.system.description)}}}
 
-  {{#if system.table_id}}
-    {{> "systems/salvage-union/templates/partials/rolltable.hbs" item.system results=results}}
+  {{#if item.system.tableResults}}
+    {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults}}
   {{/if}}
 </section>

@@ -86,3 +86,12 @@
   border: none;
   border-bottom: 1px solid @border-color;
 }
+
+.inverted(@bg: @text-color, @fg: @bg-color) {
+  background: @bg;
+  color: @fg;
+  padding: 2px 4px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+}

@@ -10,10 +10,10 @@
       "discord": "demondownload#5359"
     }
   ],
-  "version": "0.2.3",
+  "version": "0.2.4",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.3/downloads/salvage-union-v0.2.3.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.4/downloads/salvage-union-v0.2.4.zip",
   "minimumCoreVersion": "10",
   "compatibleCoreVersion": "10.286",
   "compatibility": {
@@ -36,6 +36,41 @@
       "system": "salvage-union",
       "path": "packs/macros.db",
       "type": "Macro"
+    },
+    {
+      "name": "systems",
+      "label": "Salvage Union - Systems",
+      "system": "salvage-union",
+      "path": "packs/systems.db",
+      "type": "Item"
+    },
+    {
+      "name": "modules",
+      "label": "Salvage Union - Modules",
+      "system": "salvage-union",
+      "path": "packs/modules.db",
+      "type": "Item"
+    },
+    {
+      "name": "chassis",
+      "label": "Salvage Union - Chassis",
+      "system": "salvage-union",
+      "path": "packs/chassis.db",
+      "type": "Item"
+    },
+    {
+      "name": "equipment",
+      "label": "Salvage Union - Equipment",
+      "system": "salvage-union",
+      "path": "packs/equipment.db",
+      "type": "Item"
+    },
+    {
+      "name": "abilities",
+      "label": "Salvage Union - Abilities",
+      "system": "salvage-union",
+      "path": "packs/abilities.db",
+      "type": "Item"
     }
   ],
   "languages": [

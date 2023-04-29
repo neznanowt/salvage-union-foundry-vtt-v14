@@ -1,6 +1,6 @@
 <form class="salvage-union sheet actor-sheet {{cssClass}}" autocomplete="off">
   <section class="sheet-type {{actor.type}}">
-    <span class="type-name all-caps">{{localize (tr_path "salvage-union.sheets.type" actor.type)}}</span>
+    <span class="type-name all-caps">{{localize (trPath "salvage-union.sheets.type" actor.type)}}</span>
   </section>
 
   <header class="sheet-header">
@@ -33,11 +33,11 @@
     </section>
 
     <section class="cell equipment">
-      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
-      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.modules npc=true}}
-
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
       {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems npc=true}}
+
+      <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
+      {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.modules npc=true}}
 
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
       {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.abilities npc=true}}
