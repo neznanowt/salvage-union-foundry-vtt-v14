@@ -1,7 +1,7 @@
 {{#if items}}
   <div class="item-list">
     {{#each items as |item|}}
-      {{> "systems/salvage-union/templates/partials/item-card.hbs" item=item npc=../npc}}
+      {{> "systems/salvage-union/templates/partials/item-card.hbs" item=item npc=../npc hideDescription=../hideDescription}}
     {{/each}}
   </div>
 {{else}}

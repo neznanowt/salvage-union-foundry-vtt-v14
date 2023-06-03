@@ -19,7 +19,7 @@
             <td><label for="system.type">{{localize "salvage-union.sheets.actor.crawler.type"}}</label></td>
             <td colspan="2">
               <input type="text" name="system.type" value="{{system.type}}"
-                placeholder="{{localize "salvage-union.sheets.actor.crawler.type"}}" />
+                placeholder="{{localize "salvage-union.sheets.actor.crawler.type"}}" class="center" />
             </td>
           </tr>
           <tr>
@@ -49,6 +49,9 @@
       </section>
 
       <section class="cell cell-3">
+        <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
+        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems}}
+
         <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.bays"}}</span></h2>
         {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.bays}}
 

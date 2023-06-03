@@ -1,5 +1,5 @@
 <section class="item {{item.type}} {{statusClass item.system.status}}" data-item-id="{{item.id}}">
-  <h2 class="title {{titleClass}}">
+  <h2 class="item-context-menu title {{titleClass}}" data-item-id="{{item.id}}">
     {{#unless (or npc (eq item.type "chassis"))}}
       {{#if item.system.ap}}
         <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
@@ -14,11 +14,7 @@
       {{/if}}
     {{/unless}}
 
-    {{#if inChat}}
-      {{item.name}}
-    {{else}}
-      <span class="item-context-menu sendToChat" data-item-id="{{item.id}}"><a>{{item.name}}</a></span>
-    {{/if}}
+    {{item.name}}
 
     {{#if (and inChat (not (or (eq item.type "ability") (eq item.type "crawler-npc"))))}}<br />{{/if}}
 
@@ -48,19 +44,23 @@
       </small>
     {{/if}}
 
-    {{#if (and item.system.status (gt item.system.status @root.activeStatus))}}
-      <small class="inverted all-caps status">{{localize (statusLabel item.system.status)}}</small>
-    {{/if}}
-
     {{#unless inChat}}
-      {{#if (or (eq type "module") (eq type "system") (eq type "crawler-bay"))}}
-        <small>
+      <small>
+        <a class="sendToChat" data-item-id="{{item.id}}" title="{{localize "salvage-union.chat.send-to-chat"}}">
+          <i class="fas fa-comments"></i>
+        </a>
+
+        {{#if (or (eq type "module") (eq type "system") (eq type "crawler-bay"))}}
           <a class="toggleDamage" data-item-id="{{item.id}}">
             <i class="fas fa-tools" title="{{localize "salvage-union.status.toggle-status"}}"></i>
           </a>
-        </small>
-      {{/if}}
+        {{/if}}
+      </small>
     {{/unless}}
+
+    {{#if (and item.system.status (gt item.system.status @root.activeStatus))}}
+      <small class="inverted all-caps status">{{localize (statusLabel item.system.status)}}</small>
+    {{/if}}
   </h2>
 
   <div class="item-description">
@@ -88,15 +88,14 @@
       </p>
     {{/if}}
 
+    {{#if item.system.combinedTraits}}
+      <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
+    {{/if}}
     {{#unless hideDescription}}
-      {{#if item.system.combinedTraits}}
-        <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
-      {{/if}}
       {{{addInlineCosts (enrichHTML item.system.description)}}}
     {{/unless}}
-
     {{#if item.system.table_id}}
-      {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults}}
+      {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults hideDescription=hideDescription}}
     {{/if}}
 
     {{#if (and item.system.salvage inChat)}}

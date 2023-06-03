@@ -29,20 +29,23 @@ SALVAGE.statusLabels = {
 
 SALVAGE.defaultTokens = {
   // Actors
-  pilot: 'systems/salvage-union/images/tokens/pilot.webp',
+  'bio-titan': 'systems/salvage-union/images/tokens/bio-titan.webp',
   mech: 'systems/salvage-union/images/tokens/mech.webp',
-  'union-crawler': 'systems/salvage-union/images/tokens/union-crawler.webp',
   npc: 'systems/salvage-union/images/tokens/pilot.webp',
   'npc-mech': 'systems/salvage-union/images/tokens/mech.webp',
-  'bio-titan': 'systems/salvage-union/images/tokens/bio-titan.webp',
+  pilot: 'systems/salvage-union/images/tokens/pilot.webp',
+  'union-crawler': 'systems/salvage-union/images/tokens/union-crawler.webp',
   // Items
-  equipment: 'systems/salvage-union/images/tokens/equipment.webp',
   ability: 'systems/salvage-union/images/tokens/ability.webp',
-  'npc-ability': 'systems/salvage-union/images/tokens/ability.webp',
   chassis: 'systems/salvage-union/images/tokens/chassis.webp',
-  system: 'systems/salvage-union/images/tokens/system.webp',
+  'crawler-npc': 'systems/salvage-union/images/tokens/crawler-npc.webp',
+  'crawler-bay': 'systems/salvage-union/images/tokens/crawler-bay.webp',
+  equipment: 'systems/salvage-union/images/tokens/equipment.webp',
   module: 'systems/salvage-union/images/tokens/module.webp',
+  'npc-ability': 'systems/salvage-union/images/tokens/ability.webp',
   salvage: 'systems/salvage-union/images/tokens/salvage.webp',
+  system: 'systems/salvage-union/images/tokens/system.webp',
+  vehicle: 'systems/salvage-union/images/tokens/vehicle.webp',
 }
 
 SALVAGE.crawlerTech = {
@@ -57,7 +60,6 @@ SALVAGE.crawlerTech = {
 SALVAGE.abilityLevels = {
   core: 'salvage-union.sheets.items.level.core',
   advanced: 'salvage-union.sheets.items.level.advanced',
-  hybrid: 'salvage-union.sheets.items.level.hybrid',
   legendary: 'salvage-union.sheets.items.level.legendary',
 }
 
@@ -72,32 +74,50 @@ SALVAGE.actionTypes = {
 }
 
 SALVAGE.ranges = {
-  melee: 'salvage-union.sheets.items.range.melee',
   close: 'salvage-union.sheets.items.range.close',
   medium: 'salvage-union.sheets.items.range.medium',
   long: 'salvage-union.sheets.items.range.long',
   far: 'salvage-union.sheets.items.range.far',
 }
 
+SALVAGE.itemsWithTable = [
+  'ability',
+  'chassis',
+  'crawler-bay',
+  'equipment',
+  'module',
+  'npc-ability',
+  'system',
+]
+
 SALVAGE.itemsWithTraits = [
-  'equipment',
   'ability',
-  'system',
+  'equipment',
   'module',
   'npc-ability',
+  'system',
 ]
-SALVAGE.itemsWithDamage = ['equipment', 'system', 'module', 'npc-ability']
+
+SALVAGE.itemsWithDamage = ['equipment', 'module', 'npc-ability', 'system']
 SALVAGE.itemsWithRange = [
-  'equipment',
   'ability',
-  'system',
+  'equipment',
   'module',
   'npc-ability',
+  'system',
 ]
+
 SALVAGE.itemsWithAction = [
-  'equipment',
   'ability',
-  'system',
+  'equipment',
   'module',
   'npc-ability',
+  'system',
 ]
+
+SALVAGE.itemsWithCost = ['ability', 'equipment', 'module', 'system']
+
+SALVAGE.npcHealthTypes = {
+  hp: 'pilot.health',
+  sp: 'mech.structure',
+}

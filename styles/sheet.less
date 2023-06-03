@@ -26,7 +26,8 @@
     }
 
     &.mech,
-    &.npc-mech {
+    &.npc-mech,
+    &.system {
       .sheet-header(@olive);
     }
 
@@ -51,12 +52,9 @@
     }
 
     &.module,
-    &.crawler-bay {
+    &.crawler-bay,
+    &.vehicle {
       .sheet-header(@rust);
-    }
-
-    &.system {
-      .sheet-header(@olive);
     }
 
     &.salvage {
@@ -133,7 +131,7 @@
 
   table {
     background: @smoke;
-    margin-bottom: 0.5rem;
+    margin: 0.5rem 0;
 
     tr {
       background: transparent;
@@ -172,9 +170,247 @@
     }
   }
 
+  .navigation {
+    .sheet-tabs.tabs {
+      margin: 0.5rem 0;
+      border: none;
+      justify-content: space-between;
+
+      .item {
+        .font-black();
+        padding: 2px;
+        margin: 0;
+        font-size: 1.5rem;
+
+        &.active {
+          .inverted();
+          text-shadow: none;
+        }
+      }
+    }
+  }
+
   .capacityRoll {
     display: inline-block;
     margin: 0 0.5rem;
+  }
+
+  .inventory {
+    display: flex;
+    flex: 0;
+    flex-direction: column;
+    position: relative;
+    gap: 0.5rem;
+
+    .slot {
+      line-height: 1.5rem;
+      flex: 0;
+      padding: 0 0.25rem;
+      border: 1px solid @grey;
+      color: @text-color;
+      border-radius: 2px;
+      background: @smoke;
+    }
+
+    .items {
+      position: absolute;
+      top: 0;
+      left: 1.5rem;
+      width: calc(100% - 1.5rem);
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .item {
+        height: calc(1.5rem + 2px);
+        border: 1px solid @text-color;
+        border-radius: 0 2px 2px 0;
+        background: @grey;
+        position: relative;
+        margin: 0;
+
+        .data {
+          font-weight: bold;
+          font-size: 0.8rem;
+          margin: 0 0.25rem;
+
+          .salvage-value {
+            line-height: 1.4rem;
+          }
+        }
+
+        .label {
+          max-width: 80%;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          line-height: 1.4rem;
+        }
+
+        .deleteSalvage {
+          position: absolute;
+          top: 0.25rem;
+          right: 0.25rem;
+          font-size: 0.8rem;
+          display: none;
+        }
+
+        &:hover {
+          .deleteSalvage {
+            display: block;
+          }
+        }
+
+        &.overflow {
+          background: @rust;
+          color: @bg-color;
+
+          &:last-child {
+            margin-bottom: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+
+  .trait {
+    .inverted(@steel);
+    border-radius: 0.25rem;
+
+    &:hover {
+      .inverted(@rust);
+    }
+  }
+
+  .add-trait {
+    .inverted();
+    height: 100%;
+    padding: calc(25% - 0.4rem) 1rem;
+
+    &:hover {
+      .inverted(@steel);
+      height: 100%;
+      padding: calc(25% - 0.4rem) 1rem;
+    }
+  }
+}
+
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content {
+  .journal-header {
+    background: @coral;
+    margin: 0;
+    padding: 0.5rem 1rem 0.25rem;
+    border-bottom: 0.5rem solid @coral;
+    box-shadow: inset 0 -3px 0 @bg-color;
+
+    .title {
+      .font-black();
+      .all-caps();
+      color: @bg-color;
+      background: transparent;
+      text-align: left;
+      border: none;
+    }
+  }
+
+  .journal-entry-page.text {
+    padding-top: 0.5rem;
+  }
+
+  background: @bg-color;
+  color: @text-color;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    .font-bold();
+    border: none;
+    margin: 0 0 0.5rem;
+  }
+
+  h1 {
+    .inverted();
+    .font-black();
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+
+  .inverted {
+    .inverted();
+  }
+
+  .item-cost {
+    .item-cost();
+  }
+}
+
+.sheet.adventure-importer {
+  .font-regular();
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    .font-black();
+    border: none;
+    margin: 0.5rem 0;
+  }
+
+  h1,
+  h2 {
+    .inverted();
+  }
+
+  header.adventure-header {
+    flex: none;
+    height: 2rem;
+    width: calc(100% + 2rem);
+    position: relative;
+    background: @coral;
+    margin: -0.5rem -1rem 1.5rem;
+
+    h1 {
+      .font-black();
+      background: @bg-color;
+      color: @coral;
+      position: absolute;
+      top: 1rem;
+      left: 0.5rem;
+      font-size: 2rem;
+      line-height: normal;
+      padding: 0 0.5rem;
+      text-transform: uppercase;
+    }
+  }
+
+  figure.adventure-banner {
+    img {
+      border-radius: 0;
+    }
+  }
+
+  .adventure-footer button {
+    .inverted();
+    border: none;
+    border-radius: 0;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
   }
 }
 

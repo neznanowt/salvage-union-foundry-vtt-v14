@@ -24,3 +24,29 @@ export const filterItems = (collection, type, sort = false) => {
  */
 export const clamp = (value, max, min = 0) =>
   Math.min(max, Math.max(min, value))
+
+/**
+ * Add a Trait to a document's system object
+ * @param {Document} document The Foundry Document to be updated
+ * @param {String} trait The new Trait value
+ */
+export const addTrait = (document, trait) => {
+  if(!trait) return
+  const traits = document.system.traits || []
+  traits.push(trait)
+  document.update({
+    system: {
+      traits: traits,
+    },
+  })
+}
+
+export const removeTrait = (document, trait) => {
+  const traits = document.system.traits
+  traits.splice(traits.indexOf(trait), 1)
+  document.update({
+    system: {
+      traits: traits,
+    },
+  })
+}

@@ -1,4 +1,4 @@
-import * as Helpers from '../helpers.js'
+import { addTrait, removeTrait } from '../helpers.js'
 
 export default class SalvageUnionItemSheet extends ItemSheet {
   get template() {
@@ -14,6 +14,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     context.config = CONFIG.SALVAGE
     context.system = this.item.system
 
+    context.hasCost = CONFIG.SALVAGE.itemsWithCost.includes(this.item.type)
     context.hasDamage = CONFIG.SALVAGE.itemsWithDamage.includes(this.item.type)
     context.hasRange = CONFIG.SALVAGE.itemsWithRange.includes(this.item.type)
     context.hasAction = CONFIG.SALVAGE.itemsWithAction.includes(this.item.type)
@@ -21,21 +22,26 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     context.hasTraits = CONFIG.SALVAGE.itemsWithTraits.includes(this.item.type)
     context.traits = this.item.system.traits
 
+    context.hasTable = CONFIG.SALVAGE.itemsWithTable.includes(this.item.type)
+
     return context
   }
 
   activateListeners(html) {
-    const dragDrop = new DragDrop({
-      dropSelector: '.rollable-table-drop-target',
-      callbacks: { drop: this._onDropTable.bind(this) },
-    })
-    dragDrop.bind(html[0])
+    if (CONFIG.SALVAGE.itemsWithTable.includes(this.item.type)) {
+      const dragDrop = new DragDrop({
+        dropSelector: '.rollable-table-drop-target',
+        callbacks: { drop: this._onDropTable.bind(this) },
+      })
+      dragDrop.bind(html[0])
+      html.find('.rollable-table-clear').click(this._onClearTable.bind(this))
+    }
 
-    html.find('.rollable-table-clear').click(this._onClearTable.bind(this))
-
-    html.find('.add-trait').click(this._onTraitCreate.bind(this))
-    html.find('.trait-name').keydown(this._onTraitCreate.bind(this))
-    html.find('.remove-trait').click(this._onTraitDelete.bind(this))
+    if (CONFIG.SALVAGE.itemsWithTraits.includes(this.item.type)) {
+      html.find('.add-trait').click(this._onTraitCreate.bind(this))
+      html.find('.trait-name').keydown(this._onTraitCreate.bind(this))
+      html.find('.remove-trait').click(this._onTraitDelete.bind(this))
+    }
 
     super.activateListeners(html)
   }
@@ -75,36 +81,18 @@ export default class SalvageUnionItemSheet extends ItemSheet {
    * @param {Event} event
    */
   _onTraitCreate(event) {
-    // Trigger the action on enter or comma
-    if (event.type === 'keydown') {
-      if (event.keyCode === 13 || event.keyCode === 188) {
-        this.createTrait(event)
-      } else {
-        return null
-      }
-    } else {
-      // Fallback for other events calling this method
-      this.createTrait(event)
-    }
-  }
-
-  /**
-   * Perform the actions to save the Trait
-   * @param {Event} event
-   */
-  createTrait(event) {
     const newTrait = $(event.currentTarget.closest('.traits'))
       .find('.trait-name')[0]
       .value.trim()
-    if (newTrait === '') return null
 
-    const traits = this.item.system.traits || []
-    traits.push(newTrait)
-    this.item.update({
-      system: {
-        traits: traits,
-      },
-    })
+    if (event.type === 'keydown') {
+      // Trigger the action on enter or comma
+      if (event.keyCode === 13 || event.keyCode === 188)
+        addTrait(this.item, newTrait)
+    } else {
+      // Fallback for other events calling this method
+      addTrait(this.item, newTrait)
+    }
   }
 
   /**
@@ -114,12 +102,6 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   _onTraitDelete(event) {
     event.preventDefault()
     const traitToRemove = event.currentTarget.dataset.trait
-    const traits = this.item.system.traits
-    traits.splice(traits.indexOf(traitToRemove), 1)
-    this.item.update({
-      system: {
-        traits: traits,
-      },
-    })
+    removeTrait(this.item, traitToRemove)
   }
 }

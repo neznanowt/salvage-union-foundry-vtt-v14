@@ -10,7 +10,7 @@
     </h1>
   </header>
 
-  <section class="body">
+  <section class="body row">
     <section class="cell">
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.spec"}}</span></h2>
       <table class="stats">
@@ -29,7 +29,7 @@
 
     </section>
 
-    <section class="cell equipment">
+    <section class="cell cell-2 column equipment">
       <h2><span class="inverted">{{localize "salvage-union.sheets.actor.npc.abilities"}}</span></h2>
       {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.abilities npc=true}}
 

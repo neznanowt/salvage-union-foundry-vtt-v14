@@ -2,6 +2,13 @@
 
 ## v0.2.4
 
+- Wide-format, double-column Bio-Titan sheet
+- Allow Bio-Titans to hold Salvage items
+- Adjust Scrap inventory size to match Salvage value and bump Pilot multiplier
+- Add styling for Journals
+
+## v0.2.4
+
 - Add Bio-Titan Actor
 - Add Tagging for Items
 - Bug fixes around RollableTables attached from a Compendium

@@ -1,6 +1,6 @@
 import * as Dice from '../dice.js'
 import { fieldToChat } from '../chat.js'
-import { clamp } from '../helpers.js'
+import { clamp, addTrait, removeTrait } from '../helpers.js'
 
 export default class SalvageUnionActorSheet extends ActorSheet {
   get template() {
@@ -8,7 +8,17 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   }
 
   static get defaultOptions() {
-    return mergeObject(super.defaultOptions, { width: 1000, height: 750 })
+    return mergeObject(super.defaultOptions, {
+      width: 1000,
+      height: 750,
+      tabs: [
+        {
+          navSelector: '.tabs',
+          contentSelector: '.tab-content',
+          initial: 'main',
+        },
+      ],
+    })
   }
 
   /**
@@ -81,6 +91,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     context.system = this.actor.system
 
+    context.displayMechScrapTotal =
+      this.actor.type === 'mech'
+        ? game.settings.get('salvage-union', 'displayMechScrapTotal')
+        : false
+
     return context
   }
 
@@ -96,9 +111,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
           html.find('.capacityRoll').click(this._rollCapacity.bind(this))
         }
         if (
-          this.actor.type === 'mech' ||
-          this.actor.type === 'npc-mech' ||
-          this.actor.type === 'union-crawler'
+          ['mech', 'npc-mech', 'union-crawler', 'vehicle'].includes(
+            this.actor.type,
+          )
         ) {
           html.find('.toggleDamage').click(this._toggleDamage.bind(this))
         }
@@ -107,8 +122,17 @@ export default class SalvageUnionActorSheet extends ActorSheet {
             .find('.crawler-npc-hp')
             .click(this._adjustCrawlerNpcHealth.bind(this))
         }
+
+        html.find('.add-salvage').click(this._addSalvage.bind(this))
       }
     }
+
+    if (['npc', 'vehicle'].includes(this.actor.type)) {
+      html.find('.add-trait').click(this._onTraitCreate.bind(this))
+      html.find('.trait-name').keydown(this._onTraitCreate.bind(this))
+      html.find('.remove-trait').click(this._onTraitDelete.bind(this))
+    }
+
     html.find('.sendToChat').click(this._sendItemToChat.bind(this))
 
     super.activateListeners(html)
@@ -179,7 +203,6 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   _adjustCrawlerNpcHealth = (event) => {
     event.preventDefault()
     const dataset = event.currentTarget.dataset
-    const itemId = dataset.itemId
     const change = parseInt(dataset.change)
 
     const item = this.actor.items.get(event.currentTarget.dataset.itemId)
@@ -195,5 +218,68 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         },
       },
     })
+  }
+
+  _deleteItem(event) {
+    event.preventDefault()
+    const dataset = event.currentTarget.dataset
+    let itemId = dataset.itemId
+    this.actor.deleteEmbeddedDocuments('Item', [itemId])
+  }
+
+  /**
+   * Add a Trait
+   * @param {Event} event
+   */
+  _onTraitCreate(event) {
+    const newTrait = $(event.currentTarget.closest('.traits'))
+      .find('.trait-name')[0]
+      .value.trim()
+
+    if (event.type === 'keydown') {
+      // Trigger the action on enter or comma
+      if (event.keyCode === 13 || event.keyCode === 188)
+        addTrait(this.actor, newTrait)
+    } else {
+      // Fallback for other events calling this method
+      addTrait(this.actor, newTrait)
+    }
+  }
+
+  /**
+   * Remove a Trait from the list
+   * @param {Event} event
+   */
+  _onTraitDelete(event) {
+    event.preventDefault()
+    const traitToRemove = event.currentTarget.dataset.trait
+    removeTrait(this.actor, traitToRemove)
+  }
+
+  /**
+   * Add an empty Salvage entry
+   * @param {Event} event
+   */
+  async _addSalvage(event) {
+    event.preventDefault()
+    const itemType = 'salvage'
+    const defaultData = {
+      techLevel: 'T1',
+    }
+
+    const itemData = {
+      name: game.i18n.localize('salvage-union.sheets.new-salvage'),
+      type: itemType,
+      data: {
+        description: game.i18n.localize(
+          'salvage-union.sheets.new-salvage-description',
+        ),
+        ...defaultData,
+      },
+    }
+
+    const docs = await this.actor.createEmbeddedDocuments('Item', [itemData])
+
+    docs.forEach((salvage) => salvage.sheet.render(true))
   }
 }
