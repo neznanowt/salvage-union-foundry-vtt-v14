@@ -1,11 +1,10 @@
 # Changelog
 
-## v0.2.4
-
-- Wide-format, double-column Bio-Titan sheet
-- Allow Bio-Titans to hold Salvage items
-- Adjust Scrap inventory size to match Salvage value and bump Pilot multiplier
-- Add styling for Journals
+## v0.2.5
+- Improved Bio-Titan, Vehicle and NPC sheets
+- Improved Inventory management for Pilots and Mechs
+- Added compendia of Chassis, Systems, Modules, Pilot Abilities, Equipment, etc.
+- Journal styling
 
 ## v0.2.4
 
