@@ -13,6 +13,9 @@
       "description": "Description",
       "no-items-of-type": "No items of this type have been added.",
       "inventory-used": "Using {count} of {max} slots",
+      "add-salvage": "Add Salvage",
+      "new-salvage": "Scrap",
+      "new-salvage-description": "Something you picked up.",
       "type": {
         "pilot": "Pilot",
         "mech": "Mech",
@@ -28,7 +31,8 @@
         "npc-ability": "Special Ability",
         "crawler-bay": "Crawler Bay",
         "crawler-npc": "Crawler NPC",
-        "bio-titan": "Bio-Titan"
+        "bio-titan": "Bio-Titan",
+        "vehicle": "Vehicle"
       },
       "items": {
         "table-id": "Rollable Table ID",
@@ -45,7 +49,6 @@
           "label": "Ability Level",
           "core": "Core",
           "advanced": "Advanced",
-          "hybrid": "Hybrid",
           "legendary": "Legendary"
         },
         "traits": {
@@ -124,7 +127,7 @@
           "ap-cost": "{cost}AP",
           "roll-stress": "Roll Stress",
           "inventory-slots": "Inventory Slots",
-          "skill-points": "Skill Pts."
+          "skill-points": "Training Pts."
         },
         "crawler": {
           "bays": "Bays",
@@ -145,7 +148,7 @@
       "send-to-chat": "Send to Chat",
       "roll-result": "Result: {roll}",
       "roll-result-target": "Target: {target} // Result: {roll}",
-      "heat-roll": "Heat Exceeded",
+      "heat-roll": "Heat Check",
       "heat-pass": "<p>Pass!</p>",
       "heat-fail": "<p>Your Reactor has overloaded! Roll on the <strong>Reactor Overload Table</strong> to see what happens to your Mech.</p>"
     },
@@ -164,5 +167,12 @@
       "destroyed": "Destroyed",
       "toggle-status": "Toggle Damage"
     }
+  },
+  "SETTINGS": {
+    "displayMechScrapTotal": {
+      "label": "Display Mech Total Scrap Value",
+      "hint": "Show the total of a mech's equipped Chassis, Systems and Modules, in T1 Scrap, on Mech sheets. Helpful for Mech creation."
+    },
+    "None": "There are no settings for Salvage Union (Unofficial)"
   }
 }

@@ -4,7 +4,7 @@
 
 A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/projects/leyline-press/salvage-union) by [Leyline Press](https://leyline.press/).
 
-![Screenshot of the Pilot actor sheet in Foundry](https://i.imgur.com/0mRZK5m.png)
+![Screenshot of the Pilot and Mech actor sheets in Foundry](https://i.imgur.com/o3GzSMK.png)
 
 ## Installation
 
@@ -25,9 +25,10 @@ A FoundryVTT System for running [Salvage Union](https://www.kickstarter.com/proj
 ## Features
 
 - Player sheets for Pilots and Mechs
-- NPC sheets for Fighters/Creatures and Mechs
+- NPC sheets for Fighters/Creatures, Mechs, Vehicles and Bio-Titans
 - Rollable Tables attach directly to Items for rolling from the character sheet
-- Compendiums for core Rollable Tables and Macros
+- Compendiums for Mech Chassis, Systems and Modules, Pilot Abilities and Equipment, and Union Crawler items
+- Rollable Tables and Macros
 - Custom d20s for [Dice So Nice!](https://gitlab.com/riccisi/foundryvtt-dice-so-nice)
 
 ## Usage
@@ -36,17 +37,21 @@ Usage instructions can be found on the [project wiki](https://gitlab.com/pacosgr
 
 ## Credits
 
-RollTable Compendiums contain text from the Salvage Union Quickstart Beta, reproduced under licence from Leyline Press for use in FoundryVTT only.
+Compendiums contain text from the Salvage Union Core Rulebook, reproduced under licence from Leyline Press for use in FoundryVTT only.
 
 The Roboto family of fonts are licensed under the Apache License, Version 2.0. For more details, see [fonts.google.com/specimen/Roboto](https://fonts.google.com/specimen/Roboto).
 
 Icons from [Game-Icons.net](https://www.game-icons.net) licensed under [CC-BY-3.0](http://creativecommons.org/licenses/by/3.0/).
 
 - _Auto repair_, _Brain_, _Cogsplosion_, _Gluttonous smile_, _Internal injury_, _Lightning spanner_, _Missile mech_, _Pokecog_, _Processor_, _Robot golem_ and _Run_ by [Lorc](https://lorcblog.blogspot.com)
-- _Dice 20 faces 20_ and _Shrug_ by [Delapouite](https://delapouite.com)
+- _Character_, _Delivery drone_, _Dice 20 faces 20_, _Pipes_, _Radar cross section_ and _Shrug_ by [Delapouite](https://delapouite.com)
 - _Reactor_ by [sbed](http://opengameart.org/content/95-game-icons)
-- _Tank tread_ by [Skoll](https://game-icons.net)
+- _Jeep_ and _Tank tread_ by [Skoll](https://game-icons.net)
 
 ## Disclaimer
 
 This project is not endorsed by or affiliated with Leyline Press, and is for personal use only.
+
+This work uses material from the Quest Creators Resource. The Quest Creators Resource by The Adventure Guild, LLC, is licensed under CC BY 4.0.
+
+Salvage Union is © 2023 Leyline Press Ltd. All Rights Reserved.

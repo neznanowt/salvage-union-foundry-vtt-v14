@@ -10,8 +10,8 @@ export default class SalvageUnionActor extends Actor {
     super.prepareData()
 
     this.system.inventory = {
-      capacity: 0,
-      used: 0,
+      max: 0,
+      value: 0,
       items: [],
     }
 
@@ -40,21 +40,61 @@ export default class SalvageUnionActor extends Actor {
         this._prepareBioTitanData()
         break
 
+      case 'vehicle':
+        this._prepareVehicleData()
+        break
+
       default:
         break
     }
+    this._sortInventory()
+
+    if (this.system.traits) this._sortTraits()
+  }
+
+  _sortInventory() {
+    this.system.inventory.items.sort((a, b) => a.sort - b.sort)
+
+    this.system.inventory.items.forEach((item) => {
+      this.system.inventory.value += item.size
+      item.overflow = this.system.inventory.value > this.system.inventory.max
+    })
+  }
+
+  _sortTraits() {
+    this.system.traits = this.system.traits.sort((a, b) =>
+      a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1,
+    )
+  }
+
+  /**
+   * Add an item to the Actor's inventory
+   * @param {Item} item The item to add
+   * @param {Number} size The number of slots to take up
+   * @param {Boolean} [canDelete=true] Whether or not this item can be managed from the inventory tab.
+   */
+  _addToInventory(item, size, canDelete = true) {
+    this.system.inventory.items.push({
+      id: item.id,
+      name: item.name,
+      type: item.type,
+      salvageValue: item.system.salvageValue,
+      size: size,
+      techLevel: item.system.techLevel,
+      canDelete: canDelete,
+      sort: item.sort,
+    })
   }
 
   _preparePilotData() {
     // Inventory
-    this.system.inventory.capacity = this.system.inventorySlots
+    this.system.inventory.max = this.system.inventorySlots
 
     // Abilities
     this.system.abilities = Helpers.filterItems(this.items, 'ability')
     this.system.abilities.forEach((item) => {
       if (item.system.inventorySlot) {
-        this.system.inventory.items.push(item.name)
-        this.system.inventory.used += 1
+        this._addToInventory(item, 1, false)
       }
     })
 
@@ -62,25 +102,26 @@ export default class SalvageUnionActor extends Actor {
     this.system.equipment = Helpers.filterItems(this.items, 'equipment')
     this.system.equipment.forEach((item) => {
       if (item.system.inventorySlot) {
-        this.system.inventory.items.push({ name: item.name, size: 1 })
-        this.system.inventory.used += 1
+        this._addToInventory(item, 1, false)
       }
     })
 
-    // Salvage
-    this._prepareSalvage(2)
+    // Salvage takes up triple size for pilots
+    this._prepareSalvage(3)
   }
 
   _prepareMechData() {
+    let scrapTotal = 0
     // Chassis
     const chassis = Helpers.filterItems(this.items, 'chassis')[0]
     if (chassis) {
-      this.system.inventory.capacity += chassis.system.cargo
+      this.system.inventory.max += chassis.system.cargo
       this.system.moduleSlots = chassis.system.moduleSlots
       this.system.systemSlots = chassis.system.systemSlots
       this.system.heatMax = chassis.system.heat
       this.system.chassisSize = chassis.system.size
       this.system.sp.max = chassis.system.sp
+      scrapTotal += this.itemScrapSize(chassis)
     }
     this.system.chassis = chassis
 
@@ -89,7 +130,8 @@ export default class SalvageUnionActor extends Actor {
     this.system.modules = Helpers.filterItems(this.items, 'module')
     this.system.modules.forEach((item) => {
       this.system.moduleSlotsUsed += item.system.slots
-      this.system.inventory.capacity += item.system.cargo
+      this.system.inventory.max += item.system.cargo
+      scrapTotal += this.itemScrapSize(item)
     })
 
     // Systems
@@ -97,40 +139,49 @@ export default class SalvageUnionActor extends Actor {
     this.system.systems = Helpers.filterItems(this.items, 'system')
     this.system.systems.forEach((item) => {
       this.system.systemSlotsUsed += item.system.slots
-      this.system.inventory.capacity += item.system.cargo
+      this.system.inventory.max += item.system.cargo
+      scrapTotal += this.itemScrapSize(item)
     })
+
+    this.system.scrapTotal = scrapTotal
 
     // Salvage
     this._prepareSalvage()
   }
 
   _prepareCrawlerData() {
+    this.system.systems = Helpers.filterItems(this.items, 'system')
     this.system.bays = Helpers.filterItems(this.items, 'crawler-bay')
     this.system.npcs = Helpers.filterItems(this.items, 'crawler-npc')
   }
 
+  _prepareVehicleData() {
+    this.system.systems = Helpers.filterItems(this.items, 'system')
+    this.system.modules = Helpers.filterItems(this.items, 'module')
+    this.system.abilities = Helpers.filterItems(this.items, 'npc-ability')
+    this._prepareSalvage()
+  }
+
   _prepareNPCData() {
-    // Equipment
     this.system.equipment = Helpers.filterItems(this.items, 'equipment')
-    // Abilities
     this.system.abilities = Helpers.filterItems(this.items, 'npc-ability')
   }
 
   _prepareNPCMechData() {
     this._prepareMechData()
-    // Abilities
     this.system.abilities = Helpers.filterItems(this.items, 'npc-ability')
   }
 
   _prepareBioTitanData() {
     this._prepareNPCData()
+    this._prepareSalvage()
   }
 
   _prepareSalvage(salvageSize = 1) {
     this.system.salvage = Helpers.filterItems(this.items, 'salvage')
     this.system.salvage.forEach((item) => {
-      this.system.inventory.items.push({ name: item.name, size: salvageSize })
-      this.system.inventory.used += salvageSize
+      const totalSalvageSize = (item.system.salvageValue || 1) * salvageSize
+      this._addToInventory(item, totalSalvageSize)
     })
   }
 
@@ -190,6 +241,29 @@ export default class SalvageUnionActor extends Actor {
           heat: { max: maxHeat },
         },
       })
+    }
+  }
+
+  itemScrapSize(item) {
+    return this.techLevelToInt(item.system.techLevel) * item.system.salvageValue
+  }
+
+  techLevelToInt(techLevel) {
+    switch (techLevel) {
+      case 'T1':
+        return 1
+      case 'T2':
+        return 2
+      case 'T3':
+        return 3
+      case 'T4':
+        return 4
+      case 'T5':
+        return 5
+      case 'T6':
+        return 6
+      default:
+        return 0
     }
   }
 }

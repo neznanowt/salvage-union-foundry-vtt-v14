@@ -5,6 +5,7 @@ import SalvageUnionItemSheet from './module/sheets/SalvageUnionItemSheet.js'
 import SalvageUnionChassisItemSheet from './module/sheets/SalvageUnionChassisItemSheet.js'
 import SalvageUnionActorSheet from './module/sheets/SalvageUnionActorSheet.js'
 import SalvageUnionNPCActorSheet from './module/sheets/SalvageUnionNPCActorSheet.js'
+import SalvageUnionJournalSheet from './module/sheets/SalvageUnionJournalSheet.js'
 import {
   preloadHandlebarsTemplates,
   registerSystemSettings,
@@ -37,13 +38,18 @@ Hooks.once('init', function () {
   // Actor sheets
   Actors.registerSheet('salvage-union', SalvageUnionActorSheet, {
     makeDefault: true,
-    types: ['pilot', 'mech', 'union-crawler'],
+    types: ['pilot', 'mech', 'union-crawler', 'bio-titan'],
   })
   Actors.registerSheet('salvage-union', SalvageUnionNPCActorSheet, {
     makeDefault: true,
-    types: ['npc', 'npc-mech', 'bio-titan'],
+    types: ['npc', 'npc-mech', 'vehicle'],
   })
   Actors.unregisterSheet('core', ActorSheet)
+
+  // Journal sheet
+  Journal.registerSheet('salvage-union', SalvageUnionJournalSheet, {
+    makeDefault: true,
+  })
 
   // Preload templates
   preloadHandlebarsTemplates()
@@ -51,11 +57,11 @@ Hooks.once('init', function () {
   // Handlebar helpers
   Handlebars.registerHelper('range', function (range) {
     if (range[0] === range[1]) return range[0]
-    return '' + range[0] + '&ndash;' + range[1]
+    return '' + range[0] + ' - ' + range[1]
   })
 
   Handlebars.registerHelper('addInlineCosts', function (description) {
-    const cost_regex = /{cost=(\d+[EA]P)}/g // e.g. {cost=3EP}
+    const cost_regex = /{cost=([\dX]+[EA]P)}/g // e.g. {cost=3EP}
     if (description)
       return description.replace(
         cost_regex,
@@ -81,6 +87,19 @@ Hooks.once('init', function () {
     return array.includes(element)
   })
   Handlebars.registerHelper('join', (array, separator) => array.join(separator))
+  Handlebars.registerHelper('inventoryItemHeight', (slots) => {
+    slots = parseInt(slots)
+    return `calc(${slots * 1.5}rem + ${(slots - 1) * 0.5}rem + ${slots * 2}px)`
+  })
+  Handlebars.registerHelper('times', (n, content) => {
+    let result = ''
+    for (let i = 0; i < n; i++) {
+      content.data.index = i + 1
+      result += content.fn(i)
+    }
+    return result
+  })
+  Handlebars.registerHelper('any', (array) => array.length > 0)
 
   // TinyMCE styling
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css'

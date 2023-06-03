@@ -62,7 +62,7 @@
 /*
  * Dimensions
  */
-@editor-height: 40px;
+@editor-height: 80px;
 
 @border: 1px solid @border-color;
 
@@ -90,8 +90,26 @@
 .inverted(@bg: @text-color, @fg: @bg-color) {
   background: @bg;
   color: @fg;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+
+.all-caps() {
+  text-transform: uppercase;
+}
+
+.item-cost() {
+  background-image: url('images/ap-ep-bg.webp');
+  background-position: center right;
+  background-repeat: no-repeat;
+  color: @bg-color;
+  padding: 0 0.5rem 0 0.1rem;
+  font-weight: bold;
+  margin: 0 0.25rem 0 0;
+
+  &:after {
+    content: ' ';
+  }
 }

@@ -6,6 +6,6 @@
   </h2>
 
   <div class="description">
-    {{editor (enrichHTML system.description) target="system.description" button=true owner=owner editable=editable}}
+    {{editor (enrichHTML (addInlineCosts system.description)) target="system.description" button=true owner=owner editable=editable}}
   </div>
 </section>

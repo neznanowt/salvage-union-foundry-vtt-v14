@@ -7,12 +7,13 @@
     </a>
   {{/if}}
 </p>
-
-<ul>
-  {{#each results as |result|}}
-    <li>
-      <strong>{{{range result.range}}}:</strong>
-      {{result.text}}
-    </li>
-  {{/each}}
-</ul>
+{{#unless hideDescription}}
+  <ul class="table-results">
+    {{#each results as |result|}}
+      <li>
+        <strong>{{{range result.range}}}:</strong>
+        {{result.text}}
+      </li>
+    {{/each}}
+  </ul>
+{{/unless}}

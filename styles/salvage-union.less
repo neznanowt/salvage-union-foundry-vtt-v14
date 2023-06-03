@@ -39,8 +39,18 @@
     }
   }
 
+  .margin-bottom {
+    margin-bottom: 0.5rem;
+  }
+
+  ul.table-results {
+    list-style: none;
+    padding: 0;
+  }
+
   strong,
-  label {
+  label,
+  .bold {
     .font-bold();
   }
 
@@ -90,11 +100,15 @@
   }
 
   .all-caps {
-    text-transform: uppercase;
+    .all-caps()
   }
 
   .center {
     text-align: center;
+  }
+
+  .left {
+    text-align: left !important;
   }
 
   .right {
@@ -110,16 +124,7 @@
   }
 
   .item-cost {
-    background-image: url('images/ap-ep-bg.webp');
-    background-position: center right;
-    background-repeat: no-repeat;
-    color: @bg-color;
-    padding: 0 0.5rem 0 0.1rem;
-    font-weight: bold;
-
-    &:after {
-      content: ' ';
-    }
+    .item-cost();
   }
 
   .tech-tier {
@@ -159,6 +164,10 @@
     display: flex;
     flex: 1;
     flex-direction: column;
+
+    .cell {
+      margin-right: 0;
+    }
   }
 
   .cell {
@@ -215,18 +224,11 @@
       margin-bottom: 0;
     }
 
-    h2 small a.toggleDamage {
+    h2 small a {
       color: @grey;
 
       &:hover {
         color: @text-color;
-      }
-    }
-
-    &.damaged,
-    &.destroyed {
-      h2 small a.toggleDamage {
-        color: @rust;
       }
     }
 

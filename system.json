@@ -10,10 +10,10 @@
       "discord": "demondownload#5359"
     }
   ],
-  "version": "0.2.4",
+  "version": "0.2.5",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.4/downloads/salvage-union-v0.2.4.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.5/downloads/salvage-union-v0.2.5.zip",
   "minimumCoreVersion": "10",
   "compatibleCoreVersion": "10.286",
   "compatibility": {
@@ -25,52 +25,73 @@
   "packs": [
     {
       "name": "tables",
-      "label": "Salvage Union - Rollable Tables",
+      "label": "SU - Rollable Tables",
       "system": "salvage-union",
       "path": "packs/tables.db",
       "type": "RollTable"
     },
     {
       "name": "macros",
-      "label": "Salvage Union - Macros",
+      "label": "SU - Macros",
       "system": "salvage-union",
       "path": "packs/macros.db",
       "type": "Macro"
     },
     {
       "name": "systems",
-      "label": "Salvage Union - Systems",
+      "label": "SU - Mech Systems",
       "system": "salvage-union",
       "path": "packs/systems.db",
       "type": "Item"
     },
     {
       "name": "modules",
-      "label": "Salvage Union - Modules",
+      "label": "SU - Mech Modules",
       "system": "salvage-union",
       "path": "packs/modules.db",
       "type": "Item"
     },
     {
       "name": "chassis",
-      "label": "Salvage Union - Chassis",
+      "label": "SU - Mech Chassis",
       "system": "salvage-union",
       "path": "packs/chassis.db",
       "type": "Item"
     },
     {
       "name": "equipment",
-      "label": "Salvage Union - Equipment",
+      "label": "SU - Pilot Equipment",
       "system": "salvage-union",
       "path": "packs/equipment.db",
       "type": "Item"
     },
     {
+      "name": "crawler",
+      "label": "SU - Union Crawler Items",
+      "system": "salvage-union",
+      "path": "packs/crawler.db",
+      "type": "Item"
+    },
+    {
       "name": "abilities",
-      "label": "Salvage Union - Abilities",
+      "label": "SU - Pilot Abilities",
       "system": "salvage-union",
       "path": "packs/abilities.db",
       "type": "Item"
+    },
+    {
+      "name": "actors",
+      "label": "SU - Actors",
+      "system": "salvage-union",
+      "path": "packs/actors.db",
+      "type": "Actor"
+    },
+    {
+      "name": "journals",
+      "label": "SU - Journals",
+      "system": "salvage-union",
+      "path": "packs/journals.db",
+      "type": "JournalEntry"
     }
   ],
   "languages": [

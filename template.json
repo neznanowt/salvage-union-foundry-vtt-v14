@@ -1,6 +1,14 @@
 {
   "Actor": {
-    "types": ["pilot", "mech", "union-crawler", "npc", "npc-mech", "bio-titan"],
+    "types": [
+      "pilot",
+      "mech",
+      "union-crawler",
+      "npc",
+      "npc-mech",
+      "bio-titan",
+      "vehicle"
+    ],
     "templates": {
       "has-hp": {
         "hp": {
@@ -48,6 +56,12 @@
       "system-slots": 0,
       "module-slots": 0
     },
+    "vehicle": {
+      "templates": ["has-sp", "has-description"],
+      "techLevel": 1,
+      "salvageValue": 1,
+      "traits": []
+    },
     "union-crawler": {
       "templates": ["has-sp", "has-description"],
       "type": "",
@@ -58,7 +72,9 @@
       }
     },
     "npc": {
-      "templates": ["has-hp", "has-description"]
+      "templates": ["has-hp", "has-description"],
+      "traits": [],
+      "healthType": "hp"
     },
     "npc-mech": {
       "templates": ["has-sp", "has-description"],
@@ -95,13 +111,13 @@
         "inventorySlot": false
       },
       "mech-item": {
-        "actor-types": ["mech", "npc-mech"],
+        "actor-types": ["mech", "npc-mech", "vehicle"],
         "techLevel": 1,
         "ep": 0,
         "heat": 0,
         "slots": 0,
         "cargo": 0,
-        "salvageValue": 0,
+        "salvageValue": 1,
         "status": 0
       }
     },
@@ -122,7 +138,7 @@
     },
     "npc-ability": {
       "templates": ["has-description", "rollable", "has-traits"],
-      "actor-types": ["npc", "npc-mech", "bio-titan"]
+      "actor-types": ["npc", "npc-mech", "bio-titan", "vehicle"]
     },
     "chassis": {
       "templates": ["has-description", "rollable", "mech-item"],
@@ -134,6 +150,7 @@
     },
     "system": {
       "templates": ["mech-item", "has-description", "rollable", "has-traits"],
+      "actor-types": ["mech", "npc-mech", "union-crawler", "vehicle"],
       "range": "",
       "action": "",
       "damage": ""
@@ -146,11 +163,14 @@
     },
     "salvage": {
       "templates": ["has-description"],
-      "actor-types": ["mech", "pilot", "npc-mech"]
+      "actor-types": ["mech", "pilot", "npc-mech", "bio-titan", "vehicle"],
+      "inventorySlot": true,
+      "salvageValue": 1,
+      "techLevel": "T1"
     },
     "crawler-bay": {
       "templates": ["has-description", "rollable"],
-      "actor-types": ["crawler"],
+      "actor-types": ["union-crawler"],
       "status": 0
     },
     "crawler-npc": {
@@ -161,7 +181,7 @@
         "max": 4,
         "value": 4
       },
-      "actor-types": ["crawler"]
+      "actor-types": ["union-crawler"]
     }
   }
 }

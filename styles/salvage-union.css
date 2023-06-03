@@ -86,8 +86,16 @@ button {
 .salvage-union p.margin-v {
   margin: 0.5rem 0;
 }
+.salvage-union .margin-bottom {
+  margin-bottom: 0.5rem;
+}
+.salvage-union ul.table-results {
+  list-style: none;
+  padding: 0;
+}
 .salvage-union strong,
-.salvage-union label {
+.salvage-union label,
+.salvage-union .bold {
   font-family: "Roboto Bold";
 }
 .salvage-union a:hover {
@@ -101,7 +109,7 @@ button {
 .salvage-union .inverted {
   background: black;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -109,7 +117,7 @@ button {
 .salvage-union .inverted.core {
   background: #A64735;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -117,7 +125,7 @@ button {
 .salvage-union .inverted.advanced {
   background: #F68A50;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -125,7 +133,7 @@ button {
 .salvage-union .inverted.legendary {
   background: #D0579A;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -148,6 +156,9 @@ button {
 .salvage-union .center {
   text-align: center;
 }
+.salvage-union .left {
+  text-align: left !important;
+}
 .salvage-union .right {
   text-align: right;
 }
@@ -164,6 +175,7 @@ button {
   color: white;
   padding: 0 0.5rem 0 0.1rem;
   font-weight: bold;
+  margin: 0 0.25rem 0 0;
 }
 .salvage-union .item-cost:after {
   content: ' ';
@@ -171,7 +183,7 @@ button {
 .salvage-union .tech-tier {
   background: black;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -180,7 +192,7 @@ button {
 .salvage-union .tech-tier.core {
   background: #A64735;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -188,7 +200,7 @@ button {
 .salvage-union .tech-tier.advanced {
   background: #F68A50;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -196,7 +208,7 @@ button {
 .salvage-union .tech-tier.legendary {
   background: #D0579A;
   color: white;
-  padding: 2px 4px;
+  padding: 2px;
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
@@ -228,6 +240,9 @@ button {
   display: flex;
   flex: 1;
   flex-direction: column;
+}
+.salvage-union .column .cell {
+  margin-right: 0;
 }
 .salvage-union .cell {
   flex: 1;
@@ -272,15 +287,11 @@ button {
 .salvage-union .item .title {
   margin-bottom: 0;
 }
-.salvage-union .item h2 small a.toggleDamage {
+.salvage-union .item h2 small a {
   color: #B0B0B0;
 }
-.salvage-union .item h2 small a.toggleDamage:hover {
+.salvage-union .item h2 small a:hover {
   color: black;
-}
-.salvage-union .item.damaged h2 small a.toggleDamage,
-.salvage-union .item.destroyed h2 small a.toggleDamage {
-  color: #A64735;
 }
 .salvage-union .item.damaged h2 .inverted.status {
   background-color: #F68A50;
@@ -314,11 +325,13 @@ button {
   padding: 0 0.5rem;
 }
 .salvage-union.sheet .sheet-type.mech,
-.salvage-union.sheet .sheet-type.npc-mech {
+.salvage-union.sheet .sheet-type.npc-mech,
+.salvage-union.sheet .sheet-type.system {
   background: #7C7A63;
 }
 .salvage-union.sheet .sheet-type.mech .type-name,
-.salvage-union.sheet .sheet-type.npc-mech .type-name {
+.salvage-union.sheet .sheet-type.npc-mech .type-name,
+.salvage-union.sheet .sheet-type.system .type-name {
   color: #7C7A63;
 }
 .salvage-union.sheet .sheet-type.pilot,
@@ -354,18 +367,14 @@ button {
   color: #D0579A;
 }
 .salvage-union.sheet .sheet-type.module,
-.salvage-union.sheet .sheet-type.crawler-bay {
+.salvage-union.sheet .sheet-type.crawler-bay,
+.salvage-union.sheet .sheet-type.vehicle {
   background: #A64735;
 }
 .salvage-union.sheet .sheet-type.module .type-name,
-.salvage-union.sheet .sheet-type.crawler-bay .type-name {
+.salvage-union.sheet .sheet-type.crawler-bay .type-name,
+.salvage-union.sheet .sheet-type.vehicle .type-name {
   color: #A64735;
-}
-.salvage-union.sheet .sheet-type.system {
-  background: #7C7A63;
-}
-.salvage-union.sheet .sheet-type.system .type-name {
-  color: #7C7A63;
 }
 .salvage-union.sheet .sheet-type.salvage {
   background: #30EAD7;
@@ -388,18 +397,18 @@ button {
   margin: 0;
 }
 .salvage-union.sheet .description {
-  min-height: 40px;
+  min-height: 80px;
   background: #EEE;
   padding: 0.5rem;
 }
 .salvage-union.sheet .description .editor {
-  min-height: 40px;
+  min-height: 80px;
 }
 .salvage-union.sheet .description .editor .editor-content {
-  min-height: 40px;
+  min-height: 80px;
 }
 .salvage-union.sheet .description .editor .tox.tox-tinymce {
-  min-height: 200px;
+  min-height: 400px;
 }
 .salvage-union.sheet div.description {
   border-top: 1px solid #222;
@@ -433,7 +442,7 @@ button {
 }
 .salvage-union.sheet table {
   background: #EEE;
-  margin-bottom: 0.5rem;
+  margin: 0.5rem 0;
 }
 .salvage-union.sheet table tr {
   background: transparent;
@@ -458,9 +467,258 @@ button {
 .salvage-union.sheet table.values tr td {
   width: 250px;
 }
+.salvage-union.sheet .navigation .sheet-tabs.tabs {
+  margin: 0.5rem 0;
+  border: none;
+  justify-content: space-between;
+}
+.salvage-union.sheet .navigation .sheet-tabs.tabs .item {
+  font-family: "Roboto Black";
+  padding: 2px;
+  margin: 0;
+  font-size: 1.5rem;
+}
+.salvage-union.sheet .navigation .sheet-tabs.tabs .item.active {
+  background: black;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+  text-shadow: none;
+}
 .salvage-union.sheet .capacityRoll {
   display: inline-block;
   margin: 0 0.5rem;
+}
+.salvage-union.sheet .inventory {
+  display: flex;
+  flex: 0;
+  flex-direction: column;
+  position: relative;
+  gap: 0.5rem;
+}
+.salvage-union.sheet .inventory .slot {
+  line-height: 1.5rem;
+  flex: 0;
+  padding: 0 0.25rem;
+  border: 1px solid #B0B0B0;
+  color: black;
+  border-radius: 2px;
+  background: #EEE;
+}
+.salvage-union.sheet .inventory .items {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  width: calc(100% - 1.5rem);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.salvage-union.sheet .inventory .items .item {
+  height: calc(1.5rem + 2px);
+  border: 1px solid black;
+  border-radius: 0 2px 2px 0;
+  background: #B0B0B0;
+  position: relative;
+  margin: 0;
+}
+.salvage-union.sheet .inventory .items .item .data {
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin: 0 0.25rem;
+}
+.salvage-union.sheet .inventory .items .item .data .salvage-value {
+  line-height: 1.4rem;
+}
+.salvage-union.sheet .inventory .items .item .label {
+  max-width: 80%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4rem;
+}
+.salvage-union.sheet .inventory .items .item .deleteSalvage {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  font-size: 0.8rem;
+  display: none;
+}
+.salvage-union.sheet .inventory .items .item:hover .deleteSalvage {
+  display: block;
+}
+.salvage-union.sheet .inventory .items .item.overflow {
+  background: #A64735;
+  color: white;
+}
+.salvage-union.sheet .inventory .items .item.overflow:last-child {
+  margin-bottom: 0.5rem;
+}
+.salvage-union.sheet .trait {
+  background: #616870;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+  border-radius: 0.25rem;
+}
+.salvage-union.sheet .trait:hover {
+  background: #A64735;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+}
+.salvage-union.sheet .add-trait {
+  background: black;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+  height: 100%;
+  padding: calc(25% - 0.4rem) 1rem;
+}
+.salvage-union.sheet .add-trait:hover {
+  background: #616870;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+  height: 100%;
+  padding: calc(25% - 0.4rem) 1rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content {
+  background: white;
+  color: black;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .journal-header {
+  background: #F68A50;
+  margin: 0;
+  padding: 0.5rem 1rem 0.25rem;
+  border-bottom: 0.5rem solid #F68A50;
+  box-shadow: inset 0 -3px 0 white;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .journal-header .title {
+  font-family: "Roboto Black";
+  text-transform: uppercase;
+  color: white;
+  background: transparent;
+  text-align: left;
+  border: none;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .journal-entry-page.text {
+  padding-top: 0.5rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h1,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h2,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h3,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h4 {
+  font-family: "Roboto Bold";
+  border: none;
+  margin: 0 0 0.5rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h1 {
+  background: black;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+  font-family: "Roboto Black";
+  font-size: 1.5rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h2 {
+  font-size: 1.3rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h3 {
+  font-size: 1.1rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p {
+  margin: 0 0 0.5rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inverted {
+  background: black;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .item-cost {
+  background-image: url('images/ap-ep-bg.webp');
+  background-position: center right;
+  background-repeat: no-repeat;
+  color: white;
+  padding: 0 0.5rem 0 0.1rem;
+  font-weight: bold;
+  margin: 0 0.25rem 0 0;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .item-cost:after {
+  content: ' ';
+}
+.sheet.adventure-importer {
+  font-family: "Roboto Regular";
+}
+.sheet.adventure-importer h1,
+.sheet.adventure-importer h2,
+.sheet.adventure-importer h3,
+.sheet.adventure-importer h4 {
+  font-family: "Roboto Black";
+  border: none;
+  margin: 0.5rem 0;
+}
+.sheet.adventure-importer h1,
+.sheet.adventure-importer h2 {
+  background: black;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+}
+.sheet.adventure-importer header.adventure-header {
+  flex: none;
+  height: 2rem;
+  width: calc(100% + 2rem);
+  position: relative;
+  background: #F68A50;
+  margin: -0.5rem -1rem 1.5rem;
+}
+.sheet.adventure-importer header.adventure-header h1 {
+  font-family: "Roboto Black";
+  background: white;
+  color: #F68A50;
+  position: absolute;
+  top: 1rem;
+  left: 0.5rem;
+  font-size: 2rem;
+  line-height: normal;
+  padding: 0 0.5rem;
+  text-transform: uppercase;
+}
+.sheet.adventure-importer figure.adventure-banner img {
+  border-radius: 0;
+}
+.sheet.adventure-importer .adventure-footer button {
+  background: black;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
+  border: none;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+.sheet.adventure-importer p {
+  margin: 0 0 0.5rem;
 }
 .salvage-union.sheet.item-sheet .rollable-table-drop-target {
   border: 1px solid #F68A50;
@@ -470,43 +728,6 @@ button {
   margin: 1rem 0;
   text-align: center;
   flex: none;
-}
-.salvage-union.sheet.item-sheet .trait {
-  background: #616870;
-  color: white;
-  padding: 2px 4px;
-  display: inline-block;
-  min-width: 0.8rem;
-  text-align: center;
-  border-radius: 0.25rem;
-}
-.salvage-union.sheet.item-sheet .trait:hover {
-  background: #A64735;
-  color: white;
-  padding: 2px 4px;
-  display: inline-block;
-  min-width: 0.8rem;
-  text-align: center;
-}
-.salvage-union.sheet.item-sheet .add-trait {
-  background: black;
-  color: white;
-  padding: 2px 4px;
-  display: inline-block;
-  min-width: 0.8rem;
-  text-align: center;
-  height: 100%;
-  padding: calc(25% - 0.4rem) 1rem;
-}
-.salvage-union.sheet.item-sheet .add-trait:hover {
-  background: #616870;
-  color: white;
-  padding: 2px 4px;
-  display: inline-block;
-  min-width: 0.8rem;
-  text-align: center;
-  height: 100%;
-  padding: calc(25% - 0.4rem) 1rem;
 }
 .chat-message {
   background: white;

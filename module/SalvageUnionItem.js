@@ -1,5 +1,3 @@
-import * as Helpers from './helpers.js'
-
 export default class SalvageUnionItem extends Item {
   _preCreate(data, _options, _userId) {
     const img = CONFIG.SALVAGE.defaultTokens[data.type]
@@ -12,8 +10,16 @@ export default class SalvageUnionItem extends Item {
     super.prepareData()
 
     // Override traits
-    // Order: Range, Action, Damage, ...Traits
+    // Order: Action, Range, Damage, ...Traits
     const traits = []
+
+    if (this.system.action) {
+      traits.push(
+        game.i18n.localize(
+          `salvage-union.sheets.items.action.${this.system.action}`,
+        ),
+      )
+    }
 
     if (this.system.range) {
       const range = game.i18n.localize(
@@ -26,14 +32,6 @@ export default class SalvageUnionItem extends Item {
       traits.push(rangeTrait)
     }
 
-    if (this.system.action) {
-      traits.push(
-        game.i18n.localize(
-          `salvage-union.sheets.items.action.${this.system.action}`,
-        ),
-      )
-    }
-
     if (this.system.damage) {
       traits.push(
         game.i18n.format('salvage-union.sheets.items.damage.trait', {
@@ -42,14 +40,23 @@ export default class SalvageUnionItem extends Item {
       )
     }
 
+    // Include user-defined traits
+    if (this.system.traits)
+      traits.push(
+        ...this.system.traits.sort((a, b) =>
+          a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1,
+        ),
+      )
+
+    this.system.combinedTraits = traits
+
     if (this.system.ep == 0) {
       this.system.ep = null
     }
 
-    // Include user-defined traits
-    if (this.system.traits) traits.push(...this.system.traits)
-
-    this.system.combinedTraits = traits
+    if (this.system.ap == 0) {
+      this.system.ap = null
+    }
 
     if (this.system.table_id) {
       this.system.table = await fromUuid(this.system.table_id)

@@ -11,6 +11,7 @@ export const preloadHandlebarsTemplates = async () => {
     'systems/salvage-union/templates/partials/rolltable.hbs',
     'systems/salvage-union/templates/partials/salvage-card.hbs',
     'systems/salvage-union/templates/partials/salvage.hbs',
+    'systems/salvage-union/templates/partials/traits.hbs',
     'systems/salvage-union/templates/sheets/items/_action_select.hbs',
     'systems/salvage-union/templates/sheets/items/_range_select.hbs',
   ]
@@ -24,5 +25,14 @@ export const registerSystemSettings = () => {
     scope: 'world',
     type: String,
     default: '',
+  })
+
+  game.settings.register('salvage-union', 'displayMechScrapTotal', {
+    config: true,
+    scope: 'world',
+    name: 'SETTINGS.displayMechScrapTotal.label',
+    hint: 'SETTINGS.displayMechScrapTotal.hint',
+    type: Boolean,
+    default: true,
   })
 }

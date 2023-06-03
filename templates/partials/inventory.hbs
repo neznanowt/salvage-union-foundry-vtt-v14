@@ -1,13 +1,25 @@
-<h2><span class="inverted">{{localize (trPath "salvage-union.sheets.actor" header)}}</span></h2>
-<h3>
-  <span class="{{#if (gt used capacity)}} danger{{/if}}">
-    {{localize "salvage-union.sheets.inventory-used" count=used max=capacity}}
-  </span>
-</h3>
-<ul class="inventory">
-  {{#each items as |item|}}
-    <li class="{{#if (gte @index ../capacity)}}danger{{/if}}">
-      {{#if item}}{{item.name}} ({{item.size}}){{else}}&mdash;{{/if}}
-    </li>
-  {{/each}}
-</ul>
+<div class="inventory">
+  {{#times max}}
+    <div class="slot">{{@index}}</div>
+  {{/times}}
+
+  <div class="items item-list">
+    {{#each items as |item|}}
+      <div class="item{{#if item.overflow}} overflow{{/if}}{{#if item.canDelete}} item-context-menu{{/if}}"
+        style="height: {{inventoryItemHeight item.size}}" data-item-id="{{item.id}}">
+        <span class="data">
+          {{#if item.techLevel}}<strong class="tech-tier">{{item.techLevel}}</strong>{{/if}}
+          {{#if (gte item.salvageValue 1)}}
+            <small class="salvage-value" title="{{localize "salvage-union.sheets.items.salvage-value"}}">
+              {{item.salvageValue}}
+            </small>
+          {{/if}}
+        </span>
+        <span class="label">
+          <a class="sendToChat" data-item-id="{{item.id}}">{{item.name}}</a>
+          ({{localize (trPath "salvage-union.sheets.type" item.type)}})
+        </span>
+      </div>
+    {{/each}}
+  </div>
+</div>
