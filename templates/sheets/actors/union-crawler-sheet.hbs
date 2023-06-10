@@ -10,9 +10,10 @@
     </h1>
   </header>
 
-  <section class="body">
+  <section class="body row">
+
     <section class="cell row">
-      <section class="cell cell-2 column">
+      <section class="cell column">
         <h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
         <table class="stats">
           <tr>
@@ -34,7 +35,7 @@
               </select>
             </td>
           </tr>
-          <tr>
+          <tr class="{{#if (lte system.sp.value 0)}}danger{{/if}}">
             <td><label for="system.sp.value">{{localize "salvage-union.sheets.actor.mech.structure"}}</label></td>
             <td>
               <input type="number" name="system.sp.value" value="{{system.sp.value}}" min="0" max="{{system.sp.max}}" />
@@ -43,20 +44,61 @@
               <input type="number" name="system.sp.max" value="{{system.sp.max}}" min="0" max="50" />
             </td>
           </tr>
+          <tr>
+            <td><label for="system.upkeep">{{localize "salvage-union.sheets.actor.crawler.upkeep.label"}}</label></td>
+            <td><input name="system.upkeep" type="number" value="{{system.upkeep}}" /></td>
+            <td class="center">{{crawlerUpkeepCost system.techLevel}}</td>
+          </tr>
+          <tr class="{{#if (gte system.inventory.upgradeEquivalent 30)}}success{{/if}}">
+            <td><label>{{localize "salvage-union.sheets.actor.crawler.upgrade-pool"}}</label></td>
+            <td>
+              <input type="number" value="{{system.inventory.upgradeEquivalent}}" disabled />
+            </td>
+            <td>
+              <input type="number" value="{{crawlerUpgradeScrapRequired}}" disabled />
+            </td>
+          </tr>
         </table>
 
         {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
       </section>
 
-      <section class="cell cell-3">
-        <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
-        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems}}
+      <section class="cell cell-2">
+        <section class="navigation">
+          <nav class="sheet-tabs tabs" data-group="primary">
+            <a class="item" data-tab="main">{{localize "salvage-union.sheets.actor.crawler.systems-bays"}}</a>
+            <a class="item" data-tab="inventory">{{localize "salvage-union.common.salvage"}}</a>
+          </nav>
+        </section>
 
-        <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.bays"}}</span></h2>
-        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.bays}}
+        <section class="tab-content">
+          <div class="tab" data-group="primary" data-tab="main">
+            <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
+            {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems}}
 
-        <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.npcs"}}</span></h2>
-        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.npcs}}
+            <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.bays"}}</span></h2>
+            {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.bays}}
+
+            <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.npcs"}}</span></h2>
+            {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.npcs}}
+          </div>
+
+          <div class="tab" data-group="primary" data-tab="inventory">
+            <h3>
+              <span class="inverted">
+                {{localize "salvage-union.common.salvage"}}
+              </span>
+              <a class="add-salvage inverted" title="{{localize "salvage-union.sheets.add-salvage"}}"><i
+                  class="fas fa-plus"></i></a>
+            </h3>
+
+            <section class="item-list">
+              {{#each system.inventory.items as |salvage|}}
+                {{> "systems/salvage-union/templates/partials/crawler-salvage.hbs" salvage}}
+              {{/each}}
+            </section>
+          </div>
+        </section>
       </section>
     </section>
   </section>

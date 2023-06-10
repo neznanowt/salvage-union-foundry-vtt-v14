@@ -92,6 +92,8 @@
         }
       },
       "actor": {
+        "inventory": "Inventory",
+        "appearance": "Appearance",
         "mech": {
           "spec": "Spec",
           "structure": "Structure Pts.",
@@ -108,7 +110,9 @@
           "standard": "Standard",
           "heavy": "Heavy",
           "undefined": "None",
-          "roll-heat": "Roll Heat"
+          "roll-heat": "Roll Heat",
+          "systems-modules": "Systems & Modules",
+          "quirk": "Quirk"
         },
         "pilot": {
           "profile": "Profile",
@@ -121,7 +125,8 @@
           "stats": "Stats",
           "health": "Health",
           "ability-pts": "Ability Pts.",
-          "inventory": "Inventory",
+          "items": "Items",
+          "equipment-abilities": "Equipment & Abilities",
           "equipment": "Equipment",
           "abilities": "Abilities",
           "ap-cost": "{cost}AP",
@@ -130,6 +135,12 @@
           "skill-points": "Training Pts."
         },
         "crawler": {
+          "upgrade-pool": "Upgrade Pool",
+          "upkeep": {
+            "label": "Upkeep Cost",
+            "cost": "{level} Scrap"
+          },
+          "systems-bays": "Systems, Bays & NPCs",
           "bays": "Bays",
           "npcs": "NPCs",
           "type": "Crawler Type"
@@ -171,7 +182,11 @@
   "SETTINGS": {
     "displayMechScrapTotal": {
       "label": "Display Mech Total Scrap Value",
-      "hint": "Show the total of a mech's equipped Chassis, Systems and Modules, in T1 Scrap, on Mech sheets. Helpful for Mech creation."
+      "hint": "Show the total of equipped Chassis, Systems and Modules, in T1 Scrap, on Mech sheets. Helpful during Mech creation."
+    },
+    "crawlerUpgradeScrapRequired": {
+      "label": "Crawler Upgrade Scrap",
+      "hint": "How many pieces of Tech Level-equivalent Scrap are required to upgrade a Crawler."
     },
     "None": "There are no settings for Salvage Union (Unofficial)"
   }

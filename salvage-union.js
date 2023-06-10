@@ -17,13 +17,17 @@ Hooks.once('init', function () {
   console.log(
     'salvage-union | Initialising Salvage Union (Unofficial) system...',
   )
+  // Register system settings
+  registerSystemSettings()
 
   CONFIG.SALVAGE = SALVAGE
   CONFIG.Item.documentClass = SalvageUnionItem
   CONFIG.Actor.documentClass = SalvageUnionActor
 
-  // Register system settings
-  registerSystemSettings()
+  CONFIG.SALVAGE.crawlerUpgradeScrapRequired = game.settings.get(
+    'salvage-union',
+    'crawlerUpgradeScrapRequired',
+  )
 
   // Item sheets
   Items.registerSheet('salvage-union', SalvageUnionItemSheet, {
@@ -100,9 +104,18 @@ Hooks.once('init', function () {
     return result
   })
   Handlebars.registerHelper('any', (array) => array.length > 0)
+  Handlebars.registerHelper('crawlerUpkeepCost', (techLevel) =>
+    game.i18n.format('salvage-union.sheets.actor.crawler.upkeep.cost', {
+      level: techLevel,
+    }),
+  )
 
   // TinyMCE styling
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css'
+  CONFIG.TinyMCE.style_formats.push({
+    title: 'Salvage Union',
+    items: [{ title: 'Condensed', inline: 'span', classes: 'condensed' }],
+  })
 })
 
 Hooks.once('ready', () => {

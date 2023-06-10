@@ -68,6 +68,10 @@
 
   header.sheet-header {
     flex: none;
+
+    img {
+      border: none;
+    }
   }
 
   ul.roll-table-results {
@@ -135,15 +139,11 @@
 
     tr {
       background: transparent;
-
-      &.danger {
-        background: @rust;
-      }
     }
 
     tr td {
       &:first-child {
-        min-width: 100px;
+        width: 115px;
       }
 
       input,
@@ -185,6 +185,15 @@
         &.active {
           .inverted();
           text-shadow: none;
+        }
+
+        &.danger {
+          color: @rust;
+          background: @bg-color;
+
+          &.active {
+            .inverted(@rust);
+          }
         }
       }
     }
@@ -338,10 +347,12 @@
 
   h2 {
     font-size: 1.3rem;
+    .font-condensed();
   }
 
   h3 {
     font-size: 1.1rem;
+    .font-condensed();
   }
 
   p {

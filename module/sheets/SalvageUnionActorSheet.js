@@ -96,6 +96,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         ? game.settings.get('salvage-union', 'displayMechScrapTotal')
         : false
 
+    context.crawlerUpgradeScrapRequired =
+      this.actor.type === 'union-crawler'
+        ? game.settings.get('salvage-union', 'crawlerUpgradeScrapRequired')
+        : 0
+
     return context
   }
 
@@ -105,9 +110,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         new ContextMenu(html, '.item-context-menu', this.itemContextMenu)
 
         html.find('.rollable-table-roll').click(this._rollItemTable.bind(this))
-        html.find('.sendFieldToChat').click(this._sendFieldToChat.bind(this))
 
-        if (this.actor.type === 'mech' || this.actor.type === 'pilot') {
+        if (this.actor.type === 'mech') {
           html.find('.capacityRoll').click(this._rollCapacity.bind(this))
         }
         if (
@@ -121,6 +125,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
           html
             .find('.crawler-npc-hp')
             .click(this._adjustCrawlerNpcHealth.bind(this))
+        }
+
+        if (['pilot', 'mech'].includes(this.actor.type)) {
+          html.find('.sendFieldToChat').click(this._sendFieldToChat.bind(this))
+          html.find('.rollProfile').click(this._rollProfileField.bind(this))
         }
 
         html.find('.add-salvage').click(this._addSalvage.bind(this))
@@ -161,10 +170,13 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   _sendFieldToChat(event) {
     event.preventDefault()
     const field = event.currentTarget.dataset.fieldName
+    const value = this.actor.system[field]
+
+    if (!value) return
 
     fieldToChat(
       game.i18n.localize(`salvage-union.sheets.actor.pilot.${field}`),
-      this.actor.system[field],
+      value,
     )
   }
 
@@ -281,5 +293,44 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const docs = await this.actor.createEmbeddedDocuments('Item', [itemData])
 
     docs.forEach((salvage) => salvage.sheet.render(true))
+  }
+
+  async _rollProfileField(event) {
+    event.preventDefault()
+    const fieldName = event.currentTarget.dataset.field
+    let result = ''
+
+    switch (fieldName) {
+      case 'motto':
+        result = await this._rollTable('TnCUB0IpTOeKTcUD')
+        break
+      case 'keepsake':
+        result = await this._rollTable('oNmW8N3ZZRefBEQB')
+        break
+      case 'background':
+        result = await this._rollTable('qLjj3SFXVKK2FAVg')
+        break
+      case 'quirk':
+        result = await this._rollTable('yzNQCYbXgsZV8Fdi')
+        break
+      case 'appearance':
+        result = await this._rollTable('HHDgxAYMKLysRS9k')
+        break
+      default:
+        break
+    }
+
+    this.actor.update({
+      system: {
+        [fieldName]: result,
+      },
+    })
+  }
+
+  async _rollTable(tableId) {
+    const table = await fromUuid(`Compendium.salvage-union.tables.${tableId}`)
+    const result = await table.draw({ displayChat: false })
+
+    return result?.results[0]?.text
   }
 }

@@ -16,8 +16,11 @@
           {{/if}}
         </span>
         <span class="label">
-          <a class="sendToChat" data-item-id="{{item.id}}">{{item.name}}</a>
+          {{item.name}}
           ({{localize (trPath "salvage-union.sheets.type" item.type)}})
+          <a class="sendToChat" data-item-id="{{item.id}}">
+            <i class="fas fa-comments"></i>
+          </a>
         </span>
       </div>
     {{/each}}

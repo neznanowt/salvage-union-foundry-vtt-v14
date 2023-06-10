@@ -13,7 +13,7 @@
         </span>
       {{/if}}
 
-      <span class="item-context-menu">{{name}}</span>
+      <span class="condensed">{{name}}</span>
 
       {{#if (and system.status (gt system.status activeStatus))}}
         <small class="inverted all-caps status">{{localize (statusLabel system.status)}}</small>

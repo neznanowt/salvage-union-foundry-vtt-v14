@@ -44,7 +44,8 @@
     },
     "mech": {
       "templates": ["has-sp", "has-description"],
-      "chassis": "medium",
+      "quirk": "",
+      "appearance": "",
       "energy-points": {
         "value": 10,
         "max": 10
@@ -65,11 +66,12 @@
     "union-crawler": {
       "templates": ["has-sp", "has-description"],
       "type": "",
-      "tech-level": 1,
+      "techLevel": "T1",
       "sp": {
         "max": 20,
         "value": 20
-      }
+      },
+      "upkeep": 5
     },
     "npc": {
       "templates": ["has-hp", "has-description"],
@@ -163,7 +165,14 @@
     },
     "salvage": {
       "templates": ["has-description"],
-      "actor-types": ["mech", "pilot", "npc-mech", "bio-titan", "vehicle"],
+      "actor-types": [
+        "mech",
+        "pilot",
+        "npc-mech",
+        "bio-titan",
+        "vehicle",
+        "union-crawler"
+      ],
       "inventorySlot": true,
       "salvageValue": 1,
       "techLevel": "T1"

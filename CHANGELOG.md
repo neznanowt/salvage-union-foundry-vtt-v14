@@ -1,6 +1,16 @@
 # Changelog
 
+## v0.2.6
+
+- FoundryVTT v11 compatibility
+- Add buttons to roll Pilot Background, Motto and Keepsake
+- Add Mech Quirk and Appearance to sheet, with roll buttons
+- Add Union Crawler Upkeep and Upgrade tracking
+- Improve Crawler salvage management
+- Journal and translation fixes
+
 ## v0.2.5
+
 - Improved Bio-Titan, Vehicle and NPC sheets
 - Improved Inventory management for Pilots and Mechs
 - Added compendia of Chassis, Systems, Modules, Pilot Abilities, Equipment, etc.
