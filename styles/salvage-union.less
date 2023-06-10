@@ -31,6 +31,10 @@
     margin: 0.5rem 0;
   }
 
+  .condensed {
+    .font-condensed();
+  }
+
   p {
     margin: 0 0 0.5rem;
 
@@ -89,7 +93,18 @@
   }
 
   .danger {
-    background: @rust;
+    background: @rust !important;
+    color: @bg-color;
+    padding: 0 0.2rem;
+
+    input {
+      border-color: @bg-color !important;
+      color: @bg-color;
+    }
+  }
+
+  .success {
+    background: @pink !important;
     color: @bg-color;
     padding: 0 0.2rem;
 
@@ -219,17 +234,17 @@
     }
   }
 
+  small a {
+    color: @grey;
+
+    &:hover {
+      color: @text-color;
+    }
+  }
+
   .item {
     .title {
       margin-bottom: 0;
-    }
-
-    h2 small a {
-      color: @grey;
-
-      &:hover {
-        color: @text-color;
-      }
     }
 
     &.damaged h2 .inverted.status {

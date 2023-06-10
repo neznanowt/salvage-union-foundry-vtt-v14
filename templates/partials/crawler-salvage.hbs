@@ -1,0 +1,19 @@
+<section class="item" data-item-id="{{id}}">
+  <h3 class="item-context-menu title" data-item-id="{{id}}">
+    <span class="condensed">
+      {{name}}
+    </span>
+    <small class="tech-tier" title="{{localize (trPath "salvage-union.salvage" techLevel)}}">
+      {{techLevel}}
+    </small>
+    <small class="salvage-value" title="{{localize "salvage-union.sheets.items.salvage-value"}}">
+      {{salvageValue}}
+    </small>
+    <small>
+      <a class="sendToChat" data-item-id="{{id}}" title="{{localize "salvage-union.chat.send-to-chat"}}">
+        <i class="fas fa-comments"></i>
+      </a>
+    </small>
+  </h3>
+  {{{enrichHTML description}}}
+</section>

@@ -7,7 +7,7 @@
 export const fieldToChat = async (label, value) => {
   const messageTemplate = 'systems/salvage-union/templates/chat/wrapper.hbs'
   const templateContext = {
-    content: `<p><strong>${label}:</strong> ${value}</p>`,
+    content: `<h3>${label}</h3><p>${value}</p>`,
   }
 
   const chatData = {

@@ -7,19 +7,27 @@
     {
       "name": "aniki21",
       "url": "https://dice.camp/@aniki21",
-      "discord": "demondownload#5359"
+      "discord": "demondownload#5359",
+      "ko-fi": "demondownload"
     }
   ],
-  "version": "0.2.5",
+  "version": "0.2.6",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.5/downloads/salvage-union-v0.2.5.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.6/downloads/salvage-union-v0.2.6.zip",
   "minimumCoreVersion": "10",
-  "compatibleCoreVersion": "10.286",
+  "compatibleCoreVersion": "11",
   "compatibility": {
     "minimum": "10",
-    "verified": "10"
+    "verified": "11"
   },
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/salvage-union/images/setup.webp",
+      "thumbnail": "systems/salvage-union/images/setup.webp"
+    }
+  ],
   "esmodules": ["salvage-union.js"],
   "styles": ["styles/salvage-union.css"],
   "packs": [

@@ -1,9 +1,11 @@
 <section class="description-editor">
-  <h2 class="title">
-    <span class="inverted">
-      {{#if header}}{{localize header}}{{else}}{{localize "salvage-union.sheets.description"}}{{/if}}
-    </span>
-  </h2>
+  {{#unless hideHeader}}
+    <h2 class="title">
+      <span class="inverted">
+        {{#if header}}{{localize header}}{{else}}{{localize "salvage-union.sheets.description"}}{{/if}}
+      </span>
+    </h2>
+  {{/unless}}
 
   <div class="description">
     {{editor (enrichHTML (addInlineCosts system.description)) target="system.description" button=true owner=owner editable=editable}}

@@ -1,6 +1,7 @@
 export const preloadHandlebarsTemplates = async () => {
   const templatePaths = [
     'systems/salvage-union/templates/partials/chassis-card.hbs',
+    'systems/salvage-union/templates/partials/crawler-salvage.hbs',
     'systems/salvage-union/templates/partials/description-editor.hbs',
     'systems/salvage-union/templates/partials/inventory.hbs',
     'systems/salvage-union/templates/partials/item-card.hbs',
@@ -34,5 +35,14 @@ export const registerSystemSettings = () => {
     hint: 'SETTINGS.displayMechScrapTotal.hint',
     type: Boolean,
     default: true,
+  })
+
+  game.settings.register('salvage-union', 'crawlerUpgradeScrapRequired', {
+    config: true,
+    scope: 'world',
+    name: 'SETTINGS.crawlerUpgradeScrapRequired.label',
+    hint: 'SETTINGS.crawlerUpgradeScrapRequired.hint',
+    type: Number,
+    default: 30,
   })
 }

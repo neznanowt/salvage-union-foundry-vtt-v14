@@ -17,6 +17,10 @@
   font-family: "Roboto Mono";
   src: url(fonts/RobotoMono-VariableFont_wght.ttf);
 }
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url(fonts/RobotoCondensed-Bold.ttf);
+}
 /*
  * Colours
  */
@@ -36,6 +40,7 @@
 }
 .window-app label {
   font-family: "Roboto Bold";
+  font-weight: initial;
 }
 .window-app .window-header {
   color: black;
@@ -49,12 +54,14 @@
 }
 .window-app .window-content header h1 {
   font-family: "Roboto Black";
+  font-weight: initial;
 }
 ol.table-results li:nth-child(even) {
   background-color: #EFC5A8;
 }
 button {
   font-family: "Roboto Bold";
+  font-weight: initial;
 }
 #logo {
   content: url(images/logo.webp);
@@ -66,6 +73,7 @@ button {
 }
 #pause figcaption {
   font-family: "Roboto Black";
+  font-weight: initial;
   text-transform: uppercase;
 }
 .salvage-union {
@@ -77,8 +85,13 @@ button {
 .salvage-union h3,
 .salvage-union h4 {
   font-family: "Roboto Black";
+  font-weight: initial;
   border: none;
   margin: 0.5rem 0;
+}
+.salvage-union .condensed {
+  font-family: "Roboto Condensed";
+  font-weight: initial;
 }
 .salvage-union p {
   margin: 0 0 0.5rem;
@@ -97,6 +110,7 @@ button {
 .salvage-union label,
 .salvage-union .bold {
   font-family: "Roboto Bold";
+  font-weight: initial;
 }
 .salvage-union a:hover {
   text-shadow: none;
@@ -142,11 +156,20 @@ button {
   font-size: 0.8rem;
 }
 .salvage-union .danger {
-  background: #A64735;
+  background: #A64735 !important;
   color: white;
   padding: 0 0.2rem;
 }
 .salvage-union .danger input {
+  border-color: white !important;
+  color: white;
+}
+.salvage-union .success {
+  background: #D0579A !important;
+  color: white;
+  padding: 0 0.2rem;
+}
+.salvage-union .success input {
   border-color: white !important;
   color: white;
 }
@@ -284,14 +307,14 @@ button {
 .salvage-union ol.inventory > li::marker {
   font-weight: bold;
 }
-.salvage-union .item .title {
-  margin-bottom: 0;
-}
-.salvage-union .item h2 small a {
+.salvage-union small a {
   color: #B0B0B0;
 }
-.salvage-union .item h2 small a:hover {
+.salvage-union small a:hover {
   color: black;
+}
+.salvage-union .item .title {
+  margin-bottom: 0;
 }
 .salvage-union .item.damaged h2 .inverted.status {
   background-color: #F68A50;
@@ -317,6 +340,7 @@ button {
 }
 .salvage-union.sheet .sheet-type .type-name {
   font-family: "Roboto Black";
+  font-weight: initial;
   background: white;
   position: absolute;
   top: 1rem;
@@ -327,12 +351,12 @@ button {
 .salvage-union.sheet .sheet-type.mech,
 .salvage-union.sheet .sheet-type.npc-mech,
 .salvage-union.sheet .sheet-type.system {
-  background: #7C7A63;
+  background: #7A988B;
 }
 .salvage-union.sheet .sheet-type.mech .type-name,
 .salvage-union.sheet .sheet-type.npc-mech .type-name,
 .salvage-union.sheet .sheet-type.system .type-name {
-  color: #7C7A63;
+  color: #7A988B;
 }
 .salvage-union.sheet .sheet-type.pilot,
 .salvage-union.sheet .sheet-type.npc,
@@ -391,6 +415,9 @@ button {
 .salvage-union.sheet header.sheet-header {
   flex: none;
 }
+.salvage-union.sheet header.sheet-header img {
+  border: none;
+}
 .salvage-union.sheet ul.roll-table-results {
   list-style-type: none;
   padding: 0;
@@ -447,11 +474,8 @@ button {
 .salvage-union.sheet table tr {
   background: transparent;
 }
-.salvage-union.sheet table tr.danger {
-  background: #A64735;
-}
 .salvage-union.sheet table tr td:first-child {
-  min-width: 100px;
+  width: 115px;
 }
 .salvage-union.sheet table tr td input,
 .salvage-union.sheet table tr td select {
@@ -474,6 +498,7 @@ button {
 }
 .salvage-union.sheet .navigation .sheet-tabs.tabs .item {
   font-family: "Roboto Black";
+  font-weight: initial;
   padding: 2px;
   margin: 0;
   font-size: 1.5rem;
@@ -486,6 +511,18 @@ button {
   min-width: 0.8rem;
   text-align: center;
   text-shadow: none;
+}
+.salvage-union.sheet .navigation .sheet-tabs.tabs .item.danger {
+  color: #A64735;
+  background: white;
+}
+.salvage-union.sheet .navigation .sheet-tabs.tabs .item.danger.active {
+  background: #A64735;
+  color: white;
+  padding: 2px;
+  display: inline-block;
+  min-width: 0.8rem;
+  text-align: center;
 }
 .salvage-union.sheet .capacityRoll {
   display: inline-block;
@@ -607,6 +644,7 @@ button {
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .journal-header .title {
   font-family: "Roboto Black";
+  font-weight: initial;
   text-transform: uppercase;
   color: white;
   background: transparent;
@@ -621,6 +659,7 @@ button {
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h3,
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h4 {
   font-family: "Roboto Bold";
+  font-weight: initial;
   border: none;
   margin: 0 0 0.5rem;
 }
@@ -632,13 +671,18 @@ button {
   min-width: 0.8rem;
   text-align: center;
   font-family: "Roboto Black";
+  font-weight: initial;
   font-size: 1.5rem;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h2 {
   font-size: 1.3rem;
+  font-family: "Roboto Condensed";
+  font-weight: initial;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h3 {
   font-size: 1.1rem;
+  font-family: "Roboto Condensed";
+  font-weight: initial;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p {
   margin: 0 0 0.5rem;
@@ -671,6 +715,7 @@ button {
 .sheet.adventure-importer h3,
 .sheet.adventure-importer h4 {
   font-family: "Roboto Black";
+  font-weight: initial;
   border: none;
   margin: 0.5rem 0;
 }
@@ -693,6 +738,7 @@ button {
 }
 .sheet.adventure-importer header.adventure-header h1 {
   font-family: "Roboto Black";
+  font-weight: initial;
   background: white;
   color: #F68A50;
   position: absolute;
@@ -735,6 +781,7 @@ button {
 }
 .chat-message .message-header {
   font-family: "Roboto Bold";
+  font-weight: initial;
   margin: -8px -8px 0.5rem;
   padding: 12px 8px 4px;
   background: #6BCEF3;
@@ -765,6 +812,6 @@ button {
   background: transparent;
 }
 .chat-message.ic header.message-header {
-  background: #7C7A63;
-  border-color: #7C7A63;
+  background: #7A988B;
+  border-color: #7A988B;
 }

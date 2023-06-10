@@ -55,10 +55,14 @@ export default class SalvageUnionActor extends Actor {
   _sortInventory() {
     this.system.inventory.items.sort((a, b) => a.sort - b.sort)
 
-    this.system.inventory.items.forEach((item) => {
-      this.system.inventory.value += item.size
-      item.overflow = this.system.inventory.value > this.system.inventory.max
+    this.system.inventory.items.every((item) => {
+      if (this.type !== 'union-crawler') {
+        item.overflow = this.system.inventory.value > this.system.inventory.max
+      }
     })
+    this.system.inventory.value = this.system.inventory.items.reduce((a, b) => {
+      return a + b.size
+    }, 0)
   }
 
   _sortTraits() {
@@ -70,14 +74,15 @@ export default class SalvageUnionActor extends Actor {
   /**
    * Add an item to the Actor's inventory
    * @param {Item} item The item to add
-   * @param {Number} size The number of slots to take up
+   * @param {Number} [size=1] The number of slots to take up
    * @param {Boolean} [canDelete=true] Whether or not this item can be managed from the inventory tab.
    */
-  _addToInventory(item, size, canDelete = true) {
+  _addToInventory(item, size = 1, canDelete = true) {
     this.system.inventory.items.push({
       id: item.id,
       name: item.name,
       type: item.type,
+      description: item.system.description,
       salvageValue: item.system.salvageValue,
       size: size,
       techLevel: item.system.techLevel,
@@ -153,6 +158,18 @@ export default class SalvageUnionActor extends Actor {
     this.system.systems = Helpers.filterItems(this.items, 'system')
     this.system.bays = Helpers.filterItems(this.items, 'crawler-bay')
     this.system.npcs = Helpers.filterItems(this.items, 'crawler-npc')
+
+    this._prepareSalvage()
+
+    let totalInT1 = 0
+    this.system.salvage.forEach((item) => {
+      totalInT1 +=
+        (item.system.salvageValue || 1) *
+        this.techLevelToInt(item.system.techLevel)
+    })
+    this.system.inventory.upgradeEquivalent = Math.floor(
+      totalInT1 / this.techLevelToInt(this.system.techLevel),
+    )
   }
 
   _prepareVehicleData() {

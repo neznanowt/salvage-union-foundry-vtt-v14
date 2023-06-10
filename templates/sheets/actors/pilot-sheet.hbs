@@ -20,8 +20,10 @@
     <section id="equipment" class="cell cell-2 column">
       <section class="navigation">
         <nav class="sheet-tabs tabs" data-group="primary">
-          <a class="item" data-tab="main">Systems &amp; Modules</a>
-          <a class="item" data-tab="inventory">Inventory ({{system.inventory.value}}/{{system.inventory.max}})</a>
+          <a class="item" data-tab="main">{{localize "salvage-union.sheets.actor.pilot.equipment-abilities"}}</a>
+          <a class="item{{#if (gt system.inventory.value system.inventory.max)}} danger{{/if}}"
+            data-tab="inventory">{{localize "salvage-union.sheets.actor.inventory"}}
+            ({{system.inventory.value}}/{{system.inventory.max}})</a>
         </nav>
       </section>
 
@@ -37,7 +39,7 @@
         <div class="tab" data-group="primary" data-tab="inventory">
           <h3>
             <span class="inverted">
-              {{localize "salvage-union.sheets.actor.mech.cargo"}}
+              {{localize "salvage-union.sheets.actor.pilot.items"}}
             </span>
             <a class="add-salvage inverted" title="{{localize "salvage-union.sheets.add-salvage"}}"><i
                 class="fas fa-plus"></i></a>

@@ -62,14 +62,45 @@
         {{> "systems/salvage-union/templates/partials/chassis-card.hbs" item=system.chassis titleClass="inverted"}}
       {{/if}}
 
-      {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+      <h2 class="title"><span class="inverted">{{localize "salvage-union.sheets.description"}}</span></h2>
+      <table>
+        <tr>
+          <td>
+            <label>
+              {{localize "salvage-union.sheets.actor.mech.quirk"}}
+              <small>
+                {{#unless system.quirk}}
+                  <a class="rollProfile" data-field="quirk"><i class="fas fa-dice-d20"></i></a>
+                {{/unless}}
+              </small>
+            </label>
+          </td>
+          <td><input type="text" name="system.quirk" value="{{system.quirk}}" /></td>
+        </tr>
+        <tr>
+          <td>
+            <label>
+              {{localize "salvage-union.sheets.actor.appearance"}}
+              <small>
+                {{#unless system.appearance}}
+                  <a class="rollProfile" data-field="appearance"><i class="fas fa-dice-d20"></i></a>
+                {{/unless}}
+              </small>
+            </label>
+          </td>
+          <td><input type="text" name="system.appearance" value="{{system.appearance}}" /></td>
+        </tr>
+      </table>
+
+      {{> "systems/salvage-union/templates/partials/description-editor.hbs" hideHeader=true }}
     </section>
 
     <section class="cell cell-2 column equipment">
       <section class="navigation">
         <nav class="sheet-tabs tabs" data-group="primary">
-          <a class="item" data-tab="main">Systems &amp; Modules</a>
-          <a class="item" data-tab="inventory">Inventory ({{system.inventory.value}}/{{system.inventory.max}})</a>
+          <a class="item" data-tab="main">{{localize "salvage-union.sheets.actor.mech.systems-modules"}}</a>
+          <a class="item" data-tab="inventory">{{localize "salvage-union.sheets.actor.inventory"}}
+            ({{system.inventory.value}}/{{system.inventory.max}})</a>
         </nav>
       </section>
 
