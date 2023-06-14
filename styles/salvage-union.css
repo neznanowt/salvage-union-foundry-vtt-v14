@@ -156,7 +156,7 @@ button {
   font-size: 0.8rem;
 }
 .salvage-union .danger {
-  background: #A64735 !important;
+  background: #A64735;
   color: white;
   padding: 0 0.2rem;
 }
@@ -473,6 +473,9 @@ button {
 }
 .salvage-union.sheet table tr {
   background: transparent;
+}
+.salvage-union.sheet table tr.danger {
+  background: #A64735;
 }
 .salvage-union.sheet table tr td:first-child {
   width: 115px;

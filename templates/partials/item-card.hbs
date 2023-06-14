@@ -70,7 +70,9 @@
         {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="-1"
             title="{{localize "salvage-union.sheets.items.crawler-npc.hp-minus"}}"><i
               class="fas fa-minus"></i></a>{{/unless}}
-        {{item.system.hp.value}} / {{item.system.hp.max}}
+        <span class="{{#if (lte item.system.hp.value 0)}}danger{{/if}}">
+          {{item.system.hp.value}} / {{item.system.hp.max}}
+        </span>
         {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{item.id}}" data-change="1"
             title="{{localize "salvage-union.sheets.items.crawler-npc.hp-plus"}}"><i
               class="fas fa-plus"></i></a>{{/unless}}

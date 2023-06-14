@@ -11,7 +11,7 @@
 
   <section class="body">
     <table class="values">
-      {{#if (or (arrayContains system.actor-types "mech") (eq item.type "equipment"))}}
+      {{#if hasTechLevel}}
         <tr>
           <td><label for="system.techLevel">{{localize "salvage-union.salvage.tech-level"}}</label></td>
           <td>
@@ -25,7 +25,7 @@
           </td>
         </tr>
       {{/if}}
-      {{#if (arrayContains system.actor-types "mech")}}
+      {{#if (arrayContains permittedOwners "mech")}}
         {{#if hasCost}}
           <tr>
             <td><label for="system.ep">{{localize "salvage-union.sheets.items.ep"}}</label></td>
@@ -52,7 +52,7 @@
         {{/unless}}
       {{/if}}
 
-      {{#if (arrayContains system.actor-types "pilot")}}
+      {{#if (arrayContains permittedOwners "pilot")}}
         {{#if (eq item.type "ability")}}
           <tr>
             <td><label for="system.level">{{localize "salvage-union.sheets.items.level.label"}}</label></td>
@@ -91,7 +91,7 @@
         </tr>
       {{/if}}
 
-      {{#if (arrayContains system.actor-types "pilot")}}
+      {{#if (arrayContains permittedOwners "pilot")}}
         {{#unless (eq item.type 'salvage')}}
           <tr>
             <td><label for="system.inventorySlot">{{localize "salvage-union.sheets.items.inventory"}}</label></td>

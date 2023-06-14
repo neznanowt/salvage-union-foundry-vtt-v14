@@ -33,7 +33,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       const itemType = game.i18n.localize(
         `salvage-union.sheets.type.${item.type}`,
       )
-      if (item.system['actor-types'].includes(this.actor.type)) {
+      if (CONFIG.SALVAGE.permittedItems[this.actor.type].includes(item.type)) {
         if (['chassis'].includes(item.type)) {
           const count = this.actor.items.filter(
             (i) => i.type === item.type,
