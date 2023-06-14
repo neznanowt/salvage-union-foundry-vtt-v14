@@ -10,19 +10,25 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   }
 
   async getData() {
+    const itemType = this.item.type
     const context = super.getData()
     context.config = CONFIG.SALVAGE
     context.system = this.item.system
 
-    context.hasCost = CONFIG.SALVAGE.itemsWithCost.includes(this.item.type)
-    context.hasDamage = CONFIG.SALVAGE.itemsWithDamage.includes(this.item.type)
-    context.hasRange = CONFIG.SALVAGE.itemsWithRange.includes(this.item.type)
-    context.hasAction = CONFIG.SALVAGE.itemsWithAction.includes(this.item.type)
+    context.hasCost = CONFIG.SALVAGE.itemsWithCost.includes(itemType)
+    context.hasTechLevel = CONFIG.SALVAGE.itemsWithTechLevel.includes(itemType)
+    context.hasDamage = CONFIG.SALVAGE.itemsWithDamage.includes(itemType)
+    context.hasRange = CONFIG.SALVAGE.itemsWithRange.includes(itemType)
+    context.hasAction = CONFIG.SALVAGE.itemsWithAction.includes(itemType)
 
-    context.hasTraits = CONFIG.SALVAGE.itemsWithTraits.includes(this.item.type)
+    context.hasTraits = CONFIG.SALVAGE.itemsWithTraits.includes(itemType)
     context.traits = this.item.system.traits
 
-    context.hasTable = CONFIG.SALVAGE.itemsWithTable.includes(this.item.type)
+    context.hasTable = CONFIG.SALVAGE.itemsWithTable.includes(itemType)
+
+    context.permittedOwners = Object.keys(CONFIG.SALVAGE.permittedItems).filter(
+      (key) => CONFIG.SALVAGE.permittedItems[key].includes(itemType),
+    )
 
     return context
   }

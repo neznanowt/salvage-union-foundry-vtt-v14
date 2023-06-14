@@ -55,11 +55,11 @@ export default class SalvageUnionActor extends Actor {
   _sortInventory() {
     this.system.inventory.items.sort((a, b) => a.sort - b.sort)
 
-    this.system.inventory.items.every((item) => {
-      if (this.type !== 'union-crawler') {
-        item.overflow = this.system.inventory.value > this.system.inventory.max
-      }
-    })
+    let runningTotal = 0
+    for (const item of this.system.inventory.items) {
+      runningTotal += item.size
+      item.overflow = runningTotal > this.system.inventory.max
+    }
     this.system.inventory.value = this.system.inventory.items.reduce((a, b) => {
       return a + b.size
     }, 0)
@@ -202,8 +202,14 @@ export default class SalvageUnionActor extends Actor {
     })
   }
 
-  _onCreateEmbeddedDocuments(embeddedName, documents, result, options, userId) {
-    super._onCreateEmbeddedDocuments(
+  _onCreateDescendantDocuments(
+    embeddedName,
+    documents,
+    result,
+    options,
+    userId,
+  ) {
+    super._onCreateDescendantDocuments(
       embeddedName,
       documents,
       result,
@@ -213,8 +219,14 @@ export default class SalvageUnionActor extends Actor {
     this.updateMaximums()
   }
 
-  _onUpdateEmbeddedDocuments(embeddedName, documents, result, options, userId) {
-    super._onUpdateEmbeddedDocuments(
+  _onUpdateDescendantDocuments(
+    embeddedName,
+    documents,
+    result,
+    options,
+    userId,
+  ) {
+    super._onUpdateDescendantDocuments(
       embeddedName,
       documents,
       result,
@@ -224,8 +236,14 @@ export default class SalvageUnionActor extends Actor {
     this.updateMaximums()
   }
 
-  _onDeleteEmbeddedDocuments(embeddedName, documents, result, options, userId) {
-    super._onDeleteEmbeddedDocuments(
+  _onDeleteDescendantDocuments(
+    embeddedName,
+    documents,
+    result,
+    options,
+    userId,
+  ) {
+    super._onDeleteDescendantDocuments(
       embeddedName,
       documents,
       result,

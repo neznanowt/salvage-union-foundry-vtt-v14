@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.7
+
+- Rework Item/Actor ownership permissions
+- Fix inventory overflow display
+
 ## v0.2.6
 
 - FoundryVTT v11 compatibility

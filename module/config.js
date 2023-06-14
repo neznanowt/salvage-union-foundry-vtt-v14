@@ -97,6 +97,13 @@ SALVAGE.itemsWithTraits = [
   'npc-ability',
   'system',
 ]
+SALVAGE.itemsWithTechLevel = [
+  'chassis',
+  'equipment',
+  'module',
+  'salvage',
+  'system',
+]
 
 SALVAGE.itemsWithDamage = ['equipment', 'module', 'npc-ability', 'system']
 SALVAGE.itemsWithRange = [
@@ -120,4 +127,14 @@ SALVAGE.itemsWithCost = ['ability', 'equipment', 'module', 'system']
 SALVAGE.npcHealthTypes = {
   hp: 'pilot.health',
   sp: 'mech.structure',
+}
+
+SALVAGE.permittedItems = {
+  pilot: ['ability', 'equipment', 'salvage'],
+  mech: ['chassis', 'system', 'module', 'salvage'],
+  'union-crawler': ['system', 'crawler-bay', 'crawler-npc', 'salvage'],
+  npc: ['equipment', 'npc-ability'],
+  'npc-mech': ['chassis', 'system', 'module', 'salvage', 'npc-ability'],
+  'bio-titan': ['npc-ability', 'salvage'],
+  vehicle: ['system', 'module', 'salvage'],
 }
