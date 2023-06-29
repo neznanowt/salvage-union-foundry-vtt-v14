@@ -31,15 +31,29 @@ export const clamp = (value, max, min = 0) =>
  * @param {String} trait The new Trait value
  */
 export const addTrait = (document, trait) => {
-  if(!trait) return
+  if (!trait) return
+
   const traits = document.system.traits || []
-  traits.push(trait)
+  splitTraits(trait).map((t) => traits.push(t.trim()))
+
   document.update({
     system: {
-      traits: traits,
+      traits: traits
+        .filter(onlyUnique)
+        .sort((a, b) =>
+          a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1,
+        ),
     },
   })
 }
+
+const splitTraits = (traits) =>
+  traits
+    .split('//')
+    .flatMap((trait) => trait.split(','))
+    .filter((trait) => trait !== '')
+
+const onlyUnique = (value, index, array) => array.indexOf(value) === index
 
 export const removeTrait = (document, trait) => {
   const traits = document.system.traits

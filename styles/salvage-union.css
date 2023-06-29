@@ -36,32 +36,42 @@
 }
 .window-app #context-menu {
   font-size: 1rem;
-  font-family: 'Roboto Bold';
+  font-family: "Roboto Bold";
+  font-weight: initial !important;
 }
 .window-app label {
   font-family: "Roboto Bold";
-  font-weight: initial;
+  font-weight: initial !important;
 }
 .window-app .window-header {
   color: black;
   background-color: #6BCEF3;
   border-radius: 5px 5px 0 0;
-  font-family: 'Roboto Bold';
   border-bottom: 1px solid #B0B0B0;
+  font-family: "Roboto Bold";
+  font-weight: initial !important;
 }
 .window-app .window-content {
   background: white;
 }
 .window-app .window-content header h1 {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
+}
+.directory .directory-item .document-name {
+  font-family: "Roboto Regular";
+}
+.directory .directory-item h3,
+.directory .directory-item h4 {
+  font-family: "Roboto Bold";
+  font-weight: initial !important;
 }
 ol.table-results li:nth-child(even) {
   background-color: #EFC5A8;
 }
 button {
   font-family: "Roboto Bold";
-  font-weight: initial;
+  font-weight: initial !important;
 }
 #logo {
   content: url(images/logo.webp);
@@ -73,7 +83,7 @@ button {
 }
 #pause figcaption {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   text-transform: uppercase;
 }
 .salvage-union {
@@ -85,13 +95,13 @@ button {
 .salvage-union h3,
 .salvage-union h4 {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   border: none;
   margin: 0.5rem 0;
 }
 .salvage-union .condensed {
   font-family: "Roboto Condensed";
-  font-weight: initial;
+  font-weight: initial !important;
 }
 .salvage-union p {
   margin: 0 0 0.5rem;
@@ -110,7 +120,7 @@ button {
 .salvage-union label,
 .salvage-union .bold {
   font-family: "Roboto Bold";
-  font-weight: initial;
+  font-weight: initial !important;
 }
 .salvage-union a:hover {
   text-shadow: none;
@@ -340,7 +350,7 @@ button {
 }
 .salvage-union.sheet .sheet-type .type-name {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   background: white;
   position: absolute;
   top: 1rem;
@@ -501,7 +511,7 @@ button {
 }
 .salvage-union.sheet .navigation .sheet-tabs.tabs .item {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   padding: 2px;
   margin: 0;
   font-size: 1.5rem;
@@ -647,7 +657,7 @@ button {
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .journal-header .title {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   text-transform: uppercase;
   color: white;
   background: transparent;
@@ -662,7 +672,7 @@ button {
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h3,
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h4 {
   font-family: "Roboto Bold";
-  font-weight: initial;
+  font-weight: initial !important;
   border: none;
   margin: 0 0 0.5rem;
 }
@@ -674,18 +684,18 @@ button {
   min-width: 0.8rem;
   text-align: center;
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   font-size: 1.5rem;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h2 {
   font-size: 1.3rem;
   font-family: "Roboto Condensed";
-  font-weight: initial;
+  font-weight: initial !important;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h3 {
   font-size: 1.1rem;
   font-family: "Roboto Condensed";
-  font-weight: initial;
+  font-weight: initial !important;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p {
   margin: 0 0 0.5rem;
@@ -718,7 +728,7 @@ button {
 .sheet.adventure-importer h3,
 .sheet.adventure-importer h4 {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   border: none;
   margin: 0.5rem 0;
 }
@@ -741,7 +751,7 @@ button {
 }
 .sheet.adventure-importer header.adventure-header h1 {
   font-family: "Roboto Black";
-  font-weight: initial;
+  font-weight: initial !important;
   background: white;
   color: #F68A50;
   position: absolute;
@@ -784,7 +794,7 @@ button {
 }
 .chat-message .message-header {
   font-family: "Roboto Bold";
-  font-weight: initial;
+  font-weight: initial !important;
   margin: -8px -8px 0.5rem;
   padding: 12px 8px 4px;
   background: #6BCEF3;

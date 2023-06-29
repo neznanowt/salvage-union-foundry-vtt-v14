@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.0
+
+- Combine Crawler Bay and Crawler NPC Items
+  - **Note:** Crawler NPCs will be removed in a future update
+- Remove FoundryVTT v10 comptibility
+- Update Compendiums to v11 format, with native folders
+- New experimental option to allow moving of items between Actors
+  - Dragging an item from one sheet to another will also remove it from the source Actor
+- Multiple Traits can now be entered at once on supported sheets
+  - Separated by `,` or `//`
+
 ## v0.2.7
 
 - Rework Item/Actor ownership permissions

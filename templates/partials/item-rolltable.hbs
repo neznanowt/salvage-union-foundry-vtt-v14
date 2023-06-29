@@ -1,5 +1,5 @@
 {{#if results}}
-  <p class=" center"><span class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span>
+  <p class="center"><span class="inverted all-caps"><strong>{{localize "salvage-union.common.roll"}}</strong></span>
   </p>
   <ul class="roll-table-results">
     {{#each results as |result|}}
@@ -16,7 +16,11 @@
     </a>
   </p>
 {{else}}
-  <div class="rollable-table-drop-target">
-    {{localize "salvage-union.sheets.items.drop-rollable-table"}}
-  </div>
+  {{#if id}}
+    <p class="center">{{localize "salvage-union.sheets.table-loading"}}</p>
+  {{else}}
+    <div class="rollable-table-drop-target">
+      {{localize "salvage-union.sheets.items.drop-rollable-table"}}
+    </div>
+  {{/if}}
 {{/if}}

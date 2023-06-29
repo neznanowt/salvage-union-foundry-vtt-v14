@@ -166,16 +166,18 @@
     },
     "crawler-bay": {
       "templates": ["has-description", "rollable"],
-      "status": 0
+      "status": 0,
+      "npc_name": "",
+      "npc_description": "",
+      "npc_health": { "value": 4, "max": 4 },
+      "npc_motto": "",
+      "npc_keepsake": ""
     },
     "crawler-npc": {
       "templates": ["has-description"],
-      "keepsake": "",
+      "hp": { "value": 4, "max": 4 },
       "motto": "",
-      "hp": {
-        "max": 4,
-        "value": 4
-      }
+      "keepsake": ""
     }
   }
 }
