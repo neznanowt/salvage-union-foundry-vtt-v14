@@ -8,7 +8,7 @@
 
   #context-menu {
     font-size: 1rem;
-    font-family: 'Roboto Bold';
+    .font-bold();
   }
 
   label {
@@ -19,8 +19,8 @@
     color: @text-color;
     background-color: @sky;
     border-radius: 5px 5px 0 0;
-    font-family: 'Roboto Bold';
     border-bottom: 1px solid @grey;
+    .font-bold();
   }
 
   .window-content {
@@ -32,6 +32,15 @@
       }
     }
   }
+}
+
+.directory .directory-item .document-name {
+  .font-regular();
+}
+
+.directory .directory-item h3,
+.directory .directory-item h4 {
+  .font-bold();
 }
 
 ol.table-results li:nth-child(even) {

@@ -1,6 +1,7 @@
 export const preloadHandlebarsTemplates = async () => {
   const templatePaths = [
     'systems/salvage-union/templates/partials/chassis-card.hbs',
+    'systems/salvage-union/templates/partials/crawler-bay-npc.hbs',
     'systems/salvage-union/templates/partials/crawler-salvage.hbs',
     'systems/salvage-union/templates/partials/description-editor.hbs',
     'systems/salvage-union/templates/partials/inventory.hbs',
@@ -44,5 +45,14 @@ export const registerSystemSettings = () => {
     hint: 'SETTINGS.crawlerUpgradeScrapRequired.hint',
     type: Number,
     default: 30,
+  })
+
+  game.settings.register('salvage-union', 'moveItemsNotCopy', {
+    config: true,
+    scope: 'world',
+    name: 'SETTINGS.moveItemsNotCopy.label',
+    hint: 'SETTINGS.moveItemsNotCopy.hint',
+    type: Boolean,
+    default: false,
   })
 }

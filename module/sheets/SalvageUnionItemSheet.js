@@ -34,19 +34,25 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   }
 
   activateListeners(html) {
-    if (CONFIG.SALVAGE.itemsWithTable.includes(this.item.type)) {
-      const dragDrop = new DragDrop({
-        dropSelector: '.rollable-table-drop-target',
-        callbacks: { drop: this._onDropTable.bind(this) },
-      })
-      dragDrop.bind(html[0])
-      html.find('.rollable-table-clear').click(this._onClearTable.bind(this))
-    }
+    if (this.isEditable) {
+      if (this.item.isOwner) {
+        if (CONFIG.SALVAGE.itemsWithTable.includes(this.item.type)) {
+          const dragDrop = new DragDrop({
+            dropSelector: '.salvage-union.sheet.item-sheet',
+            callbacks: { drop: this._onDropTable.bind(this) },
+          })
+          dragDrop.bind(html[0])
+          html
+            .find('.rollable-table-clear')
+            .click(this._onClearTable.bind(this))
+        }
 
-    if (CONFIG.SALVAGE.itemsWithTraits.includes(this.item.type)) {
-      html.find('.add-trait').click(this._onTraitCreate.bind(this))
-      html.find('.trait-name').keydown(this._onTraitCreate.bind(this))
-      html.find('.remove-trait').click(this._onTraitDelete.bind(this))
+        if (CONFIG.SALVAGE.itemsWithTraits.includes(this.item.type)) {
+          html.find('.add-trait').click(this._onTraitCreate.bind(this))
+          html.find('.trait-name').keydown(this._onTraitCreate.bind(this))
+          html.find('.remove-trait').click(this._onTraitDelete.bind(this))
+        }
+      }
     }
 
     super.activateListeners(html)
@@ -64,11 +70,31 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     } catch (err) {
       return false
     }
-    if (dropData === undefined || dropData.type !== 'RollTable') return false
+
+    let updateData = {}
+    switch (dropData?.type) {
+      case 'RollTable':
+        updateData = { table_id: dropData.uuid }
+        break
+      case 'Item':
+        const item = await fromUuid(dropData.uuid)
+        if (item.type === 'crawler-npc') {
+          updateData = {
+            npc_name: item.name,
+            npc_keepsake: item.system.keepsake,
+            npc_motto: item.system.motto,
+            npc_health: item.system.hp,
+            npc_description: item.system.description,
+          }
+        }
+        break
+      default:
+        break
+    }
 
     await this.item.update({
       system: {
-        table_id: dropData.uuid,
+        ...updateData,
       },
     })
   }
@@ -92,9 +118,8 @@ export default class SalvageUnionItemSheet extends ItemSheet {
       .value.trim()
 
     if (event.type === 'keydown') {
-      // Trigger the action on enter or comma
-      if (event.keyCode === 13 || event.keyCode === 188)
-        addTrait(this.item, newTrait)
+      // Trigger the action on enter
+      if (event.keyCode === 13) addTrait(this.item, newTrait)
     } else {
       // Fallback for other events calling this method
       addTrait(this.item, newTrait)

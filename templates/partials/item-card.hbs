@@ -64,6 +64,10 @@
   </h2>
 
   <div class="item-description">
+    {{#if item.system.combinedTraits}}
+      <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
+    {{/if}}
+
     {{#if (eq item.type "crawler-npc")}}
       <p>
         <strong>{{localize "salvage-union.sheets.actor.pilot.health"}}:</strong>
@@ -90,18 +94,15 @@
       </p>
     {{/if}}
 
-    {{#if item.system.combinedTraits}}
-      <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
-    {{/if}}
     {{#unless hideDescription}}
-      {{{addInlineCosts (enrichHTML item.system.description)}}}
+      {{{enrichHTML (addInlineCosts item.system.description)}}}
     {{/unless}}
     {{#if item.system.table_id}}
       {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults hideDescription=hideDescription}}
     {{/if}}
 
-    {{#if (and item.system.salvage inChat)}}
-      <p><strong>{{item.system.salvage}}</strong></p>
+    {{#if (eq item.type "crawler-bay")}}
+      {{> "systems/salvage-union/templates/partials/crawler-bay-npc.hbs" item.system id=item.id inChat=inChat}}
     {{/if}}
   </div>
 </section>

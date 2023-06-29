@@ -9,7 +9,12 @@
     <img src="{{item.img}}" data-edit="img" title="{{item.name}}" height="64" width="64" />
   </header>
 
-  <section class="body">
+  <section class="body column">
+    {{#if (eq item.type "crawler-npc")}}
+      <h2><span class="all-caps danger">{{localize "salvage-union.notifications.deprecation.header"}}</span></h2>
+      <p>{{localize "salvage-union.notifications.deprecation.crawler-npc"}}</p>
+      <hr />
+    {{/if}}
     <table class="values">
       {{#if hasTechLevel}}
         <tr>
@@ -119,13 +124,13 @@
     </table>
 
     {{#if hasTraits}}
-      {{> "systems/salvage-union/templates/partials/traits.hbs"}}
+      {{> "systems/salvage-union/templates/partials/traits.hbs" traits=item.system.traits}}
     {{/if}}
 
     {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
 
     {{#if hasTable }}
-      {{> "systems/salvage-union/templates/partials/item-rolltable.hbs" results=system.tableResults}}
+      {{> "systems/salvage-union/templates/partials/item-rolltable.hbs" id=system.table_id results=system.tableResults}}
     {{/if}}
   </section>
 </form>

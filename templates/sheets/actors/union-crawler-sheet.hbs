@@ -79,8 +79,10 @@
             <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.bays"}}</span></h2>
             {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.bays}}
 
-            <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.npcs"}}</span></h2>
-            {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.npcs}}
+            {{#if (any system.npcs)}}
+              <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.npcs"}}</span></h2>
+              {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.npcs}}
+            {{/if}}
           </div>
 
           <div class="tab" data-group="primary" data-tab="inventory">
@@ -92,11 +94,15 @@
                   class="fas fa-plus"></i></a>
             </h3>
 
-            <section class="item-list">
-              {{#each system.inventory.items as |salvage|}}
-                {{> "systems/salvage-union/templates/partials/crawler-salvage.hbs" salvage}}
-              {{/each}}
-            </section>
+            {{#if (any system.inventory.items)}}
+              <section class="item-list">
+                {{#each system.inventory.items as |salvage|}}
+                  {{> "systems/salvage-union/templates/partials/crawler-salvage.hbs" salvage}}
+                {{/each}}
+              </section>
+            {{else}}
+              <p><em>{{localize "salvage-union.sheets.no-items-of-type"}}</em></p>
+            {{/if}}
           </div>
         </section>
       </section>

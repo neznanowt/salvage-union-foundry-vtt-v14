@@ -3,6 +3,7 @@ import SalvageUnionActor from './module/SalvageUnionActor.js'
 import SalvageUnionItem from './module/SalvageUnionItem.js'
 import SalvageUnionItemSheet from './module/sheets/SalvageUnionItemSheet.js'
 import SalvageUnionChassisItemSheet from './module/sheets/SalvageUnionChassisItemSheet.js'
+import SalvageUnionCrawlerBayItemSheet from './module/sheets/SalvageUnionCrawlerBayItemSheet.js'
 import SalvageUnionActorSheet from './module/sheets/SalvageUnionActorSheet.js'
 import SalvageUnionNPCActorSheet from './module/sheets/SalvageUnionNPCActorSheet.js'
 import SalvageUnionJournalSheet from './module/sheets/SalvageUnionJournalSheet.js'
@@ -36,6 +37,10 @@ Hooks.once('init', function () {
   Items.registerSheet('salvage-union', SalvageUnionChassisItemSheet, {
     makeDefault: true,
     types: ['chassis'],
+  })
+  Items.registerSheet('salvage-union', SalvageUnionCrawlerBayItemSheet, {
+    makeDefault: true,
+    types: ['crawler-bay'],
   })
   Items.unregisterSheet('core', ItemSheet)
 

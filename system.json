@@ -5,20 +5,20 @@
   "description": "Unofficial system for Salvage Union",
   "authors": [
     {
-      "name": "aniki21",
+      "name": "demondownload",
       "url": "https://dice.camp/@aniki21",
       "discord": "demondownload#5359",
       "ko-fi": "demondownload"
     }
   ],
-  "version": "0.2.7",
+  "version": "1.0.0",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v0.2.7/downloads/salvage-union-v0.2.7.zip",
-  "minimumCoreVersion": "10",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v1.0.0/downloads/salvage-union-v1.0.0.zip",
+  "minimumCoreVersion": "11",
   "compatibleCoreVersion": "11",
   "compatibility": {
-    "minimum": "10",
+    "minimum": "11",
     "verified": "11"
   },
   "media": [

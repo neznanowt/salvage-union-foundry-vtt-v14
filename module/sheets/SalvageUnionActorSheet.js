@@ -23,43 +23,57 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
   /**
    * Run validation on an Item before adding it to an Actor's sheet.
-   * @param {Object} itemData Data of the dropped item
+   * @param {Event} event The drop event - used for calling super
+   * @param {Object} data Data about the dropped item
    * @returns
    */
-  async _onDropItemCreate(itemData) {
-    const items = Array.isArray(itemData) ? itemData : [itemData]
-
-    for (const item of items) {
+  async _onDropItem(event, data) {
+    if (data.type === 'Item') {
+      const item = await fromUuid(data.uuid)
       const itemType = game.i18n.localize(
         `salvage-union.sheets.type.${item.type}`,
       )
-      if (CONFIG.SALVAGE.permittedItems[this.actor.type].includes(item.type)) {
-        if (['chassis'].includes(item.type)) {
-          const count = this.actor.items.filter(
-            (i) => i.type === item.type,
-          ).length
-          if (count > 0) {
-            const message = game.i18n.format(
-              'salvage-union.notifications.drop-item-max',
-              { type: itemType },
-            )
-            ui.notifications.error(message)
-            return null
-          }
+      const actorType = game.i18n.localize(
+        `salvage-union.sheets.type.${this.actor.type}`,
+      )
+
+      const permitted = CONFIG.SALVAGE.permittedItems[this.actor.type].includes(
+        item.type,
+      )
+      if (permitted) {
+        if (item.type === 'chassis' && this.actor.system.chassis) {
+          ui.notifications.error(
+            game.i18n.format('salvage-union.notifications.drop-item-max', {
+              type: itemType,
+            }),
+          )
+          return
         }
-        return await super._onDropItemCreate(itemData)
+        await super._onDropItem(event, data)
+
+        const moveNotCopy = game.settings.get(
+          'salvage-union',
+          'moveItemsNotCopy',
+        )
+        if (
+          item.parent &&
+          moveNotCopy &&
+          item.parent.uuid !== this.actor.uuid
+        ) {
+          item.parent.deleteEmbeddedDocuments('Item', [item.id])
+        }
+        return
       } else {
-        const actorType = game.i18n.localize(
-          `salvage-union.sheets.type.${this.actor.type}`,
+        ui.notifications.error(
+          game.i18n.format('salvage-union.notifications.drop-item-rejected', {
+            item: itemType,
+            actor: actorType,
+          }),
         )
-        const message = game.i18n.format(
-          'salvage-union.notifications.drop-item-rejected',
-          { item: itemType, actor: actorType },
-        )
-        ui.notifications.error(message)
-        return null
+        return
       }
     }
+    super._onDropItem(event, data)
   }
 
   /**
@@ -220,18 +234,22 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const item = this.actor.items.get(event.currentTarget.dataset.itemId)
     if (!item) return
 
-    const value = item.system.hp.value + change
-    const max = item.system.hp.max
+    const value = item.system.npc_health.value + change
+    const max = item.system.npc_health.max
 
     item.update({
       system: {
-        hp: {
+        npc_health: {
           value: clamp(value, max),
         },
       },
     })
   }
 
+  /**
+   * Remove an Item from the Actor
+   * @param {Event} event The triggering event
+   */
   _deleteItem(event) {
     event.preventDefault()
     const dataset = event.currentTarget.dataset
@@ -249,9 +267,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       .value.trim()
 
     if (event.type === 'keydown') {
-      // Trigger the action on enter or comma
-      if (event.keyCode === 13 || event.keyCode === 188)
-        addTrait(this.actor, newTrait)
+      // Trigger the action on enter
+      if (event.keyCode === 13) addTrait(this.actor, newTrait)
     } else {
       // Fallback for other events calling this method
       addTrait(this.actor, newTrait)

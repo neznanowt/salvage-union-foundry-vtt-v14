@@ -6,7 +6,8 @@
       "edit": "Edit",
       "none": "None",
       "salvage": "Salvage",
-      "documentation": "System Documentation"
+      "documentation": "System Documentation",
+      "add": "Add"
     },
     "sheets": {
       "name": "Name",
@@ -16,6 +17,7 @@
       "add-salvage": "Add Salvage",
       "new-salvage": "Scrap",
       "new-salvage-description": "Something you picked up.",
+      "table-loading": "Loading RollTable // Close and reopen sheet to view",
       "type": {
         "pilot": "Pilot",
         "mech": "Mech",
@@ -53,7 +55,7 @@
         },
         "traits": {
           "label": "Traits",
-          "add": "Add Trait",
+          "add": "Add Trait (comma-separated)",
           "remove": "Remove Trait"
         },
         "action": {
@@ -85,6 +87,9 @@
           "sp-max": "Structure Pts.",
           "heat-max": "Heat Cap",
           "cargo-cap": "Cargo Cap."
+        },
+        "crawler-bay": {
+          "npc-description": "Description/Ability"
         },
         "crawler-npc": {
           "hp-minus": "Decrease current HP",
@@ -153,7 +158,11 @@
     },
     "notifications": {
       "drop-item-rejected": "{item} items are not permitted on {actor} Actors",
-      "drop-item-max": "Only one {type} item is permitted on this Actor"
+      "drop-item-max": "Only one {type} item is permitted on this Actor",
+      "deprecation": {
+        "header": "Deprecation warning",
+        "crawler-npc": "This Item Type will be removed in a future update. Crawler NPC details can now be included directly on Crawler Bay Items."
+      }
     },
     "chat": {
       "send-to-chat": "Send to Chat",
@@ -187,6 +196,10 @@
     "crawlerUpgradeScrapRequired": {
       "label": "Crawler Upgrade Scrap",
       "hint": "How many pieces of Tech Level-equivalent Scrap are required to upgrade a Crawler."
+    },
+    "moveItemsNotCopy": {
+      "label": "Move Items between Sheets",
+      "hint": "Experimental. Removes an item from the original Sheet when dragged onto on a new one."
     },
     "None": "There are no settings for Salvage Union (Unofficial)"
   }
