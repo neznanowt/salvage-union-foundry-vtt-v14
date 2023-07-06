@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.2
+
+- Fix Compendium Journal links
+
+## v1.0.1
+
+- Fix pack inclusion in CI build
+
 ## v1.0.0
 
 - Combine Crawler Bay and Crawler NPC Items
