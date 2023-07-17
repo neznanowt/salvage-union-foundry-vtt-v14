@@ -2,7 +2,7 @@
 
 # Salvage Union
 
-A [FoundryVTT](https://www.foundryvtt.com) System for running [Salvage Union](https://salvage-union.backerkit.com/hosted_preorders) by [Leyline Press](https://leyline.press/).
+A [FoundryVTT](https://foundryvtt.com) System for running [Salvage Union](https://salvage-union.backerkit.com/hosted_preorders) by [Leyline Press](https://leyline.press/).
 
 ![Screenshot of the Pilot and Mech actor sheets in Foundry](https://i.imgur.com/A8KHUzo.png)
 
