@@ -1,9 +1,11 @@
 import * as Helpers from './helpers.js'
 
 export default class SalvageUnionActor extends Actor {
-  _preCreate(data, _options, _userId) {
-    const img = CONFIG.SALVAGE.defaultTokens[data.type]
-    this.updateSource({ img: img })
+  static getDefaultArtwork(data) {
+    return {
+      img: CONFIG.SALVAGE.defaultTokens[data.type],
+      texture: { src: CONFIG.SALVAGE.defaultTokens[data.type] },
+    }
   }
 
   prepareData() {

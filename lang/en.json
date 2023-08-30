@@ -99,6 +99,7 @@
       "actor": {
         "inventory": "Inventory",
         "appearance": "Appearance",
+        "roll-field": "Roll {field}",
         "mech": {
           "spec": "Spec",
           "structure": "Structure Pts.",
@@ -135,7 +136,6 @@
           "equipment": "Equipment",
           "abilities": "Abilities",
           "ap-cost": "{cost}AP",
-          "roll-stress": "Roll Stress",
           "inventory-slots": "Inventory Slots",
           "skill-points": "Training Pts."
         },

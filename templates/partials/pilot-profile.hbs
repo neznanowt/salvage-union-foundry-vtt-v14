@@ -11,9 +11,12 @@
         {{localize "salvage-union.sheets.actor.pilot.background"}}
         <small>
           {{#if system.background}}
-            <a class="sendFieldToChat" data-field-name="background"><i class="fas fa-comments"></i></a>
+            <a class="sendFieldToChat" data-field-name="background"
+              data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
           {{else}}
-            <a class="rollProfile" data-field="background"><i class="fas fa-dice-d20"></i></a>
+            <a class="rollProfile" data-field="background"
+              data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.background" )}}"><i
+                class="fas fa-dice-d20"></i></a>
           {{/if}}
         </small>
       </label>
@@ -28,9 +31,12 @@
         {{localize "salvage-union.sheets.actor.pilot.motto"}}
         <small>
           {{#if system.motto}}
-            <a class="sendFieldToChat" data-field-name="motto"><i class="fas fa-comments"></i></a>
+            <a class="sendFieldToChat" data-field-name="motto"
+              data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
           {{else}}
-            <a class="rollProfile" data-field="motto"><i class="fas fa-dice-d20"></i></a>
+            <a class="rollProfile" data-field="motto"
+              data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.motto" )}}"><i
+                class="fas fa-dice-d20"></i></a>
           {{/if}}
         </small>
       </label>
@@ -46,9 +52,12 @@
         {{localize "salvage-union.sheets.actor.pilot.keepsake"}}
         <small>
           {{#if system.keepsake}}
-            <a class="sendFieldToChat" data-field-name="keepsake"><i class="fas fa-comments"></i></a>
+            <a class="sendFieldToChat" data-field-name="keepsake"
+              data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
           {{else}}
-            <a class="rollProfile" data-field="keepsake"><i class="fas fa-dice-d20"></i></a>
+            <a class="rollProfile" data-field="keepsake"
+              data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.keepsake" )}}"><i
+                class="fas fa-dice-d20"></i></a>
           {{/if}}
         </small>
       </label>

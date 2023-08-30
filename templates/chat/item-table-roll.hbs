@@ -2,13 +2,13 @@
   <section class="item {{type}} {{statusClass system.status}}">
     <h2 class="title {{titleClass}}">
       {{#if (gt system.ap 0)}}
-        <span class="item-cost" title="{{localize "salvage-union.sheets.items.ap"}}">
+        <span class="item-cost" data-tooltip="{{localize "salvage-union.sheets.items.ap"}}">
           {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=system.ap}}
         </span>
       {{/if}}
 
       {{#if (gt system.ep 0)}}
-        <span class="item-cost" title="{{localize "salvage-union.sheets.items.ep"}}">
+        <span class="item-cost" data-tooltip="{{localize "salvage-union.sheets.items.ep"}}">
           {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=system.ep}}
         </span>
       {{/if}}

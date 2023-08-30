@@ -363,12 +363,45 @@
     margin: 0 0 0.5rem;
   }
 
+  .center {
+    text-align: center;
+  }
+
   .inverted {
     .inverted();
   }
 
   .item-cost {
     .item-cost();
+  }
+
+  ul.table-results {
+    list-style: none;
+    padding: 0;
+  }
+
+  .all-caps {
+    text-transform: uppercase;
+  }
+
+  table.table-results {
+    border: none;
+    background: transparent;
+
+    tr td {
+      padding: 5px 0;
+    }
+
+    tr:nth-child(odd) {
+      background: @peach;
+    }
+
+    tr td:first-child {
+      min-width: 80px;
+      text-align: center;
+      .font-bold();
+      font-size: 1.3rem;
+    }
   }
 }
 

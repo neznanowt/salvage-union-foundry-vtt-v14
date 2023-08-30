@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.3
+
+- TextEditor enricher for better display of inline RollTables within Journals.
+- Updates Journals to use new enricher.
+- Fix chat message context menu
+- Update default image assignment for Actors and Items
+
 ## v1.0.2
 
 - Fix Compendium Journal links
