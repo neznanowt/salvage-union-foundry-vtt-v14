@@ -1,7 +1,8 @@
 export default class SalvageUnionItem extends Item {
-  _preCreate(data, _options, _userId) {
-    const img = CONFIG.SALVAGE.defaultTokens[data.type]
-    this.updateSource({ img: img })
+  static getDefaultArtwork(data) {
+    return {
+      img: CONFIG.SALVAGE.defaultTokens[data.type],
+    }
   }
 
   chatTemplate = 'systems/salvage-union/templates/chat/item.hbs'

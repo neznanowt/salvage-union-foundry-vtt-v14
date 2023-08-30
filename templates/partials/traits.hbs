@@ -8,7 +8,7 @@
         <input type="text" class="trait-name" placeholder="{{localize "salvage-union.sheets.items.traits.add"}}" />
       </div>
       <div class="cell cell-0">
-        <a class="add-trait" title="{{localize "salvage-union.common.add"}}">
+        <a class="add-trait" data-tooltip="{{localize "salvage-union.common.add"}}">
           <i class="fas fa-plus"></i>
         </a>
       </div>
@@ -17,7 +17,7 @@
   <p>
     {{#each traits as |trait|}}
       <a class="trait{{#if ../editable}} remove-trait" data-trait="{{trait}}"
-        title="{{localize "salvage-union.sheets.items.traits.remove"}}{{/if}}">{{trait}}</a>
+        data-tooltip="{{localize "salvage-union.sheets.items.traits.remove"}}{{/if}}">{{trait}}</a>
     {{/each}}
   </p>
 </section>

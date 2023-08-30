@@ -25,6 +25,24 @@ export const RollItemTable = async (item) => {
   }
 }
 
+export const rollTable = async (tableId) => {
+  const table = await fromUuid(tableId)
+  if (table) {
+    const result = await table.draw({ displayChat: false })
+    const messageTemplate =
+      'systems/salvage-union/templates/chat/item-table-roll.hbs'
+    const templateContext = {
+      name: table.name,
+      system: { description: table.description },
+      result: result.results[0],
+      roll: result.roll,
+    }
+    const content = await renderTemplate(messageTemplate, templateContext)
+    const chatData = await buildRollChatData(result.roll, content)
+    ChatMessage.create(chatData)
+  }
+}
+
 /**
  * Roll a d20 against an Actor's stress or heat value
  * @param {Integer} value The target number to roll under

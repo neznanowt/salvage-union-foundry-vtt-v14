@@ -3,13 +3,14 @@
   <p>
     <strong>{{localize "salvage-union.sheets.actor.pilot.health"}}:</strong>
     {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{id}}" data-change="-1"
-        title="{{localize "salvage-union.sheets.items.crawler-npc.hp-minus"}}"><i
+        data-tooltip="{{localize "salvage-union.sheets.items.crawler-npc.hp-minus"}}"><i
           class="fas fa-minus"></i></a>{{/unless}}
     <span class="{{#if (lte npc_health.value 0)}}danger{{/if}}">
       {{npc_health.value}} / {{npc_health.max}}
     </span>
     {{#unless inChat}}<a class="crawler-npc-hp" data-item-id="{{id}}" data-change="1"
-        title="{{localize "salvage-union.sheets.items.crawler-npc.hp-plus"}}"><i class="fas fa-plus"></i></a>{{/unless}}
+        data-tooltip="{{localize "salvage-union.sheets.items.crawler-npc.hp-plus"}}"><i
+          class="fas fa-plus"></i></a>{{/unless}}
   </p>
 {{/if}}
 {{#if (or npc_keepsake npc_motto)}}

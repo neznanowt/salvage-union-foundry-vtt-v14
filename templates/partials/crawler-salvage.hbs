@@ -3,14 +3,14 @@
     <span class="condensed">
       {{name}}
     </span>
-    <small class="tech-tier" title="{{localize (trPath "salvage-union.salvage" techLevel)}}">
+    <small class="tech-tier" data-tooltip="{{localize (trPath "salvage-union.salvage" techLevel)}}">
       {{techLevel}}
     </small>
-    <small class="salvage-value" title="{{localize "salvage-union.sheets.items.salvage-value"}}">
+    <small class="salvage-value" data-tooltip="{{localize "salvage-union.sheets.items.salvage-value"}}">
       {{salvageValue}}
     </small>
     <small>
-      <a class="sendToChat" data-item-id="{{id}}" title="{{localize "salvage-union.chat.send-to-chat"}}">
+      <a class="sendToChat" data-item-id="{{id}}" data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}">
         <i class="fas fa-comments"></i>
       </a>
     </small>

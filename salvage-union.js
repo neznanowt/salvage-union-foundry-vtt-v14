@@ -10,9 +10,11 @@ import SalvageUnionJournalSheet from './module/sheets/SalvageUnionJournalSheet.j
 import {
   preloadHandlebarsTemplates,
   registerSystemSettings,
+  setupEnrichers,
 } from './module/preload.js'
 import * as Migrations from './module/migrate.js'
 import * as Chat from './module/chat.js'
+import { rollTable } from './module/dice.js'
 
 Hooks.once('init', function () {
   console.log(
@@ -20,6 +22,7 @@ Hooks.once('init', function () {
   )
   // Register system settings
   registerSystemSettings()
+  setupEnrichers()
 
   CONFIG.SALVAGE = SALVAGE
   CONFIG.Item.documentClass = SalvageUnionItem
@@ -114,6 +117,9 @@ Hooks.once('init', function () {
       level: techLevel,
     }),
   )
+  Handlebars.registerHelper('rollField', (value) =>
+    game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
+  )
 
   // TinyMCE styling
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css'
@@ -164,6 +170,15 @@ Hooks.on('renderSettings', (_app, html) => {
 })
 
 Hooks.on('renderChatMessage', Chat.onRenderChatMessage.bind(this))
+
+Hooks.on('renderJournalPageSheet', (_obj, html) => {
+  html.on('click', '.table-roll', (event) => {
+    const data = event.currentTarget.dataset
+    const tableId = data.tableId
+
+    rollTable(tableId)
+  })
+})
 
 Hooks.once('diceSoNiceReady', (dice3d) => {
   const commonDice = {

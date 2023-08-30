@@ -64,3 +64,103 @@ export const removeTrait = (document, trait) => {
     },
   })
 }
+
+export const enrichInlineItem = async (match, _opt) => {
+  const uuid = match[1]
+  const item = await fromUuid(uuid)
+  const itemName = match[2] ?? item.name
+
+  if (item) {
+    const container = document.createElement('span')
+    let html = `@UUID[${uuid}]{${itemName}}`
+    if (item.system.combinedTraits.length > 0) {
+      const traits = item.system.combinedTraits.join(' // ')
+      html += ` &ndash; <em>${traits}</em>`
+    }
+    container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+    return container
+  } else {
+    const a = document.createElement('a')
+    a.dataset.tableId = uuid
+    if (match[2]) a.dataset.itemName = match[2]
+    a.classList.add('content-link')
+    a.classList.add('broken')
+    a.innerHTML = `<i class="fas fa-unlink"></i> ${itemName}`
+    return a
+  }
+}
+
+/**
+ * Enrich a DisplayTable link to show the contents
+ * @param {string} match The matching UUID and display name
+ * @param {Object} _opt Addiitonal options (unused)
+ * @returns The enriched table data
+ */
+export const enrichDisplayTable = async (match, _opt) => {
+  const uuid = match[1]
+  const table = await fromUuid(uuid)
+  const tableName = match[2] ?? table.name
+
+  const a = document.createElement('div')
+  if (table) {
+    a.classList.add('display-table')
+    let html = displayTable(table, tableName)
+    a.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  } else {
+    a.dataset.tableId = uuid
+    if (match[2]) a.dataset.tableName = match[2]
+    a.classList.add('content-link')
+    a.classList.add('broken')
+    a.innerHTML = `<i class="fas fa-unlink"></i> ${tableName}`
+  }
+  return a
+}
+
+const displayTable = (table, tableName) => {
+  if (!table) return ''
+
+  const results = table.results.contents.sort((a, b) =>
+    a.range[0] < b.range[1] ? 1 : -1,
+  )
+
+  let html = `
+    <h3>${tableName}</h3>
+    <p class="center">
+      ${tableRollButton(table)}
+    </p>
+    <table class="table-results">
+  `
+
+  results.forEach((result) => {
+    html += `
+      <tr>
+        <td>
+          <strong>${displayRange(result.range)}</strong>
+        </td>
+        <td>
+          ${result.text}
+        </td>
+      </tr>
+    `
+  })
+
+  html += `
+    </table>
+  `
+  return html
+}
+
+const displayRange = (range) => {
+  if (range[0] === range[1]) return range[0]
+  return '' + range[0] + '-' + range[1]
+}
+
+const tableRollButton = (table) => {
+  return `
+    <a class="inverted table-roll" data-table-id="${table.uuid}">
+      <strong class="all-caps">${game.i18n.localize(
+        'salvage-union.common.roll',
+      )}</strong>
+    </a>
+  `
+}

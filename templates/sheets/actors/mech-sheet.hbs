@@ -30,7 +30,8 @@
           <td>
             <label>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</label>
             <a class="capacityRoll pull-right" data-value="{{system.heat.value}}" data-type="heat"
-              title="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i class="fas fa-dice-d20"></i></a>
+              data-tooltip="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i
+                class="fas fa-dice-d20"></i></a>
           </td>
           <td><input type="number" name="system.heat.value" value="{{system.heat.value}}" min="0"
               max="{{system.heat.max}}" /></td>
@@ -70,7 +71,9 @@
               {{localize "salvage-union.sheets.actor.mech.quirk"}}
               <small>
                 {{#unless system.quirk}}
-                  <a class="rollProfile" data-field="quirk"><i class="fas fa-dice-d20"></i></a>
+                  <a class="rollProfile" data-field="quirk"
+                    data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.mech.quirk" )}}"><i
+                      class="fas fa-dice-d20"></i></a>
                 {{/unless}}
               </small>
             </label>
@@ -83,7 +86,9 @@
               {{localize "salvage-union.sheets.actor.appearance"}}
               <small>
                 {{#unless system.appearance}}
-                  <a class="rollProfile" data-field="appearance"><i class="fas fa-dice-d20"></i></a>
+                  <a class="rollProfile" data-field="appearance"
+                    data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.appearance" )}}"><i
+                      class="fas fa-dice-d20"></i></a>
                 {{/unless}}
               </small>
             </label>
@@ -118,7 +123,7 @@
             <span class="inverted">
               {{localize "salvage-union.sheets.actor.mech.cargo"}}
             </span>
-            <a class="add-salvage inverted" title="{{localize "salvage-union.sheets.add-salvage"}}"><i
+            <a class="add-salvage inverted" data-tooltip="{{localize "salvage-union.sheets.add-salvage"}}"><i
                 class="fas fa-plus"></i></a>
           </h3>
           {{> "systems/salvage-union/templates/partials/inventory.hbs" system.inventory}}

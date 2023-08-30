@@ -1,3 +1,5 @@
+import { enrichDisplayTable, enrichInlineItem } from './helpers.js'
+
 export const preloadHandlebarsTemplates = async () => {
   const templatePaths = [
     'systems/salvage-union/templates/partials/chassis-card.hbs',
@@ -55,4 +57,19 @@ export const registerSystemSettings = () => {
     type: Boolean,
     default: false,
   })
+}
+
+export const setupEnrichers = () => {
+  CONFIG.TextEditor.enrichers = CONFIG.TextEditor.enrichers.concat([
+    {
+      // RollTable
+      pattern: /@DisplayTable\[(.+?)\](?:{(.+?)})?/gm,
+      enricher: async (match) => await enrichDisplayTable(match),
+    },
+    {
+      // Item
+      pattern: /@InlineItem\[(.+?)\](?:{(.+?)})?/gm,
+      enricher: async (match) => await enrichInlineItem(match),
+    },
+  ])
 }
