@@ -170,7 +170,7 @@
       "roll-result-target": "Target: {target} // Result: {roll}",
       "heat-roll": "Heat Check",
       "heat-pass": "<p>Pass!</p>",
-      "heat-fail": "<p>Your Reactor has overloaded! Roll on the <strong>Reactor Overload Table</strong> to see what happens to your Mech.</p>"
+      "heat-fail": "<p>Your Reactor has overloaded! Roll on the @UUID[{macro}] to see what happens to your Mech.</p>"
     },
     "salvage": {
       "tech-level": "Tech Level",
