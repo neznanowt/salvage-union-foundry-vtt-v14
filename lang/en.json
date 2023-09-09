@@ -186,6 +186,15 @@
       "damaged": "Damaged",
       "destroyed": "Destroyed",
       "toggle-status": "Toggle Damage"
+    },
+    "effect": {
+      "statusVulnerable": "Vulnerable",
+      "statusOverHeat": "Overheat",
+      "statusBurn": "Burning",
+      "statusFly": "Flying",
+      "statusHover": "Hovering",
+      "statusImmobile": "Immobile",
+      "statusPinned": "Pinned"
     }
   },
   "SETTINGS": {
