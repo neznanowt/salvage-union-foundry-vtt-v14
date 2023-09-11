@@ -1,8 +1,8 @@
-2023/08/30-21:00:41.948870 7fb5cefd0700 Recovering log #128
-2023/08/30-21:00:42.073020 7fb5cefd0700 Delete type=0 #128
-2023/08/30-21:00:42.073315 7fb5cefd0700 Delete type=3 #126
-2023/08/30-21:15:04.504202 7fb5cce70700 Level-0 table #133: started
-2023/08/30-21:15:04.504428 7fb5cce70700 Level-0 table #133: 0 bytes OK
-2023/08/30-21:15:04.535213 7fb5cce70700 Delete type=0 #131
-2023/08/30-21:15:04.535595 7fb5cce70700 Manual compaction at level-0 from '!actors!2BTHYsyhRqlVZJM2' @ 72057594037927935 : 1 .. '!folders!rZZZF60BCcrdtSFM' @ 0 : 0; will stop at (end)
-2023/08/30-21:15:04.535663 7fb5cce70700 Manual compaction at level-1 from '!actors!2BTHYsyhRqlVZJM2' @ 72057594037927935 : 1 .. '!folders!rZZZF60BCcrdtSFM' @ 0 : 0; will stop at (end)
+2023/09/11-21:46:32.440867 7f3d3aed0700 Recovering log #153
+2023/09/11-21:46:32.543795 7f3d3aed0700 Delete type=0 #153
+2023/09/11-21:46:32.544580 7f3d3aed0700 Delete type=3 #130
+2023/09/11-22:36:37.181631 7f3d39300700 Level-0 table #156: started
+2023/09/11-22:36:37.181875 7f3d39300700 Level-0 table #156: 0 bytes OK
+2023/09/11-22:36:37.201979 7f3d39300700 Delete type=0 #154
+2023/09/11-22:36:37.202396 7f3d39300700 Manual compaction at level-0 from '!actors!2BTHYsyhRqlVZJM2' @ 72057594037927935 : 1 .. '!folders!rZZZF60BCcrdtSFM' @ 0 : 0; will stop at (end)
+2023/09/11-22:36:37.286842 7f3d39300700 Manual compaction at level-1 from '!actors!2BTHYsyhRqlVZJM2' @ 72057594037927935 : 1 .. '!folders!rZZZF60BCcrdtSFM' @ 0 : 0; will stop at (end)
