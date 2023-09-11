@@ -194,7 +194,8 @@
       "statusFly": "Flying",
       "statusHover": "Hovering",
       "statusImmobile": "Immobile",
-      "statusPinned": "Pinned"
+      "statusPinned": "Pinned",
+      "statusDestroyed": "Destroyed"
     }
   },
   "SETTINGS": {
@@ -209,6 +210,10 @@
     "moveItemsNotCopy": {
       "label": "Move Items between Sheets",
       "hint": "Experimental. Removes an item from the original Sheet when dragged onto on a new one."
+    },
+    "customStatuses": {
+      "label": "Use Custom Token Status Effects",
+      "hint": "Replace the default Token Status Effects with Salvage Union-specific effects. Requires reload."
     },
     "None": "There are no settings for Salvage Union (Unofficial)"
   }
