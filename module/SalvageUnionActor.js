@@ -100,16 +100,16 @@ export default class SalvageUnionActor extends Actor {
     // Abilities
     this.system.abilities = Helpers.filterItems(this.items, 'ability')
     this.system.abilities.forEach((item) => {
-      if (item.system.inventorySlot) {
-        this._addToInventory(item, 1, false)
+      if (item.system.inventorySlots > 0) {
+        this._addToInventory(item, item.system.inventorySlots, false)
       }
     })
 
     // Equipment
     this.system.equipment = Helpers.filterItems(this.items, 'equipment')
     this.system.equipment.forEach((item) => {
-      if (item.system.inventorySlot) {
-        this._addToInventory(item, 1, false)
+      if (item.system.inventorySlots > 0) {
+        this._addToInventory(item, item.system.inventorySlots, false)
       }
     })
 

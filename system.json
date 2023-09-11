@@ -9,12 +9,16 @@
       "url": "https://dice.camp/@aniki21",
       "discord": "demondownload#5359",
       "ko-fi": "demondownload"
+    },
+    {
+      "name": "Stexinator",
+      "url": "https://gitlab.com/Stexinator"
     }
   ],
-  "version": "1.0.3",
+  "version": "1.0.4",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v1.0.3/downloads/salvage-union-v1.0.3.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v1.0.4/downloads/salvage-union-v1.0.4.zip",
 
   "compatibility": {
     "minimum": "11.307",

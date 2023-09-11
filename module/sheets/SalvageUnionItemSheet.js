@@ -24,6 +24,8 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     context.hasTraits = CONFIG.SALVAGE.itemsWithTraits.includes(itemType)
     context.traits = this.item.system.traits
 
+    context.inventorySlots = this.item.system.inventorySlots
+
     context.hasTable = CONFIG.SALVAGE.itemsWithTable.includes(itemType)
 
     context.permittedOwners = Object.keys(CONFIG.SALVAGE.permittedItems).filter(

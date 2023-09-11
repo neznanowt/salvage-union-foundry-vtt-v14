@@ -44,7 +44,7 @@
         "slots": "Slot Size",
         "ep": "Energy Point Cost",
         "ap": "Ability Point Cost",
-        "inventory": "Uses inventory slot?",
+        "inventory": "Inventory slots used",
         "cargo-slots": "Cargo Slots",
         "salvage-value": "Salvage Value",
         "level": {
