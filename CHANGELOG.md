@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.4
+
+- Set inventory slot size manually for most Items
+- Custom Token Effect Statuses
+- Compendium fixes
+
 ## v1.0.3
 
 - TextEditor enricher for better display of inline RollTables within Journals.
