@@ -85,7 +85,7 @@
           "ability": "Chassis Ability",
           "ep-max": "Energy Pts.",
           "sp-max": "Structure Pts.",
-          "heat-max": "Heat Cap",
+          "heat-max": "Heat Cap.",
           "cargo-cap": "Cargo Cap."
         },
         "crawler-bay": {
@@ -104,7 +104,7 @@
           "spec": "Spec",
           "structure": "Structure Pts.",
           "energy-pts": "Energy Pts.",
-          "heat-cap": "Heat Cap",
+          "heat-cap": "Heat Cap.",
           "system-slots": "System Slots",
           "module-slots": "Module Slots",
           "chassis-type": "Chassis Type",

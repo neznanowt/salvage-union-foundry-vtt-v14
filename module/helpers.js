@@ -70,12 +70,39 @@ export const enrichInlineItem = async (match, _opt) => {
   const item = await fromUuid(uuid)
   const itemName = match[2] ?? item.name
 
+  const glue = ' // '
+
   if (item) {
     const container = document.createElement('span')
     let html = `@UUID[${uuid}]{${itemName}}`
     if (item.system.combinedTraits.length > 0) {
-      const traits = item.system.combinedTraits.join(' // ')
+      const traits = item.system.combinedTraits.join(glue)
       html += ` &ndash; <em>${traits}</em>`
+    }
+
+    if (item.type === 'chassis') {
+      const system = item.system
+      const attributes = [
+        `${system.sp} ${game.i18n.localize(
+          'salvage-union.sheets.actor.mech.structure',
+        )}`,
+        `${system.ep} ${game.i18n.localize(
+          'salvage-union.sheets.actor.mech.energy-pts',
+        )}`,
+        `${system.heat} ${game.i18n.localize(
+          'salvage-union.sheets.actor.mech.heat-cap',
+        )}`,
+        `${system.systemSlots} ${game.i18n.localize(
+          'salvage-union.sheets.actor.mech.system-slots',
+        )}`,
+        `${system.moduleSlots} ${game.i18n.localize(
+          'salvage-union.sheets.actor.mech.module-slots',
+        )}`,
+        `${system.cargo} ${game.i18n.localize(
+          'salvage-union.sheets.items.chassis.cargo-cap',
+        )}`,
+      ].join(glue)
+      html += ` &ndash; <em>${attributes}</em>`
     }
     container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
     return container

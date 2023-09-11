@@ -1,8 +1,15 @@
-2023/08/30-21:00:41.885738 7fb5cfff0700 Recovering log #128
-2023/08/30-21:00:41.989064 7fb5cfff0700 Delete type=0 #128
-2023/08/30-21:00:41.989340 7fb5cfff0700 Delete type=3 #126
-2023/08/30-21:15:04.483434 7fb5cce70700 Level-0 table #133: started
-2023/08/30-21:15:04.483715 7fb5cce70700 Level-0 table #133: 0 bytes OK
-2023/08/30-21:15:04.503910 7fb5cce70700 Delete type=0 #131
-2023/08/30-21:15:04.535573 7fb5cce70700 Manual compaction at level-0 from '!folders!4ejzdDj7SI4pM3mu' @ 72057594037927935 : 1 .. '!items!zqXmP63WyLvDZidL' @ 0 : 0; will stop at (end)
-2023/08/30-21:15:04.535645 7fb5cce70700 Manual compaction at level-1 from '!folders!4ejzdDj7SI4pM3mu' @ 72057594037927935 : 1 .. '!items!zqXmP63WyLvDZidL' @ 0 : 0; will stop at (end)
+2023/09/11-21:46:32.362920 7f3d3b6e0700 Recovering log #153
+2023/09/11-21:46:32.465440 7f3d3b6e0700 Delete type=0 #153
+2023/09/11-21:46:32.465796 7f3d3b6e0700 Delete type=3 #130
+2023/09/11-22:36:37.119789 7f3d39300700 Level-0 table #156: started
+2023/09/11-22:36:37.121392 7f3d39300700 Level-0 table #156: 13475 bytes OK
+2023/09/11-22:36:37.181238 7f3d39300700 Delete type=0 #154
+2023/09/11-22:36:37.202373 7f3d39300700 Manual compaction at level-0 from '!folders!4ejzdDj7SI4pM3mu' @ 72057594037927935 : 1 .. '!items!zqXmP63WyLvDZidL' @ 0 : 0; will stop at (end)
+2023/09/11-22:36:37.202457 7f3d39300700 Manual compaction at level-1 from '!folders!4ejzdDj7SI4pM3mu' @ 72057594037927935 : 1 .. '!items!zqXmP63WyLvDZidL' @ 0 : 0; will stop at '!items!meH3bCGtPB1X7bka' @ 274 : 1
+2023/09/11-22:36:37.202614 7f3d39300700 Compacting 1@1 + 1@2 files
+2023/09/11-22:36:37.206270 7f3d39300700 Generated table #157@1: 142 keys, 71304 bytes
+2023/09/11-22:36:37.206295 7f3d39300700 Compacted 1@1 + 1@2 files => 71304 bytes
+2023/09/11-22:36:37.285612 7f3d39300700 compacted to: files[ 0 0 1 0 0 0 0 ]
+2023/09/11-22:36:37.286092 7f3d39300700 Delete type=2 #18
+2023/09/11-22:36:37.286501 7f3d39300700 Delete type=2 #156
+2023/09/11-22:36:37.389857 7f3d39300700 Manual compaction at level-1 from '!items!meH3bCGtPB1X7bka' @ 274 : 1 .. '!items!zqXmP63WyLvDZidL' @ 0 : 0; will stop at (end)
