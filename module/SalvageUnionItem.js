@@ -68,6 +68,8 @@ export default class SalvageUnionItem extends Item {
         )
       }
     }
+
+    this.system.inventorySlots ||= 0
   }
 
   /**

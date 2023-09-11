@@ -99,8 +99,8 @@
       {{#if (arrayContains permittedOwners "pilot")}}
         {{#unless (eq item.type 'salvage')}}
           <tr>
-            <td><label for="system.inventorySlot">{{localize "salvage-union.sheets.items.inventory"}}</label></td>
-            <td><input type="checkbox" name="system.inventorySlot" {{checked system.inventorySlot}} /></td>
+            <td><label for="system.inventorySlots">{{localize "salvage-union.sheets.items.inventory"}}</label></td>
+            <td><input type="number" name="system.inventorySlots" value="{{item.system.inventorySlots}}"/></td>
           </tr>
         {{/unless}}
       {{/if}}

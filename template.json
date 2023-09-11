@@ -110,7 +110,7 @@
       },
       "pilot-item": {
         "ap": 0,
-        "inventorySlot": false
+        "inventorySlots": 1
       },
       "mech-item": {
         "techLevel": 1,
@@ -124,13 +124,13 @@
     },
     "equipment": {
       "templates": ["pilot-item", "has-description", "rollable", "has-traits"],
-      "inventorySlot": true,
       "range": "",
       "action": "",
       "damage": ""
     },
     "ability": {
       "templates": ["pilot-item", "has-description", "rollable", "has-traits"],
+      "inventorySlots": 0,
       "level": "core",
       "range": "",
       "action": ""
@@ -160,7 +160,6 @@
     },
     "salvage": {
       "templates": ["has-description"],
-      "inventorySlot": true,
       "salvageValue": 1,
       "techLevel": "T1"
     },
