@@ -140,11 +140,44 @@ SALVAGE.permittedItems = {
 }
 
 SALVAGE.statusEffects = [
-  {id: 'vulnerable', label: 'salvage-union.effect.statusVulnerable', icon: "systems/salvage-union/images/statusEffects/cracked-shield.svg"},
-  {id: 'overheat', label: 'salvage-union.effect.statusOverHeat', icon: "systems/salvage-union/images/statusEffects/heat-haze.svg"},
-  {id: 'burn', label: 'salvage-union.effect.statusBurn', icon: "icons/svg/fire.svg"},
-  {id: 'fly', label: 'salvage-union.effect.statusFly', icon: "icons/svg/wing.svg"},
-  {id: 'hover', label: 'salvage-union.effect.statusHover', icon: "icons/svg/upgrade.svg"},
-  {id: 'immobile', label: 'salvage-union.effect.statusImmobile', icon: "systems/salvage-union/images/statusEffects/cement-shoes.svg"},
-  {id: 'pinned', label: 'salvage-union.effect.statusPinned', icon: "systems/salvage-union/images/statusEffects/missile-swarm.svg"},
+  {
+    id: 'vulnerable',
+    label: 'salvage-union.effect.statusVulnerable',
+    icon: 'systems/salvage-union/images/statusEffects/cracked-shield.webp',
+  },
+  {
+    id: 'overheat',
+    label: 'salvage-union.effect.statusOverHeat',
+    icon: 'systems/salvage-union/images/statusEffects/heat-haze.webp',
+  },
+  {
+    id: 'burn',
+    label: 'salvage-union.effect.statusBurn',
+    icon: 'icons/svg/fire.svg',
+  },
+  {
+    id: 'fly',
+    label: 'salvage-union.effect.statusFly',
+    icon: 'icons/svg/wing.svg',
+  },
+  {
+    id: 'hover',
+    label: 'salvage-union.effect.statusHover',
+    icon: 'icons/svg/upgrade.svg',
+  },
+  {
+    id: 'immobile',
+    label: 'salvage-union.effect.statusImmobile',
+    icon: 'systems/salvage-union/images/statusEffects/cement-shoes.webp',
+  },
+  {
+    id: 'pinned',
+    label: 'salvage-union.effect.statusPinned',
+    icon: 'systems/salvage-union/images/statusEffects/missile-swarm.webp',
+  },
+  {
+    id: 'destroyed',
+    label: 'salvage-union.effect.statusDestroyed',
+    icon: 'icons/svg/skull.svg',
+  },
 ]

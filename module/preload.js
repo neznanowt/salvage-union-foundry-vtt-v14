@@ -50,6 +50,16 @@ export const registerSystemSettings = () => {
     default: 30,
   })
 
+  game.settings.register('salvage-union', 'customStatuses', {
+    config: true,
+    scope: 'world',
+    name: 'SETTINGS.customStatuses.label',
+    hint: 'SETTINGS.customStatuses.hint',
+    type: Boolean,
+    default: true,
+    onChange: debouncedReload,
+  })
+
   game.settings.register('salvage-union', 'moveItemsNotCopy', {
     config: true,
     scope: 'world',
@@ -58,7 +68,6 @@ export const registerSystemSettings = () => {
     type: Boolean,
     default: false,
   })
-  CONFIG.statusEffects = CONFIG.statusEffects.filter(entry => !entry.id.includes("Shield"))
 }
 
 export const setupEnrichers = () => {
