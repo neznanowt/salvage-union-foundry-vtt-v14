@@ -27,6 +27,7 @@ Hooks.once('init', function () {
   CONFIG.SALVAGE = SALVAGE
   CONFIG.Item.documentClass = SalvageUnionItem
   CONFIG.Actor.documentClass = SalvageUnionActor
+  CONFIG.statusEffects = SALVAGE.statusEffects
 
   CONFIG.SALVAGE.crawlerUpgradeScrapRequired = game.settings.get(
     'salvage-union',

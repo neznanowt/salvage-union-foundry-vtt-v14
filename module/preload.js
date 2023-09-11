@@ -1,3 +1,4 @@
+import { SALVAGE } from './config.js'
 import { enrichDisplayTable, enrichInlineItem } from './helpers.js'
 
 export const preloadHandlebarsTemplates = async () => {
@@ -57,6 +58,7 @@ export const registerSystemSettings = () => {
     type: Boolean,
     default: false,
   })
+  CONFIG.statusEffects = CONFIG.statusEffects.filter(entry => !entry.id.includes("Shield"))
 }
 
 export const setupEnrichers = () => {
