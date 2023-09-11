@@ -126,7 +126,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         html.find('.rollable-table-roll').click(this._rollItemTable.bind(this))
 
         if (this.actor.type === 'mech') {
-          html.find('.capacityRoll').click(this._rollCapacity.bind(this))
+          html.find('.capacityRoll').click(this._rollHeat.bind(this))
         }
         if (
           ['mech', 'npc-mech', 'union-crawler', 'vehicle'].includes(
@@ -198,10 +198,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
    * Roll a d20 vs. current Heat and post the result
    * @param {Event} event The triggering event
    */
-  _rollCapacity(event) {
+  _rollHeat(event) {
     event.preventDefault()
     const target = event.currentTarget.dataset
-    Dice.CapacityRoll(target.value, target.type)
+    Dice.HeatRoll(target.value)
   }
 
   /**

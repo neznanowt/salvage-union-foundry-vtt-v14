@@ -44,26 +44,26 @@ export const rollTable = async (tableId) => {
 }
 
 /**
- * Roll a d20 against an Actor's stress or heat value
+ * Roll a d20 against an Actor's heat value
  * @param {Integer} value The target number to roll under
- * @param {String} type stress or heat
  * @returns Promise
  */
-export const CapacityRoll = async (value, type) => {
+export const HeatRoll = async (value) => {
   const roll = await new Roll('1d20').roll({ async: true })
 
   const result = roll.total
   const fail = result <= value
 
-  const description = fail ? `${type}-fail` : `${type}-pass`
-  const messageTemplate = 'systems/salvage-union/templates/chat/roll.hbs'
+  const description = fail ? `heat-fail` : `heat-pass`
+  const messageTemplate = 'systems/salvage-union/templates/chat/heatRoll.hbs'
 
   const templateContext = {
-    name: `salvage-union.chat.${type}-roll`,
+    name: `salvage-union.chat.heat-roll`,
     value: value,
     roll: roll,
     fail: fail,
     description: description,
+    macro: game.packs.get('salvage-union.macros').index.getName('Reactor Overload').uuid
   }
 
   const content = await renderTemplate(messageTemplate, templateContext)
