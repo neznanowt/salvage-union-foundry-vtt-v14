@@ -22,7 +22,7 @@
       </label>
     </td>
     <td class="profileField">
-      {{editor (enrichHTML system.background) target="system.background" button=true owner=owner editable=editable}}
+      {{editor system.enrichedBackground target="system.background" button=true owner=owner editable=editable}}
     </td>
   </tr>
   <tr>
@@ -70,7 +70,7 @@
   <tr class="description">
     <td><label>{{localize "salvage-union.sheets.actor.appearance"}}</label></td>
     <td>
-      {{editor (enrichHTML system.appearance) target="system.appearance" button=true owner=owner editable=editable}}
+      {{editor system.enrichedAppearance target="system.appearance" button=true owner=owner editable=editable}}
     </td>
   </tr>
 </table>

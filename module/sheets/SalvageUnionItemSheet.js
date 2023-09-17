@@ -10,10 +10,35 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   }
 
   async getData() {
-    const itemType = this.item.type
+    const item = this.item
+    const enrich = async (html) => {
+      if (html) {
+        return await TextEditor.enrichHTML(html, {
+          secrets: item.isOwner,
+          async: true,
+        })
+      }
+      return html
+    }
+
     const context = super.getData()
+
+    const itemType = this.item.type
     context.config = CONFIG.SALVAGE
     context.system = this.item.system
+
+    const secrets = this.item.isOwner
+
+    context.system.enrichedDescription = await enrich(
+      context.system.description,
+      secrets,
+    )
+
+    if (itemType === 'crawler-bay')
+      context.system.enrichedNpcDescription = await enrich(
+        context.system.npc_description,
+        secrets,
+      )
 
     context.hasCost = CONFIG.SALVAGE.itemsWithCost.includes(itemType)
     context.hasTechLevel = CONFIG.SALVAGE.itemsWithTechLevel.includes(itemType)

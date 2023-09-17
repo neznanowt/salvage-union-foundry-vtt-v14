@@ -63,7 +63,9 @@ export const HeatRoll = async (value) => {
     roll: roll,
     fail: fail,
     description: description,
-    macro: game.packs.get('salvage-union.macros').index.getName('Reactor Overload').uuid
+    macro: game.packs
+      .get('salvage-union.macros')
+      .index.getName('Reactor Overload').uuid,
   }
 
   const content = await renderTemplate(messageTemplate, templateContext)

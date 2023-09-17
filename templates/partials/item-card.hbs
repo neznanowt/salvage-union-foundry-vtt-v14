@@ -96,7 +96,7 @@
     {{/if}}
 
     {{#unless hideDescription}}
-      {{{enrichHTML (addInlineCosts item.system.description)}}}
+      {{{item.system.enrichedDescription}}}
     {{/unless}}
     {{#if item.system.table_id}}
       {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults hideDescription=hideDescription}}

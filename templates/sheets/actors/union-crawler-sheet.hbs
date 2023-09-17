@@ -78,11 +78,6 @@
 
             <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.bays"}}</span></h2>
             {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.bays}}
-
-            {{#if (any system.npcs)}}
-              <h2><span class="inverted">{{localize "salvage-union.sheets.actor.crawler.npcs"}}</span></h2>
-              {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.npcs}}
-            {{/if}}
           </div>
 
           <div class="tab" data-group="primary" data-tab="inventory">

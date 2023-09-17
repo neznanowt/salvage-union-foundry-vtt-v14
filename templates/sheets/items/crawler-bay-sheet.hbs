@@ -40,7 +40,7 @@
             for="system.npc_description">{{localize "salvage-union.sheets.items.crawler-bay.npc-description"}}</label>
         </td>
         <td colspan="2" class="profileField">
-          {{editor (enrichHTML system.npc_description) target="system.npc_description" button=true owner=owner editable=editable}}
+          {{editor system.enrichedNpcDescription target="system.npc_description" button=true owner=owner editable=editable}}
         </td>
       </tr>
     </table>

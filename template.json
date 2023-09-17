@@ -40,7 +40,8 @@
         "max": 5
       },
       "inventorySlots": 6,
-      "skillPoints": 0
+      "skillPoints": 0,
+      "appearance": ""
     },
     "mech": {
       "templates": ["has-sp", "has-description"],

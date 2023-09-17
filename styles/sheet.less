@@ -1,5 +1,5 @@
 // out: false
-@import "./config.less";
+@import './config.less';
 
 .salvage-union.sheet {
   color: @text-color;
@@ -62,7 +62,7 @@
     }
 
     &.bio-titan {
-      .sheet-header(@blue)
+      .sheet-header(@blue);
     }
   }
 
@@ -155,7 +155,7 @@
         width: calc(100% - 2px);
       }
 
-      input[type="number"],
+      input[type='number'],
       select {
         text-align: center;
       }
@@ -359,6 +359,11 @@
     .font-condensed();
   }
 
+  h4 {
+    font-size: 1rem;
+    .font-condensed();
+  }
+
   p {
     margin: 0 0 0.5rem;
   }
@@ -373,6 +378,19 @@
 
   .item-cost {
     .item-cost();
+  }
+
+  .tech-tier {
+    .inverted();
+    border-radius: 0.25rem;
+  }
+
+  .margin-x {
+    margin: 0 0.25rem;
+  }
+
+  .mini {
+    font-size: 0.7rem;
   }
 
   ul.table-results {
@@ -397,11 +415,41 @@
     }
 
     tr td:first-child {
-      min-width: 80px;
+      width: 150px;
       text-align: center;
       .font-bold();
       font-size: 1.3rem;
     }
+  }
+
+  a.content-link {
+    background: none;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    .font-condensed();
+
+    &.broken {
+      background: @red;
+      border: 1px solid @red;
+      color: @bg-color;
+      padding: 0.25rem 2rem;
+      display: inline-block;
+      transform: rotate(-1deg);
+      box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5),
+        inset 1px 1px 3px rgba(255, 255, 255, 0.25);
+      .font-condensed();
+      position: relative;
+      overflow: hidden;
+
+      i {
+        display: none;
+      }
+    }
+  }
+
+  li a.content-link {
+    font-size: 1rem;
   }
 }
 
@@ -462,5 +510,5 @@
   }
 }
 
-@import "./sheets/item.less";
-@import "./sheets/actor.less";
+@import './sheets/item.less';
+@import './sheets/actor.less';

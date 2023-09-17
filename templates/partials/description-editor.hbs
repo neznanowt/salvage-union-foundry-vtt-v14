@@ -8,6 +8,6 @@
   {{/unless}}
 
   <div class="description">
-    {{editor (enrichHTML (addInlineCosts system.description)) target="system.description" button=true owner=owner editable=editable}}
+    {{editor system.enrichedDescription target="system.description" button=true owner=owner editable=editable}}
   </div>
 </section>

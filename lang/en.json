@@ -145,7 +145,7 @@
             "label": "Upkeep Cost",
             "cost": "{level} Scrap"
           },
-          "systems-bays": "Systems, Bays & NPCs",
+          "systems-bays": "Systems & Bays",
           "bays": "Bays",
           "npcs": "NPCs",
           "type": "Crawler Type"

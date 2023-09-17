@@ -1,6 +1,6 @@
 import * as Dice from '../dice.js'
 import { fieldToChat } from '../chat.js'
-import { clamp, addTrait, removeTrait } from '../helpers.js'
+import { addTrait, clamp, enrich, removeTrait } from '../helpers.js'
 
 export default class SalvageUnionActorSheet extends ActorSheet {
   get template() {
@@ -98,12 +98,75 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     },
   ]
 
-  getData() {
+  async getData() {
     const context = super.getData()
+    const secrets = this.actor.isOwner
+
     context.config = CONFIG.SALVAGE
     context.activeStatus = CONFIG.SALVAGE.statusTypes.ACTIVE
 
     context.system = this.actor.system
+
+    context.system.enrichedDescription = await enrich(
+      context.system.description,
+      secrets,
+    )
+
+    if (['pilot'].includes(this.actor.type)) {
+      context.system.enrichedBackground = await enrich(
+        context.system.background,
+        secrets,
+      )
+      context.system.enrichedAppearance = await enrich(
+        context.system.appearance,
+        secrets,
+      )
+    }
+
+    if (context.system.abilities)
+      for (const item of context.system.abilities) {
+        item.system.enrichedDescription = await enrich(
+          item.system.description,
+          secrets,
+        )
+      }
+    if (context.system.equipment)
+      for (const item of context.system.equipment) {
+        item.system.enrichedDescription = await enrich(
+          item.system.description,
+          secrets,
+        )
+      }
+    if (context.system.systems)
+      for (const item of context.system.systems) {
+        item.system.enrichedDescription = await enrich(
+          item.system.description,
+          secrets,
+        )
+      }
+    if (context.system.modules)
+      for (const item of context.system.modules) {
+        item.system.enrichedDescription = await enrich(
+          item.system.description,
+          secrets,
+        )
+      }
+    if (context.system.bays)
+      for (const item of context.system.bays) {
+        item.system.enrichedDescription = await enrich(
+          item.system.description,
+          secrets,
+        )
+        item.system.enrichedNpcDescription = await enrich(
+          item.system.npc_description,
+          secrets,
+        )
+      }
+    if (context.system.chassis)
+      context.system.chassis.system.enrichedDescription = await enrich(
+        context.system.chassis.system.description,
+        secrets,
+      )
 
     context.displayMechScrapTotal =
       this.actor.type === 'mech'
