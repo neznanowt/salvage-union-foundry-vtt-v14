@@ -1,5 +1,4 @@
-import { SALVAGE } from './config.js'
-import { enrichDisplayTable, enrichInlineItem } from './helpers.js'
+import { enrichDisplayTable, enrichInlineItem, enrichCost } from './helpers.js'
 
 export const preloadHandlebarsTemplates = async () => {
   const templatePaths = [
@@ -78,9 +77,19 @@ export const setupEnrichers = () => {
       enricher: async (match) => await enrichDisplayTable(match),
     },
     {
+      // RollTableAsc
+      pattern: /@DisplayTableAsc\[(.+?)\](?:{(.+?)})?/gm,
+      enricher: async (match) => await enrichDisplayTable(match, true),
+    },
+    {
       // Item
       pattern: /@InlineItem\[(.+?)\](?:{(.+?)})?/gm,
       enricher: async (match) => await enrichInlineItem(match),
+    },
+    {
+      // Costs
+      pattern: /{cost=([\dX]+[EAX]P)}/gm,
+      enricher: async (match) => await enrichCost(match),
     },
   ])
 }

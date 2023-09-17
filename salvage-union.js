@@ -71,19 +71,9 @@ Hooks.once('init', function () {
   preloadHandlebarsTemplates()
 
   // Handlebar helpers
-  Handlebars.registerHelper('range', function (range) {
+  Handlebars.registerHelper('range', (range) => {
     if (range[0] === range[1]) return range[0]
     return '' + range[0] + ' - ' + range[1]
-  })
-
-  Handlebars.registerHelper('addInlineCosts', function (description) {
-    const cost_regex = /{cost=([\dX]+[EA]P)}/g // e.g. {cost=3EP}
-    if (description)
-      return description.replace(
-        cost_regex,
-        '<span class="item-cost">$1</span>',
-      )
-    return null
   })
 
   Handlebars.registerHelper('trPath', (path, key) => path + '.' + key)

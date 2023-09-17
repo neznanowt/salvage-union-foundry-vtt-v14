@@ -65,19 +65,63 @@ export const removeTrait = (document, trait) => {
   })
 }
 
+export const enrichCost = async (match, _opt) => {
+  const cost = match[1]
+  const container = document.createElement('span')
+  container.innerHTML = `<span class="item-cost">${cost}</span>`
+  return container
+}
+
 export const enrichInlineItem = async (match, _opt) => {
   const uuid = match[1]
   const item = await fromUuid(uuid)
   const itemName = match[2] ?? item.name
 
   const glue = ' // '
+  const container = document.createElement('span')
+  let html = ''
+
+  html += `@UUID[${uuid}]{${itemName}}`
 
   if (item) {
-    const container = document.createElement('span')
-    let html = `@UUID[${uuid}]{${itemName}}`
+    if (['module', 'system', 'equipment', 'chassis'].includes(item.type)) {
+      html += `<strong class="tech-tier mini margin-x" data-tooltip="${game.i18n.localize(
+        'salvage-union.salvage.tech-level',
+      )}">
+        ${item.system.techLevel}
+      </strong>`
+    }
+
+    if (['module', 'system'].includes(item.type)) {
+      html += `<strong><span data-tooltip="${game.i18n.localize(
+        'salvage-union.sheets.items.slots',
+      )}">
+        Δ${item.system.slots}
+      </span> | <span data-tooltip="${game.i18n.localize(
+        'salvage-union.sheets.items.salvage-value',
+      )}">
+        ¤${item.system.salvageValue}
+      </span></strong>`
+    }
+
+    html += '<br />'
+
+    if (item.type !== 'chassis') {
+      if (item.system.ep) {
+        html += ` <span class="item-cost" data-tooltip="${game.i18n.localize(
+          'salvage-union.sheets.items.ep',
+        )}">${item.system.ep}EP</span>`
+      }
+      if (item.system.ap) {
+        html += ` <span class="item-cost" data-tooltip="${game.i18n.localize(
+          'salvage-union.sheets.items.ap',
+        )}">${item.system.ap}AP</span>`
+      }
+    }
+
     if (item.system.combinedTraits.length > 0) {
       const traits = item.system.combinedTraits.join(glue)
-      html += ` &ndash; <em>${traits}</em>`
+      html += ` ${traits}`
     }
 
     if (item.type === 'chassis') {
@@ -102,28 +146,20 @@ export const enrichInlineItem = async (match, _opt) => {
           'salvage-union.sheets.items.chassis.cargo-cap',
         )}`,
       ].join(glue)
-      html += ` &ndash; <em>${attributes}</em>`
+      html += ` ${attributes}`
     }
-    container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
-    return container
-  } else {
-    const a = document.createElement('a')
-    a.dataset.tableId = uuid
-    if (match[2]) a.dataset.itemName = match[2]
-    a.classList.add('content-link')
-    a.classList.add('broken')
-    a.innerHTML = `<i class="fas fa-unlink"></i> ${itemName}`
-    return a
   }
+  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  return container
 }
 
 /**
  * Enrich a DisplayTable link to show the contents
  * @param {string} match The matching UUID and display name
- * @param {Object} _opt Addiitonal options (unused)
+ * @param {Object} opt Addiitonal options (unused)
  * @returns The enriched table data
  */
-export const enrichDisplayTable = async (match, _opt) => {
+export const enrichDisplayTable = async (match, asc = false) => {
   const uuid = match[1]
   const table = await fromUuid(uuid)
   const tableName = match[2] ?? table.name
@@ -131,7 +167,7 @@ export const enrichDisplayTable = async (match, _opt) => {
   const a = document.createElement('div')
   if (table) {
     a.classList.add('display-table')
-    let html = displayTable(table, tableName)
+    let html = displayTable(table, tableName, asc)
     a.innerHTML = await TextEditor.enrichHTML(html, { async: true })
   } else {
     a.dataset.tableId = uuid
@@ -143,11 +179,11 @@ export const enrichDisplayTable = async (match, _opt) => {
   return a
 }
 
-const displayTable = (table, tableName) => {
+const displayTable = (table, tableName, asc = false) => {
   if (!table) return ''
 
   const results = table.results.contents.sort((a, b) =>
-    a.range[0] < b.range[1] ? 1 : -1,
+    asc ? (a.range[0] < b.range[1] ? -1 : 1) : a.range[0] < b.range[1] ? 1 : -1,
   )
 
   let html = `
@@ -190,4 +226,21 @@ const tableRollButton = (table) => {
       )}</strong>
     </a>
   `
+}
+
+/**
+ * Enrich a HTML block
+ * @param {String} html The HTML to be enriched
+ * @param {Boolean} secrets Whether to render secret blocks
+ * @returns
+ */
+export const enrich = async (html, secrets = false) => {
+  if (html) {
+    return await TextEditor.enrichHTML(html, {
+      secrets: secrets,
+      async: true,
+    })
+  } else {
+    return html
+  }
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.5
+
+- Update Compendium data to match the v1.2 PDF
+- Update the InlineItem and {cost} enricher
+- Use enrichers across all item and actor descriptions
+
 ## v1.0.4
 
 - Set inventory slot size manually for most Items

@@ -159,7 +159,6 @@ export default class SalvageUnionActor extends Actor {
   _prepareCrawlerData() {
     this.system.systems = Helpers.filterItems(this.items, 'system')
     this.system.bays = Helpers.filterItems(this.items, 'crawler-bay')
-    this.system.npcs = Helpers.filterItems(this.items, 'crawler-npc')
 
     this._prepareSalvage()
 
