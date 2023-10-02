@@ -368,6 +368,14 @@
     margin: 0 0 0.5rem;
   }
 
+  strong {
+    .font-bold();
+  }
+
+  img {
+    border: none;
+  }
+
   .center {
     text-align: center;
   }
@@ -408,6 +416,10 @@
 
     tr td {
       padding: 5px 0;
+
+      p {
+        margin: 5px 0;
+      }
     }
 
     tr:nth-child(odd) {
@@ -420,6 +432,10 @@
       .font-bold();
       font-size: 1.3rem;
     }
+  }
+
+  .item .title {
+    margin: 0;
   }
 
   a.content-link {
@@ -448,8 +464,62 @@
     }
   }
 
-  li a.content-link {
-    font-size: 1rem;
+  .inline-chassis,
+  .inline-npc .stats {
+    margin-bottom: 0.5rem;
+
+    a.content-link {
+      font-size: 1rem;
+    }
+
+    .stat {
+      position: relative;
+      .font-bold();
+
+      .value {
+        position: relative;
+        border: 2px solid @text-color;
+        border-bottom: 0;
+        font-weight: bold;
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 1rem;
+        line-height: 1.75rem;
+        text-align: center;
+        background: @bg-color;
+        z-index: 100;
+      }
+
+      &:last-child .value {
+        border-bottom: 2px solid @text-color;
+      }
+
+      .label {
+        position: absolute;
+        top: 50%;
+        left: 1.75rem;
+        padding: 0;
+        padding-left: 0.25rem;
+        transform: translate(0, -50%);
+        transform-origin: left bottom;
+        background: @text-color;
+        color: @bg-color;
+        text-transform: uppercase;
+        z-index: 10;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .inline-chassis + p,
+  .inline-npc + p,
+  .inline-item + p,
+  .display-table + p,
+  p:has(+ .inline-chassis),
+  p:has(+ .inline-npc),
+  p:has(+ .inline-item),
+  p:has(+ .display-table) {
+    display: none;
   }
 }
 

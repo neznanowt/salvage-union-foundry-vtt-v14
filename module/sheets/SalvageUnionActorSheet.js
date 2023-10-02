@@ -231,7 +231,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   _rollItemTable(event) {
     event.preventDefault()
     const item = this.actor.items.get(event.currentTarget.dataset.itemId)
-    Dice.RollItemTable(item)
+    Dice.rollItemTable(item)
   }
 
   /**
@@ -264,7 +264,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   _rollHeat(event) {
     event.preventDefault()
     const target = event.currentTarget.dataset
-    Dice.HeatRoll(target.value)
+    Dice.heatRoll(target.value)
   }
 
   /**

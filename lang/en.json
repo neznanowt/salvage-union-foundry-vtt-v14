@@ -195,6 +195,7 @@
       "statusHover": "Hovering",
       "statusImmobile": "Immobile",
       "statusPinned": "Pinned",
+      "statusProne": "Prone",
       "statusDestroyed": "Destroyed"
     }
   },

@@ -176,6 +176,11 @@ SALVAGE.statusEffects = [
     icon: 'systems/salvage-union/images/statusEffects/missile-swarm.webp',
   },
   {
+    id: 'prone',
+    label: 'salvage-union.effect.statusProne',
+    icon: 'icons/svg/falling.svg',
+  },
+  {
     id: 'destroyed',
     label: 'salvage-union.effect.statusDestroyed',
     icon: 'icons/svg/skull.svg',

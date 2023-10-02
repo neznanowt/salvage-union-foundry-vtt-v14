@@ -86,6 +86,9 @@ button {
   font-weight: initial !important;
   text-transform: uppercase;
 }
+#chat-form textarea {
+  font-family: 'Roboto Regular';
+}
 .salvage-union {
   font-family: 'Roboto Regular';
   background: white;
@@ -184,6 +187,9 @@ button {
   min-width: 0.8rem;
   text-align: center;
 }
+.salvage-union .inverted i {
+  color: white;
+}
 .salvage-union .inverted.core {
   background: #a64735;
   color: white;
@@ -191,6 +197,9 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.salvage-union .inverted.core i {
+  color: white;
 }
 .salvage-union .inverted.advanced {
   background: #f68a50;
@@ -200,6 +209,9 @@ button {
   min-width: 0.8rem;
   text-align: center;
 }
+.salvage-union .inverted.advanced i {
+  color: white;
+}
 .salvage-union .inverted.legendary {
   background: #d0579a;
   color: white;
@@ -207,6 +219,9 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.salvage-union .inverted.legendary i {
+  color: white;
 }
 .salvage-union small {
   font-size: 0.8rem;
@@ -268,6 +283,9 @@ button {
   text-align: center;
   border-radius: 0.25rem;
 }
+.salvage-union .tech-tier i {
+  color: white;
+}
 .salvage-union .tech-tier.core {
   background: #a64735;
   color: white;
@@ -275,6 +293,9 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.salvage-union .tech-tier.core i {
+  color: white;
 }
 .salvage-union .tech-tier.advanced {
   background: #f68a50;
@@ -284,6 +305,9 @@ button {
   min-width: 0.8rem;
   text-align: center;
 }
+.salvage-union .tech-tier.advanced i {
+  color: white;
+}
 .salvage-union .tech-tier.legendary {
   background: #d0579a;
   color: white;
@@ -291,6 +315,9 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.salvage-union .tech-tier.legendary i {
+  color: white;
 }
 .salvage-union .item-slots,
 .salvage-union .salvage-value {
@@ -380,6 +407,47 @@ button {
 }
 .salvage-union .item.chassis {
   margin-bottom: 0;
+}
+.salvage-union .inline-chassis {
+  margin-bottom: 0.5rem;
+}
+.salvage-union .inline-chassis a.content-link {
+  font-size: 1rem;
+}
+.salvage-union .inline-chassis .stat {
+  position: relative;
+  font-family: 'Roboto Bold';
+  font-weight: initial !important;
+}
+.salvage-union .inline-chassis .stat .value {
+  position: relative;
+  border: 2px solid black;
+  border-bottom: 0;
+  font-weight: bold;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  text-align: center;
+  background: white;
+  z-index: 100;
+}
+.salvage-union .inline-chassis .stat:last-child .value {
+  border-bottom: 2px solid black;
+}
+.salvage-union .inline-chassis .stat .label {
+  position: absolute;
+  top: 50%;
+  left: 1.75rem;
+  padding: 0;
+  padding-left: 0.25rem;
+  transform: translate(0, -50%);
+  transform-origin: left bottom;
+  background: black;
+  color: white;
+  text-transform: uppercase;
+  z-index: 10;
+  font-size: 1rem;
 }
 #tooltip {
   font-family: 'Roboto Bold';
@@ -576,6 +644,9 @@ button {
   text-align: center;
   text-shadow: none;
 }
+.salvage-union.sheet .navigation .sheet-tabs.tabs .item.active i {
+  color: white;
+}
 .salvage-union.sheet .navigation .sheet-tabs.tabs .item.danger {
   color: #a64735;
   background: white;
@@ -587,6 +658,9 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.salvage-union.sheet .navigation .sheet-tabs.tabs .item.danger.active i {
+  color: white;
 }
 .salvage-union.sheet .capacityRoll {
   display: inline-block;
@@ -667,6 +741,9 @@ button {
   text-align: center;
   border-radius: 0.25rem;
 }
+.salvage-union.sheet .trait i {
+  color: white;
+}
 .salvage-union.sheet .trait:hover {
   background: #a64735;
   color: white;
@@ -674,6 +751,9 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.salvage-union.sheet .trait:hover i {
+  color: white;
 }
 .salvage-union.sheet .add-trait {
   background: black;
@@ -685,6 +765,9 @@ button {
   height: 100%;
   padding: calc(25% - 0.4rem) 1rem;
 }
+.salvage-union.sheet .add-trait i {
+  color: white;
+}
 .salvage-union.sheet .add-trait:hover {
   background: #616870;
   color: white;
@@ -694,6 +777,9 @@ button {
   text-align: center;
   height: 100%;
   padding: calc(25% - 0.4rem) 1rem;
+}
+.salvage-union.sheet .add-trait:hover i {
+  color: white;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content {
   background: white;
@@ -738,6 +824,9 @@ button {
   font-weight: initial !important;
   font-size: 1.5rem;
 }
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h1 i {
+  color: white;
+}
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content h2 {
   font-size: 1.3rem;
   font-family: 'Roboto Condensed';
@@ -756,6 +845,13 @@ button {
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p {
   margin: 0 0 0.5rem;
 }
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content strong {
+  font-family: 'Roboto Bold';
+  font-weight: initial !important;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content img {
+  border: none;
+}
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .center {
   text-align: center;
 }
@@ -766,6 +862,9 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inverted i {
+  color: white;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .item-cost {
   background-image: url('images/ap-ep-bg.webp');
@@ -788,6 +887,9 @@ button {
   text-align: center;
   border-radius: 0.25rem;
 }
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .tech-tier i {
+  color: white;
+}
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .margin-x {
   margin: 0 0.25rem;
 }
@@ -808,6 +910,9 @@ button {
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content table.table-results tr td {
   padding: 5px 0;
 }
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content table.table-results tr td p {
+  margin: 5px 0;
+}
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content table.table-results tr:nth-child(odd) {
   background: #efc5a8;
 }
@@ -817,6 +922,9 @@ button {
   font-family: 'Roboto Bold';
   font-weight: initial !important;
   font-size: 1.3rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .item .title {
+  margin: 0;
 }
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content a.content-link {
   background: none;
@@ -842,8 +950,62 @@ button {
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content a.content-link.broken i {
   display: none;
 }
-.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content li a.content-link {
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-chassis,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-npc .stats {
+  margin-bottom: 0.5rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-chassis a.content-link,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-npc .stats a.content-link {
   font-size: 1rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-chassis .stat,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-npc .stats .stat {
+  position: relative;
+  font-family: 'Roboto Bold';
+  font-weight: initial !important;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-chassis .stat .value,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-npc .stats .stat .value {
+  position: relative;
+  border: 2px solid black;
+  border-bottom: 0;
+  font-weight: bold;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  text-align: center;
+  background: white;
+  z-index: 100;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-chassis .stat:last-child .value,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-npc .stats .stat:last-child .value {
+  border-bottom: 2px solid black;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-chassis .stat .label,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-npc .stats .stat .label {
+  position: absolute;
+  top: 50%;
+  left: 1.75rem;
+  padding: 0;
+  padding-left: 0.25rem;
+  transform: translate(0, -50%);
+  transform-origin: left bottom;
+  background: black;
+  color: white;
+  text-transform: uppercase;
+  z-index: 10;
+  font-size: 1rem;
+}
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-chassis + p,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-npc + p,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .inline-item + p,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content .display-table + p,
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p:has(+ .inline-chassis),
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p:has(+ .inline-npc),
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p:has(+ .inline-item),
+.sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content p:has(+ .display-table) {
+  display: none;
 }
 .sheet.adventure-importer {
   font-family: 'Roboto Regular';
@@ -865,6 +1027,10 @@ button {
   display: inline-block;
   min-width: 0.8rem;
   text-align: center;
+}
+.sheet.adventure-importer h1 i,
+.sheet.adventure-importer h2 i {
+  color: white;
 }
 .sheet.adventure-importer header.adventure-header {
   flex: none;
@@ -900,6 +1066,9 @@ button {
   border: none;
   border-radius: 0;
   text-transform: uppercase;
+}
+.sheet.adventure-importer .adventure-footer button i {
+  color: white;
 }
 .sheet.adventure-importer p {
   margin: 0 0 0.5rem;

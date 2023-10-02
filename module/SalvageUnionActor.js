@@ -127,7 +127,8 @@ export default class SalvageUnionActor extends Actor {
       this.system.systemSlots = chassis.system.systemSlots
       this.system.heatMax = chassis.system.heat
       this.system.chassisSize = chassis.system.size
-      this.system.sp.max = chassis.system.sp
+      if (this.system.sp.max < chassis.system.sp)
+        this.system.sp.max = chassis.system.sp
       scrapTotal += this.itemScrapSize(chassis)
     }
     this.system.chassis = chassis

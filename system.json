@@ -15,10 +15,10 @@
       "url": "https://gitlab.com/Stexinator"
     }
   ],
-  "version": "1.0.5",
+  "version": "1.0.6",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v1.0.5/downloads/salvage-union-v1.0.5.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v1.0.6/downloads/salvage-union-v1.0.6.zip",
 
   "compatibility": {
     "minimum": "11",
@@ -40,70 +40,80 @@
       "label": "SU - Rollable Tables",
       "system": "salvage-union",
       "path": "packs/tables",
-      "type": "RollTable"
+      "type": "RollTable",
+      "banner": "systems/salvage-union/images/banners/macro.webp"
     },
     {
       "name": "macros",
       "label": "SU - Macros",
       "system": "salvage-union",
       "path": "packs/macros",
-      "type": "Macro"
+      "type": "Macro",
+      "banner": "systems/salvage-union/images/banners/macro.webp"
     },
     {
       "name": "systems",
       "label": "SU - Mech Systems",
       "system": "salvage-union",
       "path": "packs/systems",
-      "type": "Item"
+      "type": "Item",
+      "banner": "systems/salvage-union/images/banners/system.webp"
     },
     {
       "name": "modules",
       "label": "SU - Mech Modules",
       "system": "salvage-union",
       "path": "packs/modules",
-      "type": "Item"
+      "type": "Item",
+      "banner": "systems/salvage-union/images/banners/module.webp"
     },
     {
       "name": "chassis",
       "label": "SU - Mech Chassis",
       "system": "salvage-union",
       "path": "packs/chassis",
-      "type": "Item"
+      "type": "Item",
+      "banner": "systems/salvage-union/images/banners/chassis.webp"
     },
     {
       "name": "equipment",
       "label": "SU - Pilot Equipment",
       "system": "salvage-union",
       "path": "packs/equipment",
-      "type": "Item"
+      "type": "Item",
+      "banner": "systems/salvage-union/images/banners/equipment.webp"
     },
     {
       "name": "crawler",
       "label": "SU - Union Crawler Items",
       "system": "salvage-union",
       "path": "packs/crawler",
-      "type": "Item"
+      "type": "Item",
+      "banner": "systems/salvage-union/images/banners/crawler-bay.webp"
     },
     {
       "name": "abilities",
       "label": "SU - Pilot Abilities",
       "system": "salvage-union",
       "path": "packs/abilities",
-      "type": "Item"
+      "type": "Item",
+      "banner": "systems/salvage-union/images/banners/ability.webp"
     },
     {
       "name": "actors",
       "label": "SU - Actors",
       "system": "salvage-union",
       "path": "packs/actors",
-      "type": "Actor"
+      "type": "Actor",
+      "banner": "systems/salvage-union/images/banners/actor.webp"
     },
     {
       "name": "journals",
       "label": "SU - Journals",
       "system": "salvage-union",
       "path": "packs/journals",
-      "type": "JournalEntry"
+      "type": "JournalEntry",
+      "banner": "systems/salvage-union/images/banners/journal.webp"
     }
   ],
   "languages": [

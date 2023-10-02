@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.6
+
+- Add custom enricher for Chassis stat display
+
 ## v1.0.5
 
 - Update Compendium data to match the v1.2 PDF

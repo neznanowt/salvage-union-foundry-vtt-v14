@@ -1,5 +1,8 @@
-2023/09/17-22:16:00.617 5b68 Recovering log #196
-2023/09/17-22:16:00.617 5b68 Level-0 table #196: started
-2023/09/17-22:16:00.620 5b68 Level-0 table #196: 1027 bytes OK
-2023/09/17-22:16:00.626 5b68 Delete type=0 #196
-2023/09/17-22:16:00.627 5b68 Delete type=3 #193
+2023/10/02-13:26:02.405 5c04 Recovering log #326
+2023/10/02-13:26:02.412 5c04 Delete type=0 #326
+2023/10/02-13:26:02.412 5c04 Delete type=3 #319
+2023/10/02-13:37:27.055 7a40 Level-0 table #331: started
+2023/10/02-13:37:27.055 7a40 Level-0 table #331: 0 bytes OK
+2023/10/02-13:37:27.057 7a40 Delete type=0 #329
+2023/10/02-13:37:27.057 7a40 Manual compaction at level-0 from '!folders!4ejzdDj7SI4pM3mu' @ 72057594037927935 : 1 .. '!items!zqXmP63WyLvDZidL' @ 0 : 0; will stop at (end)
+2023/10/02-13:37:27.058 7a40 Manual compaction at level-1 from '!folders!4ejzdDj7SI4pM3mu' @ 72057594037927935 : 1 .. '!items!zqXmP63WyLvDZidL' @ 0 : 0; will stop at (end)

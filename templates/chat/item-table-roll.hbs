@@ -20,7 +20,7 @@
       {{/if}}
     </h2>
 
-    {{{system.description}}}
+    {{{wrapWithP system.description}}}
 
     <p class="center">
       <span class="inverted all-caps">
@@ -28,10 +28,7 @@
       </span>
     </p>
 
-    <p>
-      <strong>{{{range result.range}}}:</strong>
-      {{{result.text}}}
-    </p>
+    {{{wrapWithP result.text}}}
 
   </section>
 </div>

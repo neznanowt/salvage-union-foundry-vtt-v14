@@ -47,14 +47,31 @@ export const addTrait = (document, trait) => {
   })
 }
 
+/**
+ * Split a string into individual traits
+ * @param {String} traits The list of traits
+ * @returns The array of traits
+ */
 const splitTraits = (traits) =>
   traits
     .split('//')
     .flatMap((trait) => trait.split(','))
     .filter((trait) => trait !== '')
 
+/**
+ * A filter callback method
+ * @param {String} value The value to search for
+ * @param {The current index} index
+ * @param {The array to search} array
+ * @returns Boolean true or false
+ */
 const onlyUnique = (value, index, array) => array.indexOf(value) === index
 
+/**
+ * Remove a trait from a Document's list
+ * @param {Document} document The Item or Actor whose traits to modify
+ * @param {String} trait The trait to remove
+ */
 export const removeTrait = (document, trait) => {
   const traits = document.system.traits
   traits.splice(traits.indexOf(trait), 1)
@@ -65,6 +82,12 @@ export const removeTrait = (document, trait) => {
   })
 }
 
+/**
+ * Enrich a cost match
+ * @param {Array} match
+ * @param {Object} _opt
+ * @returns String
+ */
 export const enrichCost = async (match, _opt) => {
   const cost = match[1]
   const container = document.createElement('span')
@@ -72,6 +95,12 @@ export const enrichCost = async (match, _opt) => {
   return container
 }
 
+/**
+ * Enrich an inline Item
+ * @param {Array} match
+ * @param {Object} _opt
+ * @returns String HTML
+ */
 export const enrichInlineItem = async (match, _opt) => {
   const uuid = match[1]
   const item = await fromUuid(uuid)
@@ -79,12 +108,12 @@ export const enrichInlineItem = async (match, _opt) => {
 
   const glue = ' // '
   const container = document.createElement('span')
-  let html = ''
+  container.className = 'inline-item'
 
-  html += `@UUID[${uuid}]{${itemName}}`
+  let html = `@UUID[${uuid}]{${itemName}}`
 
   if (item) {
-    if (['module', 'system', 'equipment', 'chassis'].includes(item.type)) {
+    if (['module', 'system', 'equipment'].includes(item.type)) {
       html += `<strong class="tech-tier mini margin-x" data-tooltip="${game.i18n.localize(
         'salvage-union.salvage.tech-level',
       )}">
@@ -123,34 +152,151 @@ export const enrichInlineItem = async (match, _opt) => {
       const traits = item.system.combinedTraits.join(glue)
       html += ` ${traits}`
     }
-
-    if (item.type === 'chassis') {
-      const system = item.system
-      const attributes = [
-        `${system.sp} ${game.i18n.localize(
-          'salvage-union.sheets.actor.mech.structure',
-        )}`,
-        `${system.ep} ${game.i18n.localize(
-          'salvage-union.sheets.actor.mech.energy-pts',
-        )}`,
-        `${system.heat} ${game.i18n.localize(
-          'salvage-union.sheets.actor.mech.heat-cap',
-        )}`,
-        `${system.systemSlots} ${game.i18n.localize(
-          'salvage-union.sheets.actor.mech.system-slots',
-        )}`,
-        `${system.moduleSlots} ${game.i18n.localize(
-          'salvage-union.sheets.actor.mech.module-slots',
-        )}`,
-        `${system.cargo} ${game.i18n.localize(
-          'salvage-union.sheets.items.chassis.cargo-cap',
-        )}`,
-      ].join(glue)
-      html += ` ${attributes}`
-    }
   }
   container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
   return container
+}
+
+/**
+ * Enrich a Chassis link
+ * @param {Array} match
+ * @param {Object} _opt
+ * @returns String HTML
+ */
+export const enrichInlineChassis = async (match, _opt) => {
+  const uuid = match[1]
+  const chassis = await fromUuid(uuid)
+  const chassisName = match[2] ?? chassis.name
+  const container = document.createElement('div')
+
+  let html = `@UUID[${uuid}]{${chassisName}}`
+
+  if (chassis) {
+    container.className = 'inline-chassis'
+    const system = chassis.system
+
+    system.enrichedDescription = await enrich(system.description)
+
+    html += `${system.enrichedDescription}`
+
+    const stats = [
+      {
+        value: system.sp,
+        label: game.i18n.localize('salvage-union.sheets.actor.mech.structure'),
+      },
+      {
+        value: system.ep,
+        label: game.i18n.localize('salvage-union.sheets.actor.mech.energy-pts'),
+      },
+      {
+        value: system.heat,
+        label: game.i18n.localize('salvage-union.sheets.actor.mech.heat-cap'),
+      },
+      {
+        value: system.systemSlots,
+        label: game.i18n.localize(
+          'salvage-union.sheets.actor.mech.system-slots',
+        ),
+      },
+      {
+        value: system.moduleSlots,
+        label: game.i18n.localize(
+          'salvage-union.sheets.actor.mech.module-slots',
+        ),
+      },
+      {
+        value: system.cargo,
+        label: game.i18n.localize(
+          'salvage-union.sheets.items.chassis.cargo-cap',
+        ),
+      },
+    ]
+
+    html += '<div class="stats">'
+    stats.forEach((attribute) => {
+      html += `<div class="stat">
+        <div class="value">${attribute.value}</div>
+        <div class="label">${attribute.label}</div>
+      </div>`
+    })
+    html += '</stats>'
+  }
+  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  return container
+}
+
+/**
+ * Enrich an NPC link (NPC, Mech, BioTitan)
+ * @param {Array} match
+ * @param {Object} _opt
+ * @returns String HTML
+ */
+export const enrichInlineNpc = async (match, _opt) => {
+  const uuid = match[1]
+  const actor = await fromUuid(uuid)
+  const actorName = match[2] ?? actor.name
+
+  const container = document.createElement('div')
+  container.className = 'inline-npc item'
+
+  let html = ''
+
+  if (actor) {
+    let healthType = '--'
+    let healthMax = 0
+
+    if (actor.system.sp) {
+      healthType = 'salvage-union.sheets.actor.mech.structure'
+      healthMax = actor.system.sp.max
+    } else {
+      healthType =
+        actor.system.healthType === 'sp'
+          ? 'salvage-union.sheets.actor.mech.structure'
+          : 'salvage-union.sheets.actor.npc.hp'
+      healthMax = actor.system.hp.max
+    }
+
+    html += `<h3>@UUID[${uuid}]{${actorName}}</h3>`
+    html += `<div class="stats"><div class="stat">
+      <div class="value">${healthMax}</div>
+      <div class="label">${game.i18n.localize(healthType)}</div>
+    </div></div>`
+    html += actor.system.description
+
+    for (const item of actor.system.systems || []) {
+      html += enrichedItem(item)
+    }
+
+    for (const item of actor.system.modules || []) {
+      html += enrichedItem(item)
+    }
+
+    for (const item of actor.system.abilities || []) {
+      html += enrichedItem(item)
+    }
+
+    for (const item of actor.system.equipment || []) {
+      html += enrichedItem(item)
+    }
+  } else {
+    html += `@UUID[${uuid}]{${actorName}}`
+  }
+
+  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  return container
+}
+
+/**
+ * Enrich an Item link
+ * @param {Document} item
+ * @returns String HTML
+ */
+const enrichedItem = (item) => {
+  let html = `<h4 class="title">@UUID[${item.uuid}]{${item.name}}</h4>`
+  if (item.system.combinedTraits) {
+    html += `<p><em>${item.system.combinedTraits.join(' // ')}</em></p>`
+  }
+  return html
 }
 
 /**
@@ -164,19 +310,16 @@ export const enrichDisplayTable = async (match, asc = false) => {
   const table = await fromUuid(uuid)
   const tableName = match[2] ?? table.name
 
-  const a = document.createElement('div')
+  const container = document.createElement('div')
+  container.classList.add('display-table')
+  let html = `@UUID[${uuid}]{${tableName}}`
+
   if (table) {
-    a.classList.add('display-table')
-    let html = displayTable(table, tableName, asc)
-    a.innerHTML = await TextEditor.enrichHTML(html, { async: true })
-  } else {
-    a.dataset.tableId = uuid
-    if (match[2]) a.dataset.tableName = match[2]
-    a.classList.add('content-link')
-    a.classList.add('broken')
-    a.innerHTML = `<i class="fas fa-unlink"></i> ${tableName}`
+    html = displayTable(table, tableName, asc)
+    container.innerHTML = html
   }
-  return a
+  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  return container
 }
 
 const displayTable = (table, tableName, asc = false) => {
@@ -187,7 +330,7 @@ const displayTable = (table, tableName, asc = false) => {
   )
 
   let html = `
-    <h3>${tableName}</h3>
+    <h3>@UUID[${table.uuid}]{${tableName}}</h3>
     <p class="center">
       ${tableRollButton(table)}
     </p>
@@ -213,11 +356,21 @@ const displayTable = (table, tableName, asc = false) => {
   return html
 }
 
+/**
+ * Display a range
+ * @param {Array} range The lower and upper limits of the range
+ * @returns String Formatted range
+ */
 const displayRange = (range) => {
   if (range[0] === range[1]) return range[0]
   return '' + range[0] + '-' + range[1]
 }
 
+/**
+ * Render a button to roll on a RollTable
+ * @param {Document} table RollTable document
+ * @returns String HTML
+ */
 const tableRollButton = (table) => {
   return `
     <a class="inverted table-roll" data-table-id="${table.uuid}">
@@ -235,12 +388,11 @@ const tableRollButton = (table) => {
  * @returns
  */
 export const enrich = async (html, secrets = false) => {
-  if (html) {
+  if (html)
     return await TextEditor.enrichHTML(html, {
       secrets: secrets,
       async: true,
     })
-  } else {
-    return html
-  }
+
+  return html
 }
