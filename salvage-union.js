@@ -9,12 +9,13 @@ import SalvageUnionNPCActorSheet from './module/sheets/SalvageUnionNPCActorSheet
 import SalvageUnionJournalSheet from './module/sheets/SalvageUnionJournalSheet.js'
 import {
   preloadHandlebarsTemplates,
+  registerHandlebarsHelpers,
   registerSystemSettings,
   setupEnrichers,
 } from './module/preload.js'
 import * as Migrations from './module/migrate.js'
 import * as Chat from './module/chat.js'
-import { rollTable } from './module/dice.js'
+import { rollTable, heatRoll } from './module/dice.js'
 
 Hooks.once('init', function () {
   console.log(
@@ -36,6 +37,10 @@ Hooks.once('init', function () {
     'salvage-union',
     'crawlerUpgradeScrapRequired',
   )
+
+  game.salvage = {
+    heatRoll: heatRoll,
+  }
 
   // Item sheets
   Items.registerSheet('salvage-union', SalvageUnionItemSheet, {
@@ -71,49 +76,7 @@ Hooks.once('init', function () {
   preloadHandlebarsTemplates()
 
   // Handlebar helpers
-  Handlebars.registerHelper('range', (range) => {
-    if (range[0] === range[1]) return range[0]
-    return '' + range[0] + ' - ' + range[1]
-  })
-
-  Handlebars.registerHelper('trPath', (path, key) => path + '.' + key)
-  Handlebars.registerHelper(
-    'statusClass',
-    (status) => CONFIG.SALVAGE.statusClasses[status],
-  )
-  Handlebars.registerHelper(
-    'statusLabel',
-    (status) => CONFIG.SALVAGE.statusLabels[status],
-  )
-  Handlebars.registerHelper('enrichHTML', (html) =>
-    TextEditor.enrichHTML(html, { async: false }),
-  )
-  Handlebars.registerHelper('not', (condition) => !condition)
-  Handlebars.registerHelper('arrayContains', (array, element) => {
-    return array.includes(element)
-  })
-  Handlebars.registerHelper('join', (array, separator) => array.join(separator))
-  Handlebars.registerHelper('inventoryItemHeight', (slots) => {
-    slots = parseInt(slots)
-    return `calc(${slots * 1.5}rem + ${(slots - 1) * 0.5}rem + ${slots * 2}px)`
-  })
-  Handlebars.registerHelper('times', (n, content) => {
-    let result = ''
-    for (let i = 0; i < n; i++) {
-      content.data.index = i + 1
-      result += content.fn(i)
-    }
-    return result
-  })
-  Handlebars.registerHelper('any', (array) => array.length > 0)
-  Handlebars.registerHelper('crawlerUpkeepCost', (techLevel) =>
-    game.i18n.format('salvage-union.sheets.actor.crawler.upkeep.cost', {
-      level: techLevel,
-    }),
-  )
-  Handlebars.registerHelper('rollField', (value) =>
-    game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
-  )
+  registerHandlebarsHelpers()
 
   // TinyMCE styling
   CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css'
@@ -157,8 +120,8 @@ Hooks.on('renderSettings', (_app, html) => {
   )
   html.find('button[data-action="support"]').before(helpButton)
 
-  helpButton.on('click', (ev) => {
-    ev.preventDefault()
+  helpButton.on('click', (event) => {
+    event.preventDefault()
     window.open(url, 'salvage-union-help', 'width=1032,height=720')
   })
 })
@@ -190,7 +153,7 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
     {
       ...commonDice,
       name: 'salvage-orange',
-      description: 'Corpo Orange',
+      description: 'Union Orange',
       background: '#f68a50',
       edge: '#f68a50',
     },
@@ -201,7 +164,7 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
     {
       ...commonDice,
       name: 'salvage-blue',
-      description: 'Salvager Blue',
+      description: 'Corpo Blue',
       background: '#6bcef3',
       edge: '#6bcef3',
     },

@@ -3,7 +3,7 @@
  * @param {SalvageUnionItem} item The item
  * @returns Promise
  */
-export const RollItemTable = async (item) => {
+export const rollItemTable = async (item) => {
   const table = item.system.table
   if (table) {
     const result = await table.draw({ displayChat: false })
@@ -25,6 +25,10 @@ export const RollItemTable = async (item) => {
   }
 }
 
+/**
+ * Roll on a specified table
+ * @param {String} tableId The table's UUID
+ */
 export const rollTable = async (tableId) => {
   const table = await fromUuid(tableId)
   if (table) {
@@ -48,7 +52,7 @@ export const rollTable = async (tableId) => {
  * @param {Integer} value The target number to roll under
  * @returns Promise
  */
-export const HeatRoll = async (value) => {
+export const heatRoll = async (value) => {
   const roll = await new Roll('1d20').roll({ async: true })
 
   const result = roll.total

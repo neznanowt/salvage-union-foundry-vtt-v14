@@ -1,4 +1,10 @@
-import { enrichDisplayTable, enrichInlineItem, enrichCost } from './helpers.js'
+import {
+  enrichDisplayTable,
+  enrichInlineItem,
+  enrichCost,
+  enrichInlineChassis,
+  enrichInlineNpc,
+} from './helpers.js'
 
 export const preloadHandlebarsTemplates = async () => {
   const templatePaths = [
@@ -21,6 +27,54 @@ export const preloadHandlebarsTemplates = async () => {
   ]
 
   return loadTemplates(templatePaths)
+}
+
+export const registerHandlebarsHelpers = () => {
+  Handlebars.registerHelper('range', (range) => {
+    if (range[0] === range[1]) return range[0]
+    return '' + range[0] + ' - ' + range[1]
+  })
+
+  Handlebars.registerHelper('trPath', (path, key) => path + '.' + key)
+  Handlebars.registerHelper(
+    'statusClass',
+    (status) => CONFIG.SALVAGE.statusClasses[status],
+  )
+  Handlebars.registerHelper(
+    'statusLabel',
+    (status) => CONFIG.SALVAGE.statusLabels[status],
+  )
+  Handlebars.registerHelper('not', (condition) => !condition)
+  Handlebars.registerHelper('arrayContains', (array, element) => {
+    return array.includes(element)
+  })
+  Handlebars.registerHelper('join', (array, separator) => array.join(separator))
+  Handlebars.registerHelper('inventoryItemHeight', (slots) => {
+    slots = parseInt(slots)
+    return `calc(${slots * 1.5}rem + ${(slots - 1) * 0.5}rem + ${slots * 2}px)`
+  })
+  Handlebars.registerHelper('times', (n, content) => {
+    let result = ''
+    for (let i = 0; i < n; i++) {
+      content.data.index = i + 1
+      result += content.fn(i)
+    }
+    return result
+  })
+  Handlebars.registerHelper('any', (array) => array.length > 0)
+  Handlebars.registerHelper('crawlerUpkeepCost', (techLevel) =>
+    game.i18n.format('salvage-union.sheets.actor.crawler.upkeep.cost', {
+      level: techLevel,
+    }),
+  )
+  Handlebars.registerHelper('rollField', (value) =>
+    game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
+  )
+  Handlebars.registerHelper('wrapWithP', (value) => {
+    if (!value) return null
+    if (value.includes('<p>')) return value
+    else return `<p>${value}</p>`
+  })
 }
 
 export const registerSystemSettings = () => {
@@ -85,6 +139,16 @@ export const setupEnrichers = () => {
       // Item
       pattern: /@InlineItem\[(.+?)\](?:{(.+?)})?/gm,
       enricher: async (match) => await enrichInlineItem(match),
+    },
+    {
+      // Chassis
+      pattern: /@InlineChassis\[(.+?)\](?:{(.+?)})?/gm,
+      enricher: async (match) => await enrichInlineChassis(match),
+    },
+    {
+      // NPC
+      pattern: /@InlineNpc\[(.+?)\](?:{(.+?)})?/gm,
+      enricher: async (match) => await enrichInlineNpc(match),
     },
     {
       // Costs
