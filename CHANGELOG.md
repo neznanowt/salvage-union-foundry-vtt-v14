@@ -3,6 +3,9 @@
 ## v1.0.6
 
 - Add custom enricher for Chassis stat display
+- Add custom enricher for NPC display
+- Add banners for Compendium packs
+- Styling and Compendium fixes
 
 ## v1.0.5
 
