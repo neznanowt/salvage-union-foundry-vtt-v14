@@ -1,3 +1,5 @@
+import { wrapWithP } from './preload.js'
+
 /**
  * Send a basic label/value to the chat log
  * @param {String} label The field label
@@ -7,7 +9,7 @@
 export const fieldToChat = async (label, value) => {
   const messageTemplate = 'systems/salvage-union/templates/chat/wrapper.hbs'
   const templateContext = {
-    content: `<h3>${label}</h3><p>${value}</p>`,
+    content: `<h3>${label}</h3>${wrapWithP(value)}`,
   }
 
   const chatData = {

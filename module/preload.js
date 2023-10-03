@@ -70,11 +70,13 @@ export const registerHandlebarsHelpers = () => {
   Handlebars.registerHelper('rollField', (value) =>
     game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
   )
-  Handlebars.registerHelper('wrapWithP', (value) => {
-    if (!value) return null
-    if (value.includes('<p>')) return value
-    else return `<p>${value}</p>`
-  })
+  Handlebars.registerHelper('wrapWithP', (value) => wrapWithP(value))
+}
+
+export const wrapWithP = (value) => {
+  if (!value) return null
+  if (value.includes('<p>')) return value
+  else return `<p>${value}</p>`
 }
 
 export const registerSystemSettings = () => {
