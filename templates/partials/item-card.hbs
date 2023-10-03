@@ -1,6 +1,6 @@
 <section class="item {{item.type}} {{statusClass item.system.status}}" data-item-id="{{item.id}}">
   <h2 class="item-context-menu title {{titleClass}}" data-item-id="{{item.id}}">
-    {{#unless (or npc (eq item.type "chassis"))}}
+    {{#unless npc}}
       {{#if item.system.ap}}
         <span class="item-cost" data-tooltip="{{localize "salvage-union.sheets.items.ap"}}">
           {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=item.system.ap}}
@@ -14,7 +14,9 @@
       {{/if}}
     {{/unless}}
 
-    <span class="condensed">{{item.name}}</span>
+    <a class="condensed item-name" data-item-id="{{item.id}}">
+      {{item.name}}
+    </a>
 
     {{#if (and inChat (not (or (eq item.type "ability") (eq item.type "crawler-npc"))))}}<br />{{/if}}
 
@@ -64,10 +66,11 @@
     {{/if}}
   </h2>
 
-  <div class="item-description">
-    {{#if item.system.combinedTraits}}
-      <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
-    {{/if}}
+  {{#if item.system.combinedTraits}}
+    <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
+  {{/if}}
+
+  <div class="item-description drawer">
 
     {{#if (eq item.type "crawler-npc")}}
       <p>

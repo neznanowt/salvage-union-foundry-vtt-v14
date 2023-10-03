@@ -4,6 +4,7 @@ import {
   enrichCost,
   enrichInlineChassis,
   enrichInlineNpc,
+  wrapWithP,
 } from './helpers.js'
 
 export const preloadHandlebarsTemplates = async () => {
@@ -71,12 +72,6 @@ export const registerHandlebarsHelpers = () => {
     game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
   )
   Handlebars.registerHelper('wrapWithP', (value) => wrapWithP(value))
-}
-
-export const wrapWithP = (value) => {
-  if (!value) return null
-  if (value.includes('<p>')) return value
-  else return `<p>${value}</p>`
 }
 
 export const registerSystemSettings = () => {

@@ -1,4 +1,4 @@
-import { wrapWithP } from './preload.js'
+import { wrapWithP } from './helpers.js'
 
 /**
  * Send a basic label/value to the chat log

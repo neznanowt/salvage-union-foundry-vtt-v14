@@ -396,3 +396,14 @@ export const enrich = async (html, secrets = false) => {
 
   return html
 }
+
+/**
+ * Wrap a string in <p> tags, unless it already has them
+ * @param {String} value The value to wrap
+ * @returns The wrapped string
+ */
+export const wrapWithP = (value) => {
+  if (!value) return null
+  if (value.includes('<p>')) return value
+  else return `<p>${value}</p>`
+}

@@ -221,6 +221,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     html.find('.sendToChat').click(this._sendItemToChat.bind(this))
 
+    html.find('.item-name').click(this._toggleItem.bind(this))
+
     super.activateListeners(html)
   }
 
@@ -412,5 +414,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const result = await table.draw({ displayChat: false })
 
     return result?.results[0]?.text
+  }
+
+  _toggleItem(event) {
+    event.preventDefault()
+    $(event.currentTarget.closest('.item')).find('.drawer').slideToggle()
   }
 }
