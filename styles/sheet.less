@@ -307,6 +307,53 @@
       padding: calc(25% - 0.4rem) 1rem;
     }
   }
+
+  .inline-chassis,
+  .inline-npc .stats {
+    margin-bottom: 0.5rem;
+
+    a.content-link {
+      font-size: 1rem;
+    }
+
+    .stat {
+      position: relative;
+      .font-bold();
+
+      .value {
+        position: relative;
+        border: 2px solid @text-color;
+        border-bottom: 0;
+        font-weight: bold;
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 1rem;
+        line-height: 1.75rem;
+        text-align: center;
+        background: @bg-color;
+        z-index: 100;
+      }
+
+      &:last-child .value {
+        border-bottom: 2px solid @text-color;
+      }
+
+      .label {
+        position: absolute;
+        top: 50%;
+        left: 1.75rem;
+        padding: 0;
+        padding-left: 0.25rem;
+        transform: translate(0, -50%);
+        transform-origin: left bottom;
+        background: @text-color;
+        color: @bg-color;
+        text-transform: uppercase;
+        z-index: 10;
+        font-size: 1rem;
+      }
+    }
+  }
 }
 
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content {

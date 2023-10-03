@@ -781,6 +781,53 @@ button {
 .salvage-union.sheet .add-trait:hover i {
   color: white;
 }
+.salvage-union.sheet .inline-chassis,
+.salvage-union.sheet .inline-npc .stats {
+  margin-bottom: 0.5rem;
+}
+.salvage-union.sheet .inline-chassis a.content-link,
+.salvage-union.sheet .inline-npc .stats a.content-link {
+  font-size: 1rem;
+}
+.salvage-union.sheet .inline-chassis .stat,
+.salvage-union.sheet .inline-npc .stats .stat {
+  position: relative;
+  font-family: 'Roboto Bold';
+  font-weight: initial !important;
+}
+.salvage-union.sheet .inline-chassis .stat .value,
+.salvage-union.sheet .inline-npc .stats .stat .value {
+  position: relative;
+  border: 2px solid black;
+  border-bottom: 0;
+  font-weight: bold;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  text-align: center;
+  background: white;
+  z-index: 100;
+}
+.salvage-union.sheet .inline-chassis .stat:last-child .value,
+.salvage-union.sheet .inline-npc .stats .stat:last-child .value {
+  border-bottom: 2px solid black;
+}
+.salvage-union.sheet .inline-chassis .stat .label,
+.salvage-union.sheet .inline-npc .stats .stat .label {
+  position: absolute;
+  top: 50%;
+  left: 1.75rem;
+  padding: 0;
+  padding-left: 0.25rem;
+  transform: translate(0, -50%);
+  transform-origin: left bottom;
+  background: black;
+  color: white;
+  text-transform: uppercase;
+  z-index: 10;
+  font-size: 1rem;
+}
 .sheet.journal-entry.salvage-union-journal-sheet .journal-entry-content {
   background: white;
   color: black;
