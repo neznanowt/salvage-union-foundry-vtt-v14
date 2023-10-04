@@ -271,13 +271,12 @@ export default class SalvageUnionActor extends Actor {
         maxHeat = chassis.system.heat
       }
 
-      this.update({
-        data: {
-          sp: { max: maxSp },
-          'energy-points': { max: maxEp },
-          heat: { max: maxHeat },
-        },
-      })
+      this.system = {
+        ...this.system,
+        sp: { max: maxSp },
+        'energy-points': { max: maxEp },
+        heat: { max: maxHeat },
+      }
     }
   }
 
