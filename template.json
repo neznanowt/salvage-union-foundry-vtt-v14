@@ -31,10 +31,10 @@
       "class": "",
       "callsign": "",
       "background": "",
-      "ideal": "",
-      "flaw": "",
       "keepsake": "",
+      "keepsakeUsed": false,
       "motto": "",
+      "mottoUsed": false,
       "ability-points": {
         "value": 5,
         "max": 5

@@ -18,6 +18,7 @@
       "new-salvage": "Scrap",
       "new-salvage-description": "Something you picked up.",
       "table-loading": "Loading RollTable // Close and reopen sheet to view",
+      "toggle": "Toggle Used",
       "type": {
         "pilot": "Pilot",
         "mech": "Mech",
@@ -44,6 +45,7 @@
         "slots": "Slot Size",
         "ep": "Energy Point Cost",
         "ap": "Ability Point Cost",
+        "cost": "Cost to Activate",
         "inventory": "Inventory slots used",
         "cargo-slots": "Cargo Slots",
         "salvage-value": "Salvage Value",

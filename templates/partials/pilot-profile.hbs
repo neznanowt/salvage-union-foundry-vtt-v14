@@ -22,10 +22,16 @@
       </label>
     </td>
     <td class="profileField">
-      {{editor system.enrichedBackground target="system.background" button=true owner=owner editable=editable}}
+      {{editor
+        system.enrichedBackground
+        target="system.background"
+        button=true
+        owner=owner
+        editable=editable
+      }}
     </td>
   </tr>
-  <tr>
+  <tr class="description">
     <td>
       <label>
         {{localize "salvage-union.sheets.actor.pilot.motto"}}
@@ -40,13 +46,15 @@
           {{/if}}
         </small>
       </label>
+      <input type="checkbox" name="system.mottoUsed" {{checked system.mottoUsed}} class="pull-right"
+        style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
     </td>
     <td class="profileField">
-      <input type="text" name="system.motto" value="{{system.motto}}"
-        placeholder="{{localize "salvage-union.sheets.actor.pilot.motto"}}" />
+      <textarea name="system.motto"
+        placeholder="{{localize "salvage-union.sheets.actor.pilot.motto"}}">{{system.motto}}</textarea>
     </td>
   </tr>
-  <tr>
+  <tr class="description">
     <td>
       <label>
         {{localize "salvage-union.sheets.actor.pilot.keepsake"}}
@@ -56,21 +64,29 @@
               data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
           {{else}}
             <a class="rollProfile" data-field="keepsake"
-              data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.keepsake" )}}"><i
+              data-tooltip="{{rollField (localize "salvage-union.sheets.actor.pilot.keepsake")}}"><i
                 class="fas fa-dice-d20"></i></a>
           {{/if}}
         </small>
       </label>
+      <input type="checkbox" name="system.keepsakeUsed" {{checked system.keepsakeUsed}} class="pull-right"
+        style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
     </td>
     <td class="profileField">
-      <input type="text" name="system.keepsake" value="{{system.keepsake}}"
-        placeholder="{{localize "salvage-union.sheets.actor.pilot.keepsake"}}" />
+      <textarea name="system.keepsake"
+        placeholder="{{localize "salvage-union.sheets.actor.pilot.keepsake"}}">{{system.keepsake}}</textarea>
     </td>
   </tr>
   <tr class="description">
     <td><label>{{localize "salvage-union.sheets.actor.appearance"}}</label></td>
     <td>
-      {{editor system.enrichedAppearance target="system.appearance" button=true owner=owner editable=editable}}
+      {{editor
+        system.enrichedAppearance
+        target="system.appearance"
+        button=true
+        owner=owner
+        editable=editable
+      }}
     </td>
   </tr>
 </table>

@@ -91,7 +91,8 @@ export const removeTrait = (document, trait) => {
 export const enrichCost = async (match, _opt) => {
   const cost = match[1]
   const container = document.createElement('span')
-  container.innerHTML = `<span class="item-cost">${cost}</span>`
+  const tooltip = game.i18n.localize('salvage-union.sheets.items.cost')
+  container.innerHTML = `<span class="item-cost" data-tooltip="${tooltip}">${cost}</span>`
   return container
 }
 

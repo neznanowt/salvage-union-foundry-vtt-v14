@@ -75,7 +75,7 @@
 
         {{#if hasCost}}
           <tr>
-            <td><label for="system.ap">{{localize "salvage-union.sheets.items.ap"}}</label></td>
+            <td><label for="system.ap">{{localize "salvage-union.sheets.items.cost"}}</label></td>
             <td><input type="text" name="system.ap" value="{{ item.system.ap }}" class="center" placeholder="0"
                 maxlength="2"></td>
           </tr>
@@ -100,7 +100,7 @@
         {{#unless (eq item.type 'salvage')}}
           <tr>
             <td><label for="system.inventorySlots">{{localize "salvage-union.sheets.items.inventory"}}</label></td>
-            <td><input type="number" name="system.inventorySlots" value="{{item.system.inventorySlots}}"/></td>
+            <td><input type="number" name="system.inventorySlots" value="{{item.system.inventorySlots}}" /></td>
           </tr>
         {{/unless}}
       {{/if}}

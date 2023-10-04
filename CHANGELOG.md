@@ -1,5 +1,10 @@
 # Changelog
 
+# v1.0.7
+
+- Add checkboxes to track usage of Pilot Motto/Keepsake
+- Multi-line fields for pilot/mech profile data
+
 ## v1.0.6
 
 - Add custom enricher for Chassis stat display

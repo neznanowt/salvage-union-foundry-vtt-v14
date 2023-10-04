@@ -584,6 +584,9 @@ button {
 .salvage-union.sheet tr.description .editor .editor-content {
   padding: 1px 3px;
 }
+.salvage-union.sheet tr.description textarea {
+  font-family: 'Roboto Regular';
+}
 .salvage-union.sheet input,
 .salvage-union.sheet select,
 .salvage-union.sheet textarea {

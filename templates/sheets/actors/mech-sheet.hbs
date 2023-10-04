@@ -65,7 +65,7 @@
 
       <h2 class="title"><span class="inverted">{{localize "salvage-union.sheets.description"}}</span></h2>
       <table>
-        <tr>
+        <tr class="description">
           <td>
             <label>
               {{localize "salvage-union.sheets.actor.mech.quirk"}}
@@ -78,9 +78,9 @@
               </small>
             </label>
           </td>
-          <td><input type="text" name="system.quirk" value="{{system.quirk}}" /></td>
+          <td><textarea name="system.quirk">{{system.quirk}}</textarea></td>
         </tr>
-        <tr>
+        <tr class="description">
           <td>
             <label>
               {{localize "salvage-union.sheets.actor.appearance"}}
@@ -93,7 +93,7 @@
               </small>
             </label>
           </td>
-          <td><input type="text" name="system.appearance" value="{{system.appearance}}" /></td>
+          <td><textarea name="system.appearance">{{system.appearance}}</textarea></td>
         </tr>
       </table>
 
