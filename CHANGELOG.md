@@ -2,8 +2,9 @@
 
 # v1.0.7
 
-- Add checkboxes to track usage of Pilot Motto/Keepsake
+- Add checkboxes to track usage of Pilot Background/Motto/Keepsake
 - Multi-line fields for pilot/mech profile data
+- Collapsible item descriptions
 
 ## v1.0.6
 
