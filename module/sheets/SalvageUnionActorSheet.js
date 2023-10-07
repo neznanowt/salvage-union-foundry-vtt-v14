@@ -167,6 +167,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         context.system.chassis.system.description,
         secrets,
       )
+    if (context.system.inventory.items)
+      for (const item of context.system.inventory.items) {
+        item.enrichedDescription = await enrich(item.description, secrets)
+      }
 
     context.displayMechScrapTotal =
       this.actor.type === 'mech'

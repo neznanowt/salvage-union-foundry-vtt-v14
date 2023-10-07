@@ -1,5 +1,9 @@
 # Changelog
 
+# v1.0.8
+
+- Fix HTML enrichment on Union Crawler
+
 # v1.0.7
 
 - Add checkboxes to track usage of Pilot Background/Motto/Keepsake
