@@ -3,9 +3,11 @@
 ## v1.0.9
 
 - Update InlineNpc enricher to include chassis details for mechs
-- Update compendium entries (#25)
+- Update compendium entries
+  - [Pilot Equipment] Improvised Explosive Device description
   - [Pilot Equipment] Portable Comms Unit description
   - [Mech Module] Metal Detector
+- Fix disappearing Mech stats on descended document modification
 - Better handling of empty `<p>` tags around enrichers
 
 ## v1.0.8
