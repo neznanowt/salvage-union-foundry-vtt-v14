@@ -19,7 +19,7 @@ export const rollItemTable = async (item) => {
     }
 
     const content = await renderTemplate(messageTemplate, templateContext)
-    const chatData = await buildRollChatData(result.roll, content)
+    const chatData = buildRollChatData(result.roll, content)
 
     return ChatMessage.create(chatData)
   }

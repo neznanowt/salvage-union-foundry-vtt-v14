@@ -9,19 +9,23 @@
     <td>
       <label>
         {{localize "salvage-union.sheets.actor.pilot.background"}}
-        <small>
-          {{#if system.background}}
-            <a class="sendFieldToChat" data-field-name="background"
-              data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
-          {{else}}
-            <a class="rollProfile" data-field="background"
-              data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.background" )}}"><i
-                class="fas fa-dice-d20"></i></a>
-          {{/if}}
-        </small>
+        {{#if isOwner}}
+          <small>
+            {{#if system.background}}
+              <a class="sendFieldToChat" data-field-name="background"
+                data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
+            {{else}}
+              <a class="rollProfile" data-field="background"
+                data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.background" )}}"><i
+                  class="fas fa-dice-d20"></i></a>
+            {{/if}}
+          </small>
+        {{/if}}
       </label>
-      <input type="checkbox" name="system.backgroundUsed" {{checked system.backgroundUsed}} class="pull-right"
-        style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
+      {{#if isOwner}}
+        <input type="checkbox" name="system.backgroundUsed" {{checked system.backgroundUsed}} class="pull-right"
+          style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
+      {{/if}}
     </td>
     <td class="profileField">
       {{editor
@@ -37,19 +41,23 @@
     <td>
       <label>
         {{localize "salvage-union.sheets.actor.pilot.motto"}}
-        <small>
-          {{#if system.motto}}
-            <a class="sendFieldToChat" data-field-name="motto"
-              data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
-          {{else}}
-            <a class="rollProfile" data-field="motto"
-              data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.motto" )}}"><i
-                class="fas fa-dice-d20"></i></a>
-          {{/if}}
-        </small>
+        {{#if isOwner}}
+          <small>
+            {{#if system.motto}}
+              <a class="sendFieldToChat" data-field-name="motto"
+                data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
+            {{else}}
+              <a class="rollProfile" data-field="motto"
+                data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.motto" )}}"><i
+                  class="fas fa-dice-d20"></i></a>
+            {{/if}}
+          </small>
+        {{/if}}
       </label>
-      <input type="checkbox" name="system.mottoUsed" {{checked system.mottoUsed}} class="pull-right"
-        style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
+      {{#if isOwner}}
+        <input type="checkbox" name="system.mottoUsed" {{checked system.mottoUsed}} class="pull-right"
+          style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
+      {{/if}}
     </td>
     <td class="profileField">
       <textarea name="system.motto"
@@ -60,19 +68,23 @@
     <td>
       <label>
         {{localize "salvage-union.sheets.actor.pilot.keepsake"}}
-        <small>
-          {{#if system.keepsake}}
-            <a class="sendFieldToChat" data-field-name="keepsake"
-              data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
-          {{else}}
-            <a class="rollProfile" data-field="keepsake"
-              data-tooltip="{{rollField (localize "salvage-union.sheets.actor.pilot.keepsake")}}"><i
-                class="fas fa-dice-d20"></i></a>
-          {{/if}}
-        </small>
+        {{#if isOwner}}
+          <small>
+            {{#if system.keepsake}}
+              <a class="sendFieldToChat" data-field-name="keepsake"
+                data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
+            {{else}}
+              <a class="rollProfile" data-field="keepsake"
+                data-tooltip="{{rollField (localize "salvage-union.sheets.actor.pilot.keepsake")}}"><i
+                  class="fas fa-dice-d20"></i></a>
+            {{/if}}
+          </small>
+        {{/if}}
       </label>
-      <input type="checkbox" name="system.keepsakeUsed" {{checked system.keepsakeUsed}} class="pull-right"
-        style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
+      {{#if isOwner}}
+        <input type="checkbox" name="system.keepsakeUsed" {{checked system.keepsakeUsed}} class="pull-right"
+          style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
+      {{/if}}
     </td>
     <td class="profileField">
       <textarea name="system.keepsake"

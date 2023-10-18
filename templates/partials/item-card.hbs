@@ -18,7 +18,7 @@
       {{item.name}}
     </a>
 
-    {{#if (and inChat (not (or (eq item.type "ability") (eq item.type "crawler-npc"))))}}<br />{{/if}}
+    {{#if (and inChat (not (eq item.type "ability")))}}<br />{{/if}}
 
     {{#if (eq item.type "ability")}}
       <small class="tech-tier {{item.system.level}}"
@@ -48,17 +48,20 @@
     {{/if}}
 
     {{#unless inChat}}
-      <small>
-        <a class="sendToChat" data-item-id="{{item.id}}" data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}">
-          <i class="fas fa-comments"></i>
-        </a>
-
-        {{#if (or (eq type "module") (eq type "system") (eq type "crawler-bay"))}}
-          <a class="toggleDamage" data-item-id="{{item.id}}">
-            <i class="fas fa-tools" data-tooltip="{{localize "salvage-union.status.toggle-status"}}"></i>
+      {{#if item.isOwner}}
+        <small>
+          <a class="sendToChat" data-item-id="{{item.id}}"
+            data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}">
+            <i class="fas fa-comments"></i>
           </a>
-        {{/if}}
-      </small>
+
+          {{#if (or (eq type "module") (eq type "system") (eq type "crawler-bay"))}}
+            <a class="toggleDamage" data-item-id="{{item.id}}">
+              <i class="fas fa-tools" data-tooltip="{{localize "salvage-union.status.toggle-status"}}"></i>
+            </a>
+          {{/if}}
+        </small>
+      {{/if}}
     {{/unless}}
 
     {{#if (and item.system.status (gt item.system.status @root.activeStatus))}}

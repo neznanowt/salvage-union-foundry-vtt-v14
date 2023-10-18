@@ -258,11 +258,65 @@ export const enrichInlineNpc = async (match, _opt) => {
     }
 
     html += `<h3>@UUID[${uuid}]{${actorName}}</h3>`
-    html += `<div class="stats"><div class="stat">
+    if (actor.system.description) html += actor.system.description
+
+    html += `<div class="stats">`
+    html += `<div class="stat">
       <div class="value">${healthMax}</div>
       <div class="label">${game.i18n.localize(healthType)}</div>
-    </div></div>`
-    html += actor.system.description
+    </div>`
+
+    const chassis = actor.system.chassis
+    if (chassis) {
+      html += `<div class="stat">
+        <div class="value">${chassis.system.ep}</div>
+        <div class="label">${game.i18n.localize(
+          'salvage-union.sheets.items.chassis.ep-max',
+        )}</div>
+      </div>`
+      html += `<div class="stat">
+        <div class="value">${chassis.system.heat}</div>
+        <div class="label">${game.i18n.localize(
+          'salvage-union.sheets.items.chassis.heat-max',
+        )}</div>
+      </div>`
+      html += `<div class="stat">
+        <div class="value">${chassis.system.systemSlots}</div>
+        <div class="label">${game.i18n.localize(
+          'salvage-union.sheets.actor.mech.system-slots',
+        )}</div>
+      </div>`
+      html += `<div class="stat">
+        <div class="value">${chassis.system.moduleSlots}</div>
+        <div class="label">${game.i18n.localize(
+          'salvage-union.sheets.actor.mech.module-slots',
+        )}</div>
+      </div>`
+      html += `<div class="stat">
+        <div class="value">${actor.system.inventory.max}</div>
+        <div class="label">${game.i18n.localize(
+          'salvage-union.sheets.items.chassis.cargo-cap',
+        )}</div>
+      </div>`
+      html += `<div class="stat">
+        <div class="value">${techLevelNumber(chassis.system.techLevel)}</div>
+        <div class="label">${game.i18n.localize(
+          'salvage-union.salvage.tech-level',
+        )}</div>
+      </div>`
+      html += `<div class="stat">
+        <div class="value">${chassis.system.salvageValue}</div>
+        <div class="label">${game.i18n.localize(
+          'salvage-union.sheets.items.salvage-value',
+        )}</div>
+      </div>`
+    }
+    html += `</div>`
+
+    if (chassis) {
+      html += `<h4 class="inverted">@UUID[${chassis.uuid}]</h4>`
+      html += await enrich(chassis.system.description)
+    }
 
     for (const item of actor.system.systems || []) {
       html += enrichedItem(item)
@@ -408,3 +462,6 @@ export const wrapWithP = (value) => {
   if (value.includes('<p>')) return value
   else return `<p>${value}</p>`
 }
+
+const techLevelNumber = (techLevel) =>
+  Object.keys(CONFIG.SALVAGE.techLevels).indexOf(techLevel) + 1

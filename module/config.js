@@ -38,7 +38,6 @@ SALVAGE.defaultTokens = {
   // Items
   ability: 'systems/salvage-union/images/tokens/ability.webp',
   chassis: 'systems/salvage-union/images/tokens/chassis.webp',
-  'crawler-npc': 'systems/salvage-union/images/tokens/crawler-npc.webp',
   'crawler-bay': 'systems/salvage-union/images/tokens/crawler-bay.webp',
   equipment: 'systems/salvage-union/images/tokens/equipment.webp',
   module: 'systems/salvage-union/images/tokens/module.webp',
@@ -132,7 +131,7 @@ SALVAGE.npcHealthTypes = {
 SALVAGE.permittedItems = {
   pilot: ['ability', 'equipment', 'salvage'],
   mech: ['chassis', 'system', 'module', 'salvage'],
-  'union-crawler': ['system', 'crawler-bay', 'crawler-npc', 'salvage'],
+  'union-crawler': ['system', 'crawler-bay', 'salvage'],
   npc: ['equipment', 'npc-ability'],
   'npc-mech': ['chassis', 'system', 'module', 'salvage', 'npc-ability'],
   'bio-titan': ['npc-ability', 'salvage'],

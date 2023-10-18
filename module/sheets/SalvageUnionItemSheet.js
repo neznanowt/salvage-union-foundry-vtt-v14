@@ -103,18 +103,6 @@ export default class SalvageUnionItemSheet extends ItemSheet {
       case 'RollTable':
         updateData = { table_id: dropData.uuid }
         break
-      case 'Item':
-        const item = await fromUuid(dropData.uuid)
-        if (item.type === 'crawler-npc') {
-          updateData = {
-            npc_name: item.name,
-            npc_keepsake: item.system.keepsake,
-            npc_motto: item.system.motto,
-            npc_health: item.system.hp,
-            npc_description: item.system.description,
-          }
-        }
-        break
       default:
         break
     }

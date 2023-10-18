@@ -14,7 +14,7 @@
   <section class="body row">
     <section class="cell column">
       {{> "systems/salvage-union/templates/partials/pilot-stats.hbs"}}
-      {{> "systems/salvage-union/templates/partials/pilot-profile.hbs"}}
+      {{> "systems/salvage-union/templates/partials/pilot-profile.hbs" isOwner=actor.isOwner}}
     </section>
 
     <section id="equipment" class="cell cell-2 column">

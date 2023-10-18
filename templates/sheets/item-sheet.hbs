@@ -10,11 +10,6 @@
   </header>
 
   <section class="body column">
-    {{#if (eq item.type "crawler-npc")}}
-      <h2><span class="all-caps danger">{{localize "salvage-union.notifications.deprecation.header"}}</span></h2>
-      <p>{{localize "salvage-union.notifications.deprecation.crawler-npc"}}</p>
-      <hr />
-    {{/if}}
     <table class="values">
       {{#if hasTechLevel}}
         <tr>
@@ -103,23 +98,6 @@
             <td><input type="number" name="system.inventorySlots" value="{{item.system.inventorySlots}}" /></td>
           </tr>
         {{/unless}}
-      {{/if}}
-
-      {{#if (eq item.type "crawler-npc")}}
-        <tr>
-          <td><label for="system.keepsake">{{localize "salvage-union.sheets.actor.pilot.keepsake"}}</label></td>
-          <td colspan="2"><input type="text" name="system.keepsake" value="{{item.system.keepsake}}" /></td>
-        </tr>
-        <tr>
-          <td><label for="system.motto">{{localize "salvage-union.sheets.actor.pilot.motto"}}</label></td>
-          <td colspan="2"><input type="text" name="system.motto" value="{{item.system.motto}}" /></td>
-        </tr>
-        <tr>
-          <td><label for="system.hp.value">{{localize "salvage-union.sheets.actor.pilot.health"}}</label></td>
-          <td><input type="number" name="system.hp.value" value="{{item.system.hp.value}}" min="0"
-              max="{{item.system.hp.max}}"></td>
-          <td><input type="number" name="system.hp.max" value="{{item.system.hp.max}}"></td>
-        </tr>
       {{/if}}
     </table>
 

@@ -29,9 +29,11 @@
         <tr class="{{#if (gte system.heat.value system.heat.max)}}danger{{/if}}">
           <td>
             <label>{{localize "salvage-union.sheets.actor.mech.heat-cap"}}</label>
-            <a class="capacityRoll pull-right" data-value="{{system.heat.value}}"
-              data-tooltip="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i
-                class="fas fa-dice-d20"></i></a>
+            {{#if actor.isOwner}}
+              <a class="capacityRoll pull-right" data-value="{{system.heat.value}}"
+                data-tooltip="{{localize "salvage-union.sheets.actor.mech.roll-heat"}}"><i
+                  class="fas fa-dice-d20"></i></a>
+            {{/if}}
           </td>
           <td><input type="number" name="system.heat.value" value="{{system.heat.value}}" min="0"
               max="{{system.heat.max}}" /></td>
