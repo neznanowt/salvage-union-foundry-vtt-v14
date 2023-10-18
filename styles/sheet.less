@@ -123,6 +123,8 @@
 
     textarea {
       .font-regular();
+      font-size: 1em;
+      resize: vertical;
     }
   }
 
@@ -560,17 +562,6 @@
         font-size: 1rem;
       }
     }
-  }
-
-  .inline-chassis + p,
-  .inline-npc + p,
-  .inline-item + p,
-  .display-table + p,
-  p:has(+ .inline-chassis),
-  p:has(+ .inline-npc),
-  p:has(+ .inline-item),
-  p:has(+ .display-table) {
-    display: none;
   }
 }
 

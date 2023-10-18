@@ -1,10 +1,18 @@
 # Changelog
 
-# v1.0.8
+## v1.0.9
+
+- Update InlineNpc enricher to include chassis details for mechs
+- Update compendium entries (#25)
+  - [Pilot Equipment] Portable Comms Unit description
+  - [Mech Module] Metal Detector
+- Better handling of empty `<p>` tags around enrichers
+
+## v1.0.8
 
 - Fix HTML enrichment on Union Crawler
 
-# v1.0.7
+## v1.0.7
 
 - Add checkboxes to track usage of Pilot Background/Motto/Keepsake
 - Multi-line fields for pilot/mech profile data

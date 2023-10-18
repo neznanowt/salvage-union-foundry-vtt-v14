@@ -97,8 +97,7 @@
       "system",
       "module",
       "salvage",
-      "crawler-bay",
-      "crawler-npc"
+      "crawler-bay"
     ],
     "templates": {
       "has-description": {
@@ -173,12 +172,6 @@
       "npc_health": { "value": 4, "max": 4 },
       "npc_motto": "",
       "npc_keepsake": ""
-    },
-    "crawler-npc": {
-      "templates": ["has-description"],
-      "hp": { "value": 4, "max": 4 },
-      "motto": "",
-      "keepsake": ""
     }
   }
 }

@@ -162,8 +162,7 @@
       "drop-item-rejected": "{item} items are not permitted on {actor} Actors",
       "drop-item-max": "Only one {type} item is permitted on this Actor",
       "deprecation": {
-        "header": "Deprecation warning",
-        "crawler-npc": "This Item Type will be removed in a future update. Crawler NPC details can now be included directly on Crawler Bay Items."
+        "header": "Deprecation warning"
       }
     },
     "chat": {

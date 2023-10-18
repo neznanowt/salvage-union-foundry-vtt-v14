@@ -8,14 +8,17 @@
       <small class="salvage-value" data-tooltip="{{localize "salvage-union.sheets.items.salvage-value"}}">
         {{item.system.salvageValue}}
       </small>
-      <small>
-        <a class="sendToChat" data-item-id="{{item.id}}" data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}">
-          <i class="fas fa-comments"></i>
-        </a>
-        <a class="toggleDamage" data-item-id="{{item.id}}">
-          <i class="fas fa-tools" data-tooltip="{{localize "salvage-union.status.toggle-status"}}"></i>
-        </a>
-      </small>
+      {{#if item.isOwner}}
+        <small>
+          <a class="sendToChat" data-item-id="{{item.id}}"
+            data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}">
+            <i class="fas fa-comments"></i>
+          </a>
+          <a class="toggleDamage" data-item-id="{{item.id}}">
+            <i class="fas fa-tools" data-tooltip="{{localize "salvage-union.status.toggle-status"}}"></i>
+          </a>
+        </small>
+      {{/if}}
 
       {{#if (and item.system.status (gt item.system.status @root.activeStatus))}}
         <small class="inverted all-caps status">{{localize (statusLabel item.system.status)}}</small>
