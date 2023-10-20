@@ -2,13 +2,15 @@
   <h2 class="item-context-menu title {{titleClass}}" data-item-id="{{item.id}}">
     {{#unless npc}}
       {{#if item.system.ap}}
-        <span class="item-cost" data-tooltip="{{localize "salvage-union.sheets.items.cost"}}">
+        <span class="item-cost" data-cost="{{displayCost item.system.ap 'AP'}}"
+          data-tooltip="{{localize "salvage-union.sheets.items.cost"}}">
           {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=item.system.ap}}
         </span>
       {{/if}}
 
       {{#if item.system.ep}}
-        <span class="item-cost" data-tooltip="{{localize "salvage-union.sheets.items.cost"}}">
+        <span class="item-cost" data-cost="{{displayCost item.system.ep 'EP'}}"
+          data-tooltip="{{localize "salvage-union.sheets.items.cost"}}">
           {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=item.system.ep}}
         </span>
       {{/if}}
@@ -73,7 +75,7 @@
     <p><strong>{{join item.system.combinedTraits " // "}}</strong></p>
   {{/if}}
 
-  <div class="item-description drawer">
+  <div class="item-description drawer {{#unless item.system.visible}}hidden{{/unless}}">
 
     {{#if (eq item.type "crawler-npc")}}
       <p>
