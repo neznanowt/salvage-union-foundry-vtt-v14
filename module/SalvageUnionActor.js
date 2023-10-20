@@ -278,7 +278,7 @@ export default class SalvageUnionActor extends Actor {
           max: maxSp,
         },
         'energy-points': {
-          value: Helpers.clamp(this.system['energy-points'].value, maxEp),
+          value: Helpers.clamp(this.system.ep.value, maxEp),
           max: maxEp,
         },
         heat: {

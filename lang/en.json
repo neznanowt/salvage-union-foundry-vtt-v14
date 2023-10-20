@@ -158,16 +158,6 @@
         }
       }
     },
-    "dialog": {
-      "spendCost": {
-        "title": "Activate {type}",
-        "label": "Spend <strong>{cost}</strong> to activate <strong>{ability}</strong>?",
-        "placeholderItem": "Item",
-        "error": "<span class=\"condensed\">ERROR: Insufficient {denomination} to activate</span>"
-      },
-      "submit": "Submit",
-      "cancel": "Cancel"
-    },
     "notifications": {
       "drop-item-rejected": "{item} items are not permitted on {actor} Actors",
       "drop-item-max": "Only one {type} item is permitted on this Actor",

@@ -83,13 +83,6 @@ button {
 #chat-form textarea {
   font-family: 'Roboto Regular';
 }
-.condensed {
-  font-family: 'Roboto Condensed';
-  font-weight: initial !important;
-}
-.salvage-dialog button.dialog-button.normal.default.bright {
-  background: #f68a50;
-}
 .salvage-union {
   font-family: 'Roboto Regular';
   background: white;
@@ -102,6 +95,10 @@ button {
   font-weight: initial !important;
   border: none;
   margin: 0.5rem 0;
+}
+.salvage-union .condensed {
+  font-family: 'Roboto Condensed';
+  font-weight: initial !important;
 }
 .salvage-union p {
   margin: 0 0 0.5rem;
@@ -258,9 +255,6 @@ button {
 }
 .salvage-union .item {
   margin-bottom: 1.25rem;
-}
-.salvage-union .item .hidden {
-  display: none;
 }
 .salvage-union .item-cost {
   background-image: url('images/ap-ep-bg.webp');
