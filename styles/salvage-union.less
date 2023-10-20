@@ -22,6 +22,14 @@
   .font-regular();
 }
 
+.condensed {
+  .font-condensed();
+}
+
+.salvage-dialog button.dialog-button.normal.default.bright {
+  background: @coral;
+}
+
 .salvage-union {
   .font-regular();
   background: @bg-color;
@@ -33,10 +41,6 @@
     .font-black();
     border: none;
     margin: 0.5rem 0;
-  }
-
-  .condensed {
-    .font-condensed();
   }
 
   p {
@@ -194,6 +198,10 @@
 
   .item {
     margin-bottom: 1.25rem;
+
+    .hidden {
+      display: none;
+    }
   }
 
   .item-cost {

@@ -211,6 +211,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         if (['pilot', 'mech'].includes(this.actor.type)) {
           html.find('.sendFieldToChat').click(this._sendFieldToChat.bind(this))
           html.find('.rollProfile').click(this._rollProfileField.bind(this))
+          html.find('.item-cost').click(this._subtractCost.bind(this))
         }
 
         html.find('.add-salvage').click(this._addSalvage.bind(this))
@@ -420,8 +421,137 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     return result?.results[0]?.text
   }
 
-  _toggleItem(event) {
+  async _subtractCost(event) {
     event.preventDefault()
-    $(event.currentTarget.closest('.item')).find('.drawer').slideToggle()
+    const { cost } = event.currentTarget.dataset
+    const itemId = event.currentTarget.closest('.item')?.dataset.itemId
+    const item = this.actor.items.get(itemId)
+
+    const [fullCost, costNumber, costDenomination] =
+      cost.match(/([\dX])([EAX]P)/)
+
+    const typeToSubtract =
+      costDenomination === 'AP' ? 'ability-points' : 'energy-points'
+
+    const currentValue = this.actor.system[typeToSubtract].value
+
+    if (currentValue < parseInt(costNumber)) {
+      ui.notifications.error(
+        game.i18n.format('salvage-union.dialog.spendCost.error', {
+          denomination: costDenomination,
+        }),
+      )
+      return
+    }
+
+    const data = await this.fetchCostData(
+      fullCost,
+      costNumber,
+      costDenomination,
+      item,
+      currentValue,
+    )
+
+    if (data.cost > currentValue) {
+      ui.notifications.error(
+        game.i18n.format('salvage-union.dialog.spendCost.error', {
+          denomination: costDenomination,
+        }),
+      )
+      return
+    }
+
+    if (data.cancelled) return
+
+    this.actor.update({
+      system: {
+        [typeToSubtract]: {
+          value: currentValue - data.cost,
+        },
+      },
+    })
+  }
+
+  async fetchCostData(fullCost, costNumber, costDenomination, item, maxSpend) {
+    const template =
+      'systems/salvage-union/templates/dialog/subtract-cost-dialog.hbs'
+
+    const label = game.i18n.format('salvage-union.dialog.spendCost.label', {
+      cost: fullCost,
+      ability:
+        item?.name ||
+        game.i18n.localize('salvage-union.dialog.spendCost.placeholderItem'),
+    })
+
+    const requireInput = costNumber === 'X'
+
+    const html = await renderTemplate(template, {
+      label: label,
+      maxSpend: maxSpend,
+      costNumber: requireInput ? 1 : costNumber,
+      costDenomination: costDenomination,
+      requireInput: requireInput,
+    })
+
+    const type = game.i18n.localize(`salvage-union.sheets.type.${item?.type}`)
+    const title = game.i18n.format('salvage-union.dialog.spendCost.title', {
+      type: type,
+    })
+
+    return new Promise((resolve) => {
+      const data = {
+        title: title,
+        content: html,
+        buttons: {
+          normal: {
+            label: `<i class="fas fa-check"></i> ${game.i18n.localize(
+              'salvage-union.dialog.submit',
+            )}`,
+            callback: (html) => resolve(this.processSpendCost(html)),
+          },
+          cancel: {
+            label: `<i class="fas fa-times"></i> ${game.i18n.localize(
+              'salvage-union.dialog.cancel',
+            )}`,
+            callback: (_html) => resolve({ cancelled: true }),
+          },
+        },
+        default: 'normal',
+        close: () => resolve({ cancelled: true }),
+      }
+      new Dialog(data, { classes: ['dialog', 'salvage-dialog'] }).render(true)
+    })
+  }
+
+  processSpendCost(html) {
+    const form = html[0].querySelector('form')
+    return { cost: parseInt(form.cost.value) }
+  }
+
+  async _toggleItem(event) {
+    event.preventDefault()
+    const itemElement = event.currentTarget.closest('.item')
+    const itemId = itemElement.dataset.itemId
+    $(itemElement)
+      .find('.drawer')
+      .slideToggle({
+        done: () => {
+          this.toggleVisibility(itemId)
+        },
+      })
+  }
+
+  toggleVisibility(itemId) {
+    const item = this.actor.items.get(itemId)
+
+    if (item) {
+      const visible = !item.system.visible ? false : true
+
+      item.update({
+        system: {
+          visible: !visible,
+        },
+      })
+    }
   }
 }

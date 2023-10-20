@@ -72,6 +72,9 @@ export const registerHandlebarsHelpers = () => {
     game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
   )
   Handlebars.registerHelper('wrapWithP', (value) => wrapWithP(value))
+  Handlebars.registerHelper('displayCost', (cost, unit) =>
+    [cost, unit].join(''),
+  )
 }
 
 export const registerSystemSettings = () => {
