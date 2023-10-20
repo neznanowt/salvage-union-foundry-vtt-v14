@@ -92,7 +92,7 @@ export const enrichCost = async (match, _opt) => {
   const cost = match[1]
   const container = document.createElement('span')
   const tooltip = game.i18n.localize('salvage-union.sheets.items.cost')
-  container.innerHTML = `<span class="item-cost" data-cost="${cost}" data-tooltip="${tooltip}">${cost}</span>`
+  container.innerHTML = `<span class="item-cost" data-tooltip="${tooltip}">${cost}</span>`
   return container
 }
 
