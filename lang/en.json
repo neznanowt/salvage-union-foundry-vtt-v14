@@ -49,6 +49,13 @@
         "inventory": "Inventory slots used",
         "cargo-slots": "Cargo Slots",
         "salvage-value": "Salvage Value",
+        "uses": {
+          "label": "Uses",
+          "current": "Current",
+          "maximum": "Maximum",
+          "trait": "Uses ({value})",
+          "tooltip": "Click to decrement, right-click to reset"
+        },
         "level": {
           "label": "Ability Level",
           "core": "Core",
@@ -158,6 +165,17 @@
         }
       }
     },
+    "dialog": {
+      "spendCost": {
+        "title": "Activate {type}",
+        "label": "Spend <strong>{cost}</strong> to activate <strong>{ability}</strong>?",
+        "placeholderItem": "Item",
+        "error": "<span class=\"condensed\">ERROR: Insufficient {denomination} to activate</span>",
+        "amount": "Amount to spend"
+      },
+      "submit": "Confirm",
+      "cancel": "Cancel"
+    },
     "notifications": {
       "drop-item-rejected": "{item} items are not permitted on {actor} Actors",
       "drop-item-max": "Only one {type} item is permitted on this Actor",
@@ -171,7 +189,8 @@
       "roll-result-target": "Target: {target} // Result: {roll}",
       "heat-roll": "Heat Check",
       "heat-pass": "<p>Pass!</p>",
-      "heat-fail": "<p>Your Reactor has overloaded! Roll on the @UUID[{macro}] to see what happens to your Mech.</p>"
+      "heat-fail": "<p>Your Reactor has overloaded! Roll on the @UUID[{macro}] to see what happens to your Mech.</p>",
+      "spendMessage": "<strong>@UUID[{actorId}]</strong> spends <strong>{cost}</strong> to activate @UUID[{itemId}]."
     },
     "salvage": {
       "tech-level": "Tech Level",
@@ -180,7 +199,9 @@
       "T3": "TECH 3",
       "T4": "TECH 4",
       "T5": "TECH 5",
-      "T6": "TECH 6"
+      "T6": "TECH 6",
+      "TB": "BIOTECH",
+      "N": "NANITE"
     },
     "status": {
       "active": "Active",

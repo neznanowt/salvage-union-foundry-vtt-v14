@@ -92,7 +92,7 @@ export const enrichCost = async (match, _opt) => {
   const cost = match[1]
   const container = document.createElement('span')
   const tooltip = game.i18n.localize('salvage-union.sheets.items.cost')
-  container.innerHTML = `<span class="item-cost" data-tooltip="${tooltip}">${cost}</span>`
+  container.innerHTML = `<span class="item-cost" data-cost="${cost}" data-tooltip="${tooltip}">${cost}</span>`
   return container
 }
 
@@ -150,8 +150,12 @@ export const enrichInlineItem = async (match, _opt) => {
     }
 
     if (item.system.combinedTraits.length > 0) {
-      const traits = item.system.combinedTraits.join(glue)
-      html += ` ${traits}`
+      const traits = [...item.system.combinedTraits]
+
+      if (parseInt(item.system.uses?.max) > 0)
+        traits.push(usesTraitDisplay(item.system.uses?.max, false))
+
+      html += `${traits.join(glue)}`
     }
   }
   container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
@@ -349,7 +353,11 @@ export const enrichInlineNpc = async (match, _opt) => {
 const enrichedItem = (item) => {
   let html = `<h4 class="title">@UUID[${item.uuid}]{${item.name}}</h4>`
   if (item.system.combinedTraits) {
-    html += `<p><em>${item.system.combinedTraits.join(' // ')}</em></p>`
+    const traits = [...item.system.combinedTraits]
+    if (parseInt(item.system.uses?.max) > 0)
+      traits.push(usesTraitDisplay(item.system.uses?.max, false))
+
+    html += `<p><em>${traits.join(' // ')}</em></p>`
   }
   return html
 }
@@ -465,3 +473,18 @@ export const wrapWithP = (value) => {
 
 const techLevelNumber = (techLevel) =>
   Object.keys(CONFIG.SALVAGE.techLevels).indexOf(techLevel) + 1
+
+export const usesTraitDisplay = (uses, link = true) => {
+  let html = ''
+  if (link)
+    html += `<a class="uses" data-tooltip="${game.i18n.localize(
+      'salvage-union.sheets.items.uses.tooltip',
+    )}">`
+
+  html += game.i18n.format('salvage-union.sheets.items.uses.trait', {
+    value: uses,
+  })
+
+  if (link) html += '</a>'
+  return html
+}

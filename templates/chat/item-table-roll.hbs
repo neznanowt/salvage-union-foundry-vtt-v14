@@ -7,7 +7,7 @@
         </span>
       {{/if}}
 
-      {{#if (gt system.ep 0)}}
+      {{#if (and (gt system.ep 0) (not (eq type 'chassis')))}}
         <span class="item-cost" data-tooltip="{{localize 'salvage-union.sheets.items.cost'}}">
           {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=system.ep}}
         </span>

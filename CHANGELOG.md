@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.0
+
+- Adds dialog for spending AP/EP when the Cost is clicked from a Pilot or Mech sheet
+  - Send chat message on confirm
+- Track which Items on a sheet have been collapsed
+- Add `uses` fields to various Items to replace the `Uses (X)` custom Traits
+  - On an Actor sheet, click on the trait to decrease the remaining uses, right-click to reset
+- Adds "BIOTECH" tech level for We Were Here First items
+- Adds "NANITE" tech level for False Flag items
+- Replaces reference to `ep` with `energy-points` in `SalvageUnionActor#updateMaximums`
+- Moves some CSS around to make it more widely useful
+
 ## v1.0.9
 
 - Update InlineNpc enricher to include chassis details for mechs

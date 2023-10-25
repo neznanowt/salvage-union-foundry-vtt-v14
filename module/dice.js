@@ -13,6 +13,7 @@ export const rollItemTable = async (item) => {
     const templateContext = {
       name: item.name,
       result: result.results[0],
+      type: item.type,
       system: item.system,
       roll: result.roll,
       activeStatus: CONFIG.SALVAGE.statusTypes.ACTIVE,
