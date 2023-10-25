@@ -27,7 +27,27 @@ Hooks.once('init', function () {
 
   CONFIG.SALVAGE = SALVAGE
   CONFIG.Item.documentClass = SalvageUnionItem
+  CONFIG.Item.typeIcons = {
+    equipment: 'fas fa-screwdriver-wrench',
+    ability: 'fas fa-person-running fa-flip-vertical',
+    'npc-ability': 'fas fa-person-running fa-flip-vertical',
+    chassis: 'fas fa-robot',
+    system: 'fas fa-gear',
+    module: 'fas fa-microchip',
+    salvage: 'fas fa-gears',
+    'crawler-bay': 'fas fa-pipe-valve',
+  }
+
   CONFIG.Actor.documentClass = SalvageUnionActor
+  CONFIG.Actor.typeIcons = {
+    pilot: 'fas fa-user-headset',
+    mech: 'fas fa-user-robot',
+    'union-crawler': 'fa-solid fa-conveyor-belt-boxes',
+    npc: 'fas fa-user',
+    'npc-mech': 'fas fa-user-robot',
+    'bio-titan': 'fas fa-spaghetti-monster-flying',
+    vehicle: 'fas fa-truck-pickup',
+  }
 
   if (game.settings.get('salvage-union', 'customStatuses')) {
     CONFIG.statusEffects = SALVAGE.statusEffects

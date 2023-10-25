@@ -83,6 +83,20 @@ button {
 #chat-form textarea {
   font-family: 'Roboto Regular';
 }
+.condensed {
+  font-family: 'Roboto Condensed';
+  font-weight: initial !important;
+}
+.salvage-dialog label {
+  text-align: right;
+  line-height: 1.5rem;
+}
+.salvage-dialog .lh15 {
+  line-height: 1.5rem;
+}
+.salvage-dialog button.dialog-button.normal.default.bright {
+  background: #f68a50;
+}
 .salvage-union {
   font-family: 'Roboto Regular';
   background: white;
@@ -95,10 +109,6 @@ button {
   font-weight: initial !important;
   border: none;
   margin: 0.5rem 0;
-}
-.salvage-union .condensed {
-  font-family: 'Roboto Condensed';
-  font-weight: initial !important;
 }
 .salvage-union p {
   margin: 0 0 0.5rem;
@@ -256,6 +266,9 @@ button {
 .salvage-union .item {
   margin-bottom: 1.25rem;
 }
+.salvage-union .item .hidden {
+  display: none;
+}
 .salvage-union .item-cost {
   background-image: url('images/ap-ep-bg.webp');
   background-position: center right;
@@ -335,6 +348,7 @@ button {
   display: flex;
   flex: 0;
   flex-direction: row;
+  column-gap: 1rem;
 }
 .salvage-union .column {
   display: flex;
@@ -346,10 +360,6 @@ button {
 }
 .salvage-union .cell {
   flex: 1;
-  margin-right: 1rem;
-}
-.salvage-union .cell:last-child {
-  margin-right: 0;
 }
 .salvage-union .cell.cell-0 {
   flex: 0 !important;
@@ -611,6 +621,10 @@ button {
 .salvage-union.sheet table tr td input,
 .salvage-union.sheet table tr td select {
   width: calc(100% - 2px);
+}
+.salvage-union.sheet table tr td input.half-width,
+.salvage-union.sheet table tr td select.half-width {
+  width: calc(50% - 3px);
 }
 .salvage-union.sheet table tr td input[type='number'],
 .salvage-union.sheet table tr td select {

@@ -22,6 +22,25 @@
   .font-regular();
 }
 
+.condensed {
+  .font-condensed();
+}
+
+.salvage-dialog {
+  label {
+    text-align: right;
+    line-height: 1.5rem;
+  }
+
+  .lh15 {
+    line-height: 1.5rem;
+  }
+
+  button.dialog-button.normal.default.bright {
+    background: @coral;
+  }
+}
+
 .salvage-union {
   .font-regular();
   background: @bg-color;
@@ -33,10 +52,6 @@
     .font-black();
     border: none;
     margin: 0.5rem 0;
-  }
-
-  .condensed {
-    .font-condensed();
   }
 
   p {
@@ -194,6 +209,10 @@
 
   .item {
     margin-bottom: 1.25rem;
+
+    .hidden {
+      display: none;
+    }
   }
 
   .item-cost {
@@ -231,6 +250,7 @@
     display: flex;
     flex: 0;
     flex-direction: row;
+    column-gap: 1rem;
   }
 
   .column {
@@ -245,11 +265,6 @@
 
   .cell {
     flex: 1;
-    margin-right: 1rem;
-
-    &:last-child {
-      margin-right: 0;
-    }
 
     &.cell-0 {
       flex: 0 !important;

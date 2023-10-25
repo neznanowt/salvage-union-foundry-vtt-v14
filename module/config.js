@@ -7,6 +7,8 @@ SALVAGE.techLevels = {
   T4: 'salvage-union.salvage.T4',
   T5: 'salvage-union.salvage.T5',
   T6: 'salvage-union.salvage.T6',
+  TB: 'salvage-union.salvage.TB',
+  N: 'salvage-union.salvage.N',
 }
 
 SALVAGE.statusTypes = {
@@ -122,6 +124,14 @@ SALVAGE.itemsWithAction = [
 ]
 
 SALVAGE.itemsWithCost = ['ability', 'equipment', 'module', 'system']
+
+SALVAGE.itemsWithUses = [
+  'ability',
+  'equipment',
+  'module',
+  'npc-ability',
+  'system',
+]
 
 SALVAGE.npcHealthTypes = {
   hp: 'pilot.health',

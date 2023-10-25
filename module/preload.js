@@ -5,6 +5,7 @@ import {
   enrichInlineChassis,
   enrichInlineNpc,
   wrapWithP,
+  usesTraitDisplay,
 } from './helpers.js'
 
 export const preloadHandlebarsTemplates = async () => {
@@ -72,6 +73,17 @@ export const registerHandlebarsHelpers = () => {
     game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
   )
   Handlebars.registerHelper('wrapWithP', (value) => wrapWithP(value))
+  Handlebars.registerHelper('displayCost', (cost, unit) =>
+    [cost, unit].join(''),
+  )
+
+  Handlebars.registerHelper('displayTraits', (traits, uses) => {
+    const displayTraits = [...traits]
+    if (parseInt(uses?.max) > 0) {
+      displayTraits.push(usesTraitDisplay(uses?.value))
+    }
+    return displayTraits.join(' // ')
+  })
 }
 
 export const registerSystemSettings = () => {

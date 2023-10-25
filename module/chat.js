@@ -7,18 +7,18 @@ import { wrapWithP } from './helpers.js'
  * @returns
  */
 export const fieldToChat = async (label, value) => {
-  const messageTemplate = 'systems/salvage-union/templates/chat/wrapper.hbs'
-  const templateContext = {
-    content: `<h3>${label}</h3>${wrapWithP(value)}`,
-  }
+  basicChatMessage(`<h3>${label}</h3>${wrapWithP(value)}`)
+}
 
+export const basicChatMessage = async (html) => {
+  const messageTemplate = 'systems/salvage-union/templates/chat/wrapper.hbs'
+  const templateContext = { content: wrapWithP(html) }
   const chatData = {
     user: game.user._id,
     speaker: ChatMessage.getSpeaker(),
     content: await renderTemplate(messageTemplate, templateContext),
   }
-
-  return ChatMessage.create(chatData)
+  ChatMessage.create(chatData)
 }
 
 /**

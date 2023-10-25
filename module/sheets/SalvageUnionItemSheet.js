@@ -45,6 +45,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     context.hasDamage = CONFIG.SALVAGE.itemsWithDamage.includes(itemType)
     context.hasRange = CONFIG.SALVAGE.itemsWithRange.includes(itemType)
     context.hasAction = CONFIG.SALVAGE.itemsWithAction.includes(itemType)
+    context.hasUses = CONFIG.SALVAGE.itemsWithUses.includes(itemType)
 
     context.hasTraits = CONFIG.SALVAGE.itemsWithTraits.includes(itemType)
     context.traits = this.item.system.traits

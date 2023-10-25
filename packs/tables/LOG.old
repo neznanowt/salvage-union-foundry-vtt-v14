@@ -1,8 +1,8 @@
-2023/10/18-10:31:32.680 4ac4 Recovering log #398
-2023/10/18-10:31:32.685 4ac4 Delete type=0 #398
-2023/10/18-10:31:32.685 4ac4 Delete type=3 #359
-2023/10/18-10:56:24.530 3e60 Level-0 table #403: started
-2023/10/18-10:56:24.530 3e60 Level-0 table #403: 0 bytes OK
-2023/10/18-10:56:24.533 3e60 Delete type=0 #401
-2023/10/18-10:56:24.540 3e60 Manual compaction at level-0 from '!folders!0Lnehy5ajsdBauMc' @ 72057594037927935 : 1 .. '!tables.results!zZsm99OmZeHOsqBX.RTtMNM4SvjNSpEly' @ 0 : 0; will stop at (end)
-2023/10/18-10:56:24.540 3e60 Manual compaction at level-1 from '!folders!0Lnehy5ajsdBauMc' @ 72057594037927935 : 1 .. '!tables.results!zZsm99OmZeHOsqBX.RTtMNM4SvjNSpEly' @ 0 : 0; will stop at (end)
+2023/10/24-21:11:01.450 319c Recovering log #443
+2023/10/24-21:11:01.456 319c Delete type=0 #443
+2023/10/24-21:11:01.456 319c Delete type=3 #441
+2023/10/24-21:13:05.312 5170 Level-0 table #448: started
+2023/10/24-21:13:05.312 5170 Level-0 table #448: 0 bytes OK
+2023/10/24-21:13:05.314 5170 Delete type=0 #446
+2023/10/24-21:13:05.318 5170 Manual compaction at level-0 from '!folders!0Lnehy5ajsdBauMc' @ 72057594037927935 : 1 .. '!tables.results!zZsm99OmZeHOsqBX.RTtMNM4SvjNSpEly' @ 0 : 0; will stop at (end)
+2023/10/24-21:13:05.324 5170 Manual compaction at level-1 from '!folders!0Lnehy5ajsdBauMc' @ 72057594037927935 : 1 .. '!tables.results!zZsm99OmZeHOsqBX.RTtMNM4SvjNSpEly' @ 0 : 0; will stop at (end)

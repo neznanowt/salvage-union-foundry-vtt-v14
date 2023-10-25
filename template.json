@@ -103,6 +103,9 @@
       "has-description": {
         "description": ""
       },
+      "canToggle": {
+        "visible": true
+      },
       "has-traits": {
         "traits": []
       },
@@ -121,26 +124,52 @@
         "cargo": 0,
         "salvageValue": 1,
         "status": 0
+      },
+      "has-uses": {
+        "uses": {
+          "value": 0,
+          "max": 0
+        }
       }
     },
     "equipment": {
-      "templates": ["pilot-item", "has-description", "rollable", "has-traits"],
+      "templates": [
+        "pilot-item",
+        "has-description",
+        "rollable",
+        "has-traits",
+        "canToggle",
+        "has-uses"
+      ],
       "range": "",
       "action": "",
       "damage": ""
     },
     "ability": {
-      "templates": ["pilot-item", "has-description", "rollable", "has-traits"],
+      "templates": [
+        "pilot-item",
+        "has-description",
+        "rollable",
+        "has-traits",
+        "canToggle",
+        "has-uses"
+      ],
       "inventorySlots": 0,
       "level": "core",
       "range": "",
       "action": ""
     },
     "npc-ability": {
-      "templates": ["has-description", "rollable", "has-traits"]
+      "templates": [
+        "has-description",
+        "rollable",
+        "has-traits",
+        "canToggle",
+        "has-uses"
+      ]
     },
     "chassis": {
-      "templates": ["has-description", "rollable", "mech-item"],
+      "templates": ["has-description", "rollable", "mech-item", "canToggle"],
       "size": "standard",
       "displayName": "",
       "sp": 0,
@@ -148,13 +177,27 @@
       "moduleSlots": 0
     },
     "system": {
-      "templates": ["mech-item", "has-description", "rollable", "has-traits"],
+      "templates": [
+        "mech-item",
+        "has-description",
+        "rollable",
+        "has-traits",
+        "canToggle",
+        "has-uses"
+      ],
       "range": "",
       "action": "",
       "damage": ""
     },
     "module": {
-      "templates": ["mech-item", "has-description", "rollable", "has-traits"],
+      "templates": [
+        "mech-item",
+        "has-description",
+        "rollable",
+        "has-traits",
+        "canToggle",
+        "has-uses"
+      ],
       "range": "",
       "action": "",
       "damage": ""
@@ -165,7 +208,7 @@
       "techLevel": "T1"
     },
     "crawler-bay": {
-      "templates": ["has-description", "rollable"],
+      "templates": ["has-description", "rollable", "canToggle"],
       "status": 0,
       "npc_name": "",
       "npc_description": "",
