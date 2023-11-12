@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1
+
+- Fix Chassis stat application
+
 ## v1.1.0
 
 - Adds dialog for spending AP/EP when the Cost is clicked from a Pilot or Mech sheet
