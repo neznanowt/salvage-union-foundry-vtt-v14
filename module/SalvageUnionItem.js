@@ -70,6 +70,9 @@ export default class SalvageUnionItem extends Item {
     }
 
     this.system.inventorySlots ||= 0
+
+    if (['ability', 'npc-ability'].includes(this.type))
+      this.system.status = CONFIG.SALVAGE.statusTypes.ACTIVE
   }
 
   /**
