@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.2
+
+- Add an inline roll button when an Item with a RollTable is collapsed
+- Fix chassis calculation on NPC mechs
+
 ## v1.1.1
 
 - Fix Chassis stat application
