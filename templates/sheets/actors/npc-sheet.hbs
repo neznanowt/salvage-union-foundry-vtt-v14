@@ -43,7 +43,7 @@
         {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.equipment npc=true hideDescription=true}}
       {{/if}}
       {{#if system.abilities}}
-        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.abilities npc=true}}
+        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.abilities npc=true hideDescription=true}}
       {{/if}}
 
       {{> "systems/salvage-union/templates/partials/salvage.hbs" salvage=system.salvage }}
