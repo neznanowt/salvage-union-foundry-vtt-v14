@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.3
+
+- Add `SalvageUnionItem#inlineAbilities()` method to parse out the name and cost of abilities within an item's description
+
 ## v1.1.2
 
 - Add an inline roll button when an Item with a RollTable is collapsed
