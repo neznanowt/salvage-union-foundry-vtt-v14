@@ -96,4 +96,14 @@ export default class SalvageUnionItem extends Item {
     chatData.content = await renderTemplate(this.chatTemplate, cardData)
     return ChatMessage.create(chatData)
   }
+
+  inlineAbilities() {
+    const regex = /<h[\d]>{cost=(?<cost>[\dX]+[EAX]P)}\s*(?<name>.+)<\/h[\d]>/gm
+    const matches = this.system.description.matchAll(regex)
+    const abilities = []
+    for (const match of matches) {
+      abilities.push(match.groups)
+    }
+    return abilities
+  }
 }
