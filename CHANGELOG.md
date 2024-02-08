@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.4
+
+- Allow Pilot Actors to switch from HP to SP (#31)
+- Display full description on NPC sheets and in chat (#32)
+
 ## v1.1.3
 
 - Add `SalvageUnionItem#inlineAbilities()` method to parse out the name and cost of abilities within an item's description

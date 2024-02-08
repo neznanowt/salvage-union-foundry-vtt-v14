@@ -109,6 +109,8 @@
         "inventory": "Inventory",
         "appearance": "Appearance",
         "roll-field": "Roll {field}",
+        "hp": "Health",
+        "sp": "Structure Pts.",
         "mech": {
           "spec": "Spec",
           "structure": "Structure Pts.",

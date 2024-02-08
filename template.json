@@ -42,7 +42,8 @@
       },
       "inventorySlots": 6,
       "skillPoints": 0,
-      "appearance": ""
+      "appearance": "",
+      "healthType": "hp"
     },
     "mech": {
       "templates": ["has-sp", "has-description"],

@@ -53,12 +53,12 @@
     <section class="cell equipment">
       {{#if (any system.systems)}}
         <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.systems"}}</span></h2>
-        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems npc=true hideDescription=true}}
+        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.systems npc=true}}
       {{/if}}
 
       {{#if (any system.modules)}}
         <h2><span class="inverted">{{localize "salvage-union.sheets.actor.mech.modules"}}</span></h2>
-        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.modules npc=true hideDescription=true}}
+        {{> "systems/salvage-union/templates/partials/item-list.hbs" items=system.modules npc=true}}
       {{/if}}
 
       {{#if (gt system.inventory.value 0)}}

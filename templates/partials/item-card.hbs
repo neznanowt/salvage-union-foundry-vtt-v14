@@ -63,7 +63,7 @@
             </a>
           {{/if}}
 
-          {{#if (and item.system.table_id (or (and npc hideDescription) (not item.system.visible)) (eq item.system.status @root.activeStatus))}}
+          {{#if (and item.system.table_id (not item.system.visible))}}
             <a class="inverted rollable-table-roll all-caps" data-item-id="{{item.id}}">
               {{localize "salvage-union.common.roll"}}
             </a>
@@ -81,7 +81,7 @@
     <p><strong>{{{displayTraits item.system.combinedTraits item.system.uses}}}</strong></p>
   {{/if}}
 
-  <div class="item-description drawer {{#unless item.system.visible}}hidden{{/unless}}">
+  <div class="item-description drawer {{#unless (or inChat item.system.visible)}}hidden{{/unless}}">
 
     {{#if (eq item.type "crawler-npc")}}
       <p>
@@ -109,12 +109,10 @@
       </p>
     {{/if}}
 
-    {{#unless hideDescription}}
-      {{{item.system.enrichedDescription}}}
-    {{/unless}}
+    {{{item.system.enrichedDescription}}}
 
     {{#if item.system.table_id}}
-      {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults hideDescription=hideDescription}}
+      {{> "systems/salvage-union/templates/partials/rolltable.hbs" item_id=item.id results=item.system.tableResults npc=npc}}
     {{/if}}
 
     {{#if (eq item.type "crawler-bay")}}
