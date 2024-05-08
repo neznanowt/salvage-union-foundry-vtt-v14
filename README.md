@@ -37,7 +37,7 @@ Usage instructions can be found on the [project wiki](https://gitlab.com/pacosgr
 
 ## Credits
 
-Compendiums contain text from the Salvage Union Core Rulebook, reproduced under licence from Leyline Press for use in FoundryVTT only.
+Salvage Union is copyrighted by Leyline Press. Salvage Union and the “Powered by Salvage” logo are used with permission of Leyline Press, under the [Salvage Union Open Game Licence 1.0b](https://leyline.press/pages/salvage-union-open-game-licence-1-0b).
 
 The Roboto family of fonts are licensed under the Apache License, Version 2.0. For more details, see [fonts.google.com/specimen/Roboto](https://fonts.google.com/specimen/Roboto).
 
