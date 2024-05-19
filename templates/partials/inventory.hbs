@@ -5,7 +5,7 @@
 
   <div class="items item-list">
     {{#each items as |item|}}
-      <div class="item{{#if item.overflow}} overflow{{/if}}{{#if item.canDelete}} item-context-menu{{/if}}"
+      <div class="item{{#if item.overflow}} overflow{{/if}}{{#if item.canDelete}} {{#if (carriable item.type)}}carried-{{/if}}item-context-menu{{/if}}"
         style="height: {{inventoryItemHeight item.size}}" data-item-id="{{item.id}}">
         <span class="data">
           {{#if item.techLevel}}

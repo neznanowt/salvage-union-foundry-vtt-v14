@@ -84,7 +84,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       name: game.i18n.localize('salvage-union.common.edit'),
       icon: '<i class="fas fa-edit"></i>',
       callback: (element) => {
-        let itemId = element.closest('.item-context-menu').data('item-id')
+        const itemId = element.closest('.item').data('item-id')
         this.actor.items.get(itemId).sheet.render(true)
       },
     },
@@ -92,10 +92,44 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       name: game.i18n.localize('salvage-union.common.delete'),
       icon: '<i class="fas fa-trash"></i>',
       callback: (element) => {
-        let itemId = element.closest('.item-context-menu').data('item-id')
+        const itemId = element.closest('.item').data('item-id')
         this.actor.deleteEmbeddedDocuments('Item', [itemId])
       },
     },
+  ]
+
+  carriableItemContextMenu = [
+    {
+      name: game.i18n.localize('salvage-union.inventory.in'),
+      icon: '<i class="fas fa-arrow-down-to-square"></i>',
+      callback: (element) => {
+        const itemId = element.closest('.item').data('item-id')
+        const item = this.actor.items.get(itemId)
+        item.update({
+          system: {
+            carried: !item.system.carried,
+          },
+        })
+      },
+    },
+    ...this.itemContextMenu,
+  ]
+
+  carriedItemContextMenu = [
+    {
+      name: game.i18n.localize('salvage-union.inventory.out'),
+      icon: '<i class="fas fa-arrow-up-from-square"></i>',
+      callback: (element) => {
+        const itemId = element.closest('.item').data('item-id')
+        const item = this.actor.items.get(itemId)
+        item.update({
+          system: {
+            carried: !item.system.carried,
+          },
+        })
+      },
+    },
+    ...this.itemContextMenu,
   ]
 
   async getData() {
@@ -189,6 +223,16 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     if (this.isEditable) {
       if (this.actor.isOwner) {
         new ContextMenu(html, '.item-context-menu', this.itemContextMenu)
+        new ContextMenu(
+          html,
+          '.carriable-item-context-menu',
+          this.carriableItemContextMenu,
+        )
+        new ContextMenu(
+          html,
+          '.carried-item-context-menu',
+          this.carriedItemContextMenu,
+        )
 
         html.find('.rollable-table-roll').click(this._rollItemTable.bind(this))
         html.find('.item .uses').click(this._decreaseUses.bind(this))
