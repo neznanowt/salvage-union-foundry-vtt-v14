@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.5
+
+- Display Item uses when no other traits exist (#34)
+
 ## v1.1.4
 
 - Allow Pilot Actors to switch from HP to SP (#31)

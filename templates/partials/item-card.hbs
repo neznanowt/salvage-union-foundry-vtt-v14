@@ -77,7 +77,7 @@
     {{/if}}
   </h2>
 
-  {{#if item.system.combinedTraits}}
+  {{#if (or item.system.combinedTraits item.system.uses)}}
     <p><strong>{{{displayTraits item.system.combinedTraits item.system.uses}}}</strong></p>
   {{/if}}
 
