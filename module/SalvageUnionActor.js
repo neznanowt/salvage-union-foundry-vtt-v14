@@ -198,11 +198,17 @@ export default class SalvageUnionActor extends Actor {
   }
 
   _prepareSalvage(salvageSize = 1) {
-    this.system.salvage = Helpers.filterItems(this.items, 'salvage')
-    this.system.salvage.forEach((item) => {
+    Helpers.filterItems(this.items, 'salvage').forEach((item) => {
       const totalSalvageSize = (item.system.salvageValue || 1) * salvageSize
       this._addToInventory(item, totalSalvageSize)
     })
+    // carried items
+    this.items
+      .filter((element) => element.system.carried === true)
+      .forEach((item) => {
+        const totalSalvageSize = (item.system.salvageValue || 1) * salvageSize
+        this._addToInventory(item, totalSalvageSize)
+      })
   }
 
   _onCreateDescendantDocuments(

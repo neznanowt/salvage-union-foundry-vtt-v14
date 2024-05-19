@@ -124,7 +124,8 @@
         "slots": 0,
         "cargo": 0,
         "salvageValue": 1,
-        "status": 0
+        "status": 0,
+        "carried": false
       },
       "has-uses": {
         "uses": {
@@ -206,7 +207,8 @@
     "salvage": {
       "templates": ["has-description"],
       "salvageValue": 1,
-      "techLevel": "T1"
+      "techLevel": "T1",
+      "carried": true
     },
     "crawler-bay": {
       "templates": ["has-description", "rollable", "canToggle"],

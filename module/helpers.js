@@ -5,8 +5,15 @@
  * @param {Boolean} [sort] Whether the collection should be sorted (default false)
  * @returns The filtered, sorted list
  */
-export const filterItems = (collection, type, sort = false) => {
-  let items = collection.filter((element) => element.type === type)
+export const filterItems = (
+  collection,
+  type,
+  carried = false,
+  sort = false,
+) => {
+  let items = collection.filter(
+    (element) => element.type === type && element.system.carried === carried,
+  )
 
   if (sort) {
     return items.sort((a, b) => (a.name < b.name ? -1 : 1))
