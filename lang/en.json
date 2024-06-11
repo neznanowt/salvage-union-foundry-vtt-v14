@@ -240,6 +240,10 @@
       "label": "Use Custom Token Status Effects",
       "hint": "Replace the default Token Status Effects with Salvage Union-specific effects. Requires reload."
     },
+    "ignoreDestroyedSlots": {
+      "label": "Ignore destroyed item slot costs",
+      "hint": "Mech items which have been destroyed will not count towards used Slots."
+    },
     "None": "There are no settings for Salvage Union (Unofficial)"
   }
 }

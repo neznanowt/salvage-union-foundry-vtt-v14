@@ -119,7 +119,7 @@ export const registerSystemSettings = () => {
     hint: 'SETTINGS.customStatuses.hint',
     type: Boolean,
     default: true,
-    onChange: debouncedReload,
+    requiresReload: true,
   })
 
   game.settings.register('salvage-union', 'moveItemsNotCopy', {
@@ -129,6 +129,16 @@ export const registerSystemSettings = () => {
     hint: 'SETTINGS.moveItemsNotCopy.hint',
     type: Boolean,
     default: false,
+  })
+
+  game.settings.register('salvage-union', 'ignoreDestroyedSlots', {
+    config: true,
+    scope: 'world',
+    name: 'SETTINGS.ignoreDestroyedSlots.label',
+    hint: 'SETTINGS.ignoreDestroyedSlots.hint',
+    type: Boolean,
+    default: false,
+    requiresReload: true,
   })
 }
 

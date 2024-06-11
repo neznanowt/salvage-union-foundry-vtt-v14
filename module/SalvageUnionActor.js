@@ -119,6 +119,7 @@ export default class SalvageUnionActor extends Actor {
 
   _prepareMechData() {
     let scrapTotal = 0
+    const ignoreDestroyedSlots = game.settings.get('salvage-union', 'ignoreDestroyedSlots')
     // Chassis
     const chassis = Helpers.filterItems(this.items, 'chassis')[0]
     if (chassis) {
@@ -138,7 +139,9 @@ export default class SalvageUnionActor extends Actor {
     this.system.moduleSlotsUsed = 0
     this.system.modules = Helpers.filterItems(this.items, 'module')
     this.system.modules.forEach((item) => {
-      this.system.moduleSlotsUsed += item.system.slots
+      if(!(ignoreDestroyedSlots && item.system.status == CONFIG.SALVAGE.statusTypes.DESTROYED))
+        this.system.moduleSlotssUsed += item.system.slots
+      
       this.system.inventory.max += item.system.cargo
       scrapTotal += this.itemScrapSize(item)
     })
@@ -147,7 +150,8 @@ export default class SalvageUnionActor extends Actor {
     this.system.systemSlotsUsed = 0
     this.system.systems = Helpers.filterItems(this.items, 'system')
     this.system.systems.forEach((item) => {
-      this.system.systemSlotsUsed += item.system.slots
+      if(!(ignoreDestroyedSlots && item.system.status == CONFIG.SALVAGE.statusTypes.DESTROYED))
+        this.system.systemSlotsUsed += item.system.slots
       this.system.inventory.max += item.system.cargo
       scrapTotal += this.itemScrapSize(item)
     })
