@@ -16,11 +16,7 @@
           <td><label for="system.techLevel">{{localize "salvage-union.salvage.tech-level"}}</label></td>
           <td>
             <select name="system.techLevel">
-              {{#select system.techLevel}}
-                {{#each config.techLevels as |name type|}}
-                  <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-              {{/select}}
+              {{selectOptions config.techLevels selected=system.techlevel localize=true}}
             </select>
           </td>
         </tr>
@@ -58,11 +54,7 @@
             <td><label for="system.level">{{localize "salvage-union.sheets.items.level.label"}}</label></td>
             <td>
               <select name="system.level">
-                {{#select system.level}}
-                  {{#each config.abilityLevels as |name type|}}
-                    <option value="{{type}}">{{localize name}}</option>
-                  {{/each}}
-                {{/select}}
+                {{selectOptions config.abilityLevels selected=system.level localize=true}}
               </select>
             </td>
           </tr>

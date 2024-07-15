@@ -223,6 +223,28 @@
       "statusDestroyed": "Destroyed"
     }
   },
+  "TYPES": {
+    "Actor": {
+      "bio-titan": "Bio-Titan",
+      "mech": "Mech",
+      "npc": "NPC",
+      "npc-mech": "NPC Mech",
+      "pilot": "Pilot",
+      "union-crawler": "Union Crawler",
+      "vehicle": "Vehicle"
+    },
+    "Item": {
+      "equipment": "Equipment",
+      "ability": "Ability",
+      "chassis": "Chassis",
+      "module": "Module",
+      "system": "System",
+      "salvage": "Salvage",
+      "npc-ability": "Special Ability",
+      "crawler-bay": "Crawler Bay",
+      "crawler-npc": "Crawler NPC"
+    }
+  },
   "SETTINGS": {
     "displayMechScrapTotal": {
       "label": "Display Mech Total Scrap Value",

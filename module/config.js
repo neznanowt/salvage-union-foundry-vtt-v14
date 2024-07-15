@@ -134,8 +134,8 @@ SALVAGE.itemsWithUses = [
 ]
 
 SALVAGE.npcHealthTypes = {
-  hp: 'pilot.health',
-  sp: 'mech.structure',
+  hp: 'salvage-union.sheets.actor.hp',
+  sp: 'salvage-union.sheets.actor.sp',
 }
 
 SALVAGE.permittedItems = {

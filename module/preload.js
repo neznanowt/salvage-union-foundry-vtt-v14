@@ -119,7 +119,7 @@ export const registerSystemSettings = () => {
     hint: 'SETTINGS.customStatuses.hint',
     type: Boolean,
     default: true,
-    onChange: debouncedReload,
+    onChange: foundry.utils.debouncedReload,
   })
 
   game.settings.register('salvage-union', 'moveItemsNotCopy', {
