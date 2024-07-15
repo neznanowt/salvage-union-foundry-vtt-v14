@@ -90,6 +90,7 @@ const buildRollChatData = (roll, content) => {
     user: game.user._id,
     speaker: ChatMessage.getSpeaker(),
     roll: roll,
+    rolls: [roll],
     content: content,
     sound: CONFIG.sounds.dice,
     type: CONST.CHAT_MESSAGE_TYPES.ROLL,

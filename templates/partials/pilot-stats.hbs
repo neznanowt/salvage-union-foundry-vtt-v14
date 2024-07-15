@@ -4,11 +4,7 @@
     <td>
       {{#if owner}}
         <select name="system.healthType" class="bold left">
-          {{#select system.healthType}}
-            {{#each config.npcHealthTypes as |name type|}}
-              <option value="{{type}}">{{localize (trPath "salvage-union.sheets.actor" name)}}</option>
-            {{/each}}
-          {{/select}}
+          {{selectOptions config.npcHealthTypes selected=system.healthType localize=true}}
         </select>
       {{else}}
         <label>{{localize (trPath "salvage-union.sheets.actor" system.healthType)}}</label>

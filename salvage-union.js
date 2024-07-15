@@ -116,7 +116,8 @@ Hooks.once('ready', () => {
   const NEEDS_MIGRATION_VERSION = '0.2.4'
 
   const needsMigration =
-    !currentVersion || isNewerVersion(NEEDS_MIGRATION_VERSION, currentVersion)
+    !currentVersion ||
+    foundry.utils.isNewerVersion(NEEDS_MIGRATION_VERSION, currentVersion)
 
   if (needsMigration) {
     Migrations.migrateWorld()

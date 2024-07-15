@@ -6,7 +6,10 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   }
 
   static get defaultOptions() {
-    return mergeObject(super.defaultOptions, { width: 500, height: 750 })
+    return foundry.utils.mergeObject(super.defaultOptions, {
+      width: 500,
+      height: 750,
+    })
   }
 
   async getData() {

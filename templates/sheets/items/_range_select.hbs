@@ -2,12 +2,7 @@
   <td><label for="system.range">{{localize "salvage-union.sheets.items.range.label"}}</label></td>
   <td>
     <select name="system.range">
-      {{#select system.range}}
-        <option value="">{{localize "salvage-union.common.none"}}</option>
-        {{#each config.ranges as |name type|}}
-          <option value="{{type}}">{{localize name}}</option>
-        {{/each}}
-      {{/select}}
+      {{selectOptions config.ranges selected=system.range localize=true}}
     </select>
   </td>
 </tr>
