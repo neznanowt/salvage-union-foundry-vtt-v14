@@ -1,5 +1,9 @@
 # Changelog
 
+## v.1.2.0
+
+- Add FoundryVTT v12 support
+
 ## v1.1.5
 
 - Display Item uses when no other traits exist (#34)
