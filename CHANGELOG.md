@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.1
+
+- Fix spelling error in Tech Level selectOptions
+
 ## v.1.2.0
 
 - Add FoundryVTT v12 support
