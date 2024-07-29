@@ -81,6 +81,8 @@ SALVAGE.ranges = {
   far: 'salvage-union.sheets.items.range.far',
 }
 
+SALVAGE.carriableItemTypes = ['system', 'module']
+
 SALVAGE.itemsWithTable = [
   'ability',
   'chassis',

@@ -1,5 +1,5 @@
 <section class="item {{item.type}} {{statusClass item.system.status}}" data-item-id="{{item.id}}">
-  <h2 class="item-context-menu title {{titleClass}}" data-item-id="{{item.id}}">
+  <h2 class="{{#if (carriable item.type)}}carriable-{{/if}}item-context-menu title {{titleClass}}" data-item-id="{{item.id}}">
     {{#unless npc}}
       {{#if item.system.ap}}
         <span class="item-cost" data-cost="{{displayCost item.system.ap 'AP'}}"

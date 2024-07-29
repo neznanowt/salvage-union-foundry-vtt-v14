@@ -221,6 +221,10 @@
       "statusPinned": "Pinned",
       "statusProne": "Prone",
       "statusDestroyed": "Destroyed"
+    },
+    "inventory": {
+      "in": "Move to inventory",
+      "out": "Move out of inventory"
     }
   },
   "TYPES": {

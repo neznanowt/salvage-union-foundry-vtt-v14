@@ -84,6 +84,10 @@ export const registerHandlebarsHelpers = () => {
     }
     return displayTraits.join(' // ')
   })
+
+  Handlebars.registerHelper('carriable', (type) =>
+    CONFIG.SALVAGE.carriableItemTypes.includes(type),
+  )
 }
 
 export const registerSystemSettings = () => {

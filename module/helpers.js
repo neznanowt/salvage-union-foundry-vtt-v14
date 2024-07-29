@@ -6,7 +6,9 @@
  * @returns The filtered, sorted list
  */
 export const filterItems = (collection, type, sort = false) => {
-  let items = collection.filter((element) => element.type === type)
+  let items = collection.filter(
+    (element) => element.type === type && !element.system.carried,
+  )
 
   if (sort) {
     return items.sort((a, b) => (a.name < b.name ? -1 : 1))
