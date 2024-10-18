@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.2
+
+- Fix spelling error in Core Mechanic macro that prevented DiceSoNice triggering
+- Mark as verified for v12
+
 ## v1.2.1
 
 - Fix spelling error in Tech Level selectOptions
