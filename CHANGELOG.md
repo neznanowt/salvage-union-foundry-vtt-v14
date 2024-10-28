@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.3
+
+- Attempt to fix update loop
+
 ## v1.2.2
 
 - Fix spelling error in Core Mechanic macro that prevented DiceSoNice triggering
