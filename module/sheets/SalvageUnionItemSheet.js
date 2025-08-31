@@ -65,6 +65,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   }
 
   activateListeners(html) {
+    html = $(html)
     if (this.isEditable) {
       if (this.item.isOwner) {
         if (CONFIG.SALVAGE.itemsWithTable.includes(this.item.type)) {
