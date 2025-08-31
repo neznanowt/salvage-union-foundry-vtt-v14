@@ -139,6 +139,7 @@ Hooks.on('renderSettings', (_app, html) => {
       <i class="fas fa-gear"></i> ${label}
     </button>`,
   )
+  html = $(html)
   html.find('button[data-action="support"]').before(helpButton)
 
   helpButton.on('click', (event) => {
@@ -150,6 +151,7 @@ Hooks.on('renderSettings', (_app, html) => {
 Hooks.on('renderChatMessage', Chat.onRenderChatMessage.bind(this))
 
 Hooks.on('renderJournalPageSheet', (_obj, html) => {
+  html = $(html)
   html.on('click', '.table-roll', (event) => {
     const data = event.currentTarget.dataset
     const tableId = data.tableId

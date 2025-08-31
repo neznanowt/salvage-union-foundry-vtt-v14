@@ -45,12 +45,12 @@ p:empty {
   font-family: 'Roboto Bold';
   font-weight: initial !important;
 }
-.window-app .window-content {
-  background: white;
-}
 .window-app .window-content header h1 {
   font-family: 'Roboto Black';
   font-weight: initial !important;
+}
+.salvage-dialog .window-content {
+  background: white;
 }
 .directory .directory-item .document-name {
   font-family: 'Roboto Regular';
@@ -63,9 +63,9 @@ p:empty {
 ol.table-results li:nth-child(even) {
   background-color: #efc5a8;
 }
-button {
-  font-family: 'Roboto Bold';
-  font-weight: initial !important;
+body {
+  --font-sans: 'Roboto Regular';
+  --font-body: 'Roboto Regular';
 }
 #logo {
   content: url(images/logo.webp);
@@ -79,6 +79,7 @@ button {
   font-family: 'Roboto Black';
   font-weight: initial !important;
   text-transform: uppercase;
+  color: white;
 }
 #chat-form textarea {
   font-family: 'Roboto Regular';

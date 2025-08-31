@@ -186,6 +186,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   }
 
   activateListeners(html) {
+    html = $(html)
     if (this.isEditable) {
       if (this.actor.isOwner) {
         new ContextMenu(html, '.item-context-menu', this.itemContextMenu)

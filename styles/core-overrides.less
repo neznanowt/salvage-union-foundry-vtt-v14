@@ -31,13 +31,17 @@ p:empty {
   }
 
   .window-content {
-    background: @bg-color;
-
     header {
       h1 {
         .font-black();
       }
     }
+  }
+}
+
+.salvage-dialog {
+  .window-content {
+    background: @bg-color;
   }
 }
 
@@ -54,6 +58,7 @@ ol.table-results li:nth-child(even) {
   background-color: @peach;
 }
 
-button {
-  .font-bold();
+body {
+  --font-sans: 'Roboto Regular';
+  --font-body: 'Roboto Regular';
 }

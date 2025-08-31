@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.0
+
+- Basic compatibility with FoundryVTT v13
+
 ## v1.2.3
 
 - Attempt to fix update loop

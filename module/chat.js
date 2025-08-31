@@ -29,6 +29,7 @@ export const basicChatMessage = async (html) => {
  * @returns
  */
 export const onRenderChatMessage = async (_message, html, _data) => {
+  html = $(html)
   if (html.find('.salvage-union')[0]) return null
   html.find('.message-content').wrapInner('<div class="salvage-union"></div>')
 }
