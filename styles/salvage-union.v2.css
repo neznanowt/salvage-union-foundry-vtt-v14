@@ -1,0 +1,649 @@
+@font-face {
+  font-family: 'Roboto Black';
+  src: url(fonts/Roboto/Roboto-Black.ttf);
+}
+@font-face {
+  font-family: 'Roboto Bold';
+  src: url(fonts/Roboto/Roboto-Bold.ttf);
+}
+@font-face {
+  font-family: 'Roboto Regular';
+  src: url(fonts/Roboto/Roboto-Regular.ttf);
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url(fonts/Roboto/RobotoMono-VariableFont_wght.ttf);
+}
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url(fonts/Roboto/RobotoCondensed-Bold.ttf);
+}
+#logo {
+  content: url(images/logo.webp);
+  width: 50px;
+  margin-left: 37px;
+}
+#pause img {
+  content: url(images/spinner.webp);
+}
+#pause figcaption {
+  font-family: 'Roboto Black';
+  font-weight: initial !important;
+  text-transform: uppercase;
+  color: white;
+}
+#chat-form textarea {
+  font-family: 'Roboto Regular';
+}
+.condensed {
+  font-family: 'Roboto Condensed';
+  font-weight: initial !important;
+}
+body.game .app {
+  --font-primary: 'Roboto Regular' !important;
+}
+.settings-sidebar .info .title {
+  font-size: 1.5rem;
+}
+.system-salvage-union {
+  --salvage-bg: white;
+  --salvage-text: black;
+  --salvage-border: #222;
+  --salvage-blue: #32506a;
+  --salvage-coral: #f68a50;
+  --salvage-grey: #b0b0b0;
+  --salvage-neon: #30ead7;
+  --salvage-olive: #7a988b;
+  --salvage-peach: #efc5a8;
+  --salvage-pink: #d0579a;
+  --salvage-red: #d5343b;
+  --salvage-rust: #a64735;
+  --salvage-sky: #6bcef3;
+  --salvage-smoke: #eee;
+  --salvage-steel: #616870;
+  --color-shadow-primary: var(--salvage-coral);
+  --content-link-background: transparent;
+  --content-link-border-color: transparent;
+  --content-link-icon-color: var(--salvage-text);
+  --content-link-text-color: var(--salvage-text);
+  --color-form-hint-hover: var(--salvage-steel);
+  --color-text-subtle: var(--salvage-steel);
+  --color-text-secondary: var(--color-text-subtle);
+  --color-text-selection-bg: var(--salvage-steel);
+  --color-text-selection: var(--salvage-bg);
+  --font-primary: 'Roboto Regular' !important;
+  --font-sans: var(--font-primary);
+  --font-body: var(--font-primary);
+  --font-h1: 'Roboto Bold';
+  --font-h1-size: 1.75rem;
+  --font-h2: var(--font-h1);
+  --font-h2-size: 1.5rem;
+  --font-h3: var(--font-h1);
+  --font-h3-size: 1.25rem;
+  --font-h4: var(--font-h1);
+  --font-h4-size: 1rem;
+}
+.system-salvage-union input,
+.system-salvage-union select,
+.system-salvage-union textarea,
+.system-salvage-union code-mirror,
+.system-salvage-union formula-input,
+.system-salvage-union color-picker,
+.system-salvage-union file-picker,
+.system-salvage-union document-tags,
+.system-salvage-union string-tags {
+  --input-text-color: var(--salvage-text);
+  --input-background-color: var(--salvage-grey);
+  --input-placeholder-color: var(--salvage-grey);
+  border-radius: 0;
+  border: none;
+}
+.system-salvage-union input button,
+.system-salvage-union select button,
+.system-salvage-union textarea button,
+.system-salvage-union code-mirror button,
+.system-salvage-union formula-input button,
+.system-salvage-union color-picker button,
+.system-salvage-union file-picker button,
+.system-salvage-union document-tags button,
+.system-salvage-union string-tags button {
+  border-radius: 0;
+  border: 1px solid;
+  border-left: none;
+  border-color: var(--salvage-border);
+}
+.system-salvage-union input:disabled,
+.system-salvage-union select:disabled,
+.system-salvage-union textarea:disabled,
+.system-salvage-union code-mirror:disabled,
+.system-salvage-union formula-input:disabled,
+.system-salvage-union color-picker:disabled,
+.system-salvage-union file-picker:disabled,
+.system-salvage-union document-tags:disabled,
+.system-salvage-union string-tags:disabled {
+  background: transparent;
+}
+.system-salvage-union input:disabled::before,
+.system-salvage-union select:disabled::before,
+.system-salvage-union textarea:disabled::before,
+.system-salvage-union code-mirror:disabled::before,
+.system-salvage-union formula-input:disabled::before,
+.system-salvage-union color-picker:disabled::before,
+.system-salvage-union file-picker:disabled::before,
+.system-salvage-union document-tags:disabled::before,
+.system-salvage-union string-tags:disabled::before {
+  color: var(--checkbox-disabled-color);
+}
+.system-salvage-union input[type='range'] {
+  --input-background-color: var(--salvage-grey);
+  --range-thumb-background-color: var(--salvage-coral);
+}
+.system-salvage-union fieldset {
+  border: 1px solid var(--salvage-border);
+  border-radius: 0;
+}
+.system-salvage-union ol#notifications li.notification p {
+  margin: 0 !important;
+}
+.system-salvage-union .flex0-100 {
+  flex: 0 0 1rem;
+}
+.system-salvage-union .flex0-200 {
+  flex: 0 0 2rem;
+}
+.system-salvage-union .flex0-300 {
+  flex: 0 0 3rem;
+}
+.system-salvage-union .flex0-350 {
+  flex: 0 0 3.5rem;
+}
+.system-salvage-union .flex0-300 {
+  flex: 0 0 3rem;
+}
+.system-salvage-union .flex0-625 {
+  flex: 0 0 6.25rem;
+}
+.system-salvage-union .gap-0 {
+  gap: 0;
+}
+.system-salvage-union .gap-25 {
+  gap: 0.25rem;
+}
+.system-salvage-union .gap-50 {
+  gap: 0.5rem;
+}
+.system-salvage-union .gap-100 {
+  gap: 1rem;
+}
+.system-salvage-union .align-items-start {
+  align-items: start;
+}
+.system-salvage-union .align-items-center {
+  align-items: center;
+}
+.system-salvage-union .align-items-end {
+  align-items: end;
+}
+.system-salvage-union .align-items-stretch {
+  align-items: stretch;
+}
+.system-salvage-union .height-300 {
+  height: 3rem;
+}
+.system-salvage-union .height-350 {
+  height: 3.5rem;
+}
+.system-salvage-union .min-height-500 {
+  height: 5rem;
+}
+.system-salvage-union .height-full {
+  height: 100%;
+}
+.system-salvage-union .line-height-200 {
+  line-height: 2rem;
+}
+.system-salvage-union h1,
+.system-salvage-union h2,
+.system-salvage-union h3,
+.system-salvage-union h4,
+.system-salvage-union p {
+  margin: 0 0 0.5rem;
+}
+.system-salvage-union h1.window-title {
+  margin: 0;
+}
+.system-salvage-union p:empty {
+  display: none;
+}
+.system-salvage-union .font-black {
+  font-family: 'Roboto Black';
+  font-weight: initial !important;
+}
+.system-salvage-union .nowrap {
+  white-space: nowrap;
+}
+.system-salvage-union .size-200 {
+  font-size: 2rem;
+}
+.system-salvage-union .text-left {
+  text-align: left !important;
+}
+.system-salvage-union .text-center {
+  text-align: center !important;
+}
+.system-salvage-union .text-right {
+  text-align: right !important;
+}
+.system-salvage-union .weight-bold {
+  font-weight: bold;
+}
+.system-salvage-union .salvage-grey {
+  color: var(--salvage-grey);
+}
+.system-salvage-union .m-0 {
+  margin: 0 !important;
+}
+.system-salvage-union .mt-25 {
+  margin-top: 0.25rem;
+}
+.system-salvage-union .mb-25 {
+  margin-bottom: 0.25rem;
+}
+.system-salvage-union .mb-50 {
+  margin-bottom: 0.5rem;
+}
+.system-salvage-union .p-0 {
+  padding: 0 !important;
+}
+.system-salvage-union .p-25 {
+  padding: 0.25rem;
+}
+.system-salvage-union .px-25 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.system-salvage-union .px-50 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.system-salvage-union .pr-100 {
+  padding-right: 1rem;
+}
+.system-salvage-union .py-25 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.system-salvage-union .bg-smoke {
+  background-color: #eee !important;
+}
+.system-salvage-union .border {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--salvage-border);
+}
+.system-salvage-union .border-top {
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--salvage-border);
+}
+.system-salvage-union .border-bottom {
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--salvage-border);
+}
+.system-salvage-union nav#context-menu {
+  overflow: hidden;
+  --background-color: var(--salvage-bg);
+  --text-color: var(--salvage-text);
+  --hover-entry-background: var(--salvage-smoke);
+  --hover-text-color: var(--salvage-coral);
+  --hover-entry-border: transparent;
+}
+.system-salvage-union button,
+.system-salvage-union .button {
+  --button-text-color: var(--salvage-bg);
+  --button-background-color: var(--salvage-steel);
+  --button-border-color: var(--salvage-grey);
+  --button-hover-text-color: var(--salvage-bg);
+  --button-hover-background-color: var(--salvage-coral);
+  --button-hover-border-color: var(--salvage-peach);
+  font-weight: bold;
+}
+.system-salvage-union small,
+.system-salvage-union .small {
+  font-size: 0.9rem;
+}
+.system-salvage-union .item-cost {
+  background: var(--salvage-text);
+  color: var(--salvage-bg);
+  font-size: 1.25rem;
+  font-weight: bold;
+  padding: 0 0.5rem 0 0.25rem;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 50%, calc(100% - 0.5rem) 100%, 0 100%);
+}
+.system-salvage-union .item-cost:hover {
+  background: var(--salvage-coral);
+  cursor: pointer;
+}
+.system-salvage-union a:hover {
+  text-shadow: none;
+  color: var(--salvage-coral);
+}
+.system-salvage-union .tech-tier {
+  --tech-tier-bg: var(--salvage-text);
+  --tech-tier-text: var(--salvage-bg);
+  background: var(--tech-tier-bg);
+  color: var(--tech-tier-text);
+  font-size: 1rem;
+  font-weight: normal;
+  display: inline-block;
+}
+.system-salvage-union .tech-tier.core {
+  --tech-tier-bg: var(--salvage-rust);
+}
+.system-salvage-union .tech-tier.advanced {
+  --tech-tier-bg: var(--salvage-coral);
+}
+.system-salvage-union .tech-tier.legendary {
+  --tech-tier-bg: var(--salvage-pink);
+}
+.system-salvage-union .compendium-directory .header-banner img {
+  mask-image: none;
+  opacity: 1;
+}
+.system-salvage-union .application {
+  --color-text-primary: var(--salvage-text);
+  --color-form-label: var(--salvage-text);
+  --color-form-label-hover: var(--salvage-blue);
+}
+.system-salvage-union .application header.window-header {
+  background: var(--salvage-sky);
+  border-bottom-color: var(--salvage-border);
+}
+.system-salvage-union .application header.window-header .window-title {
+  color: var(--salvage-text);
+  font-weight: bold;
+}
+.system-salvage-union .application header.window-header .header-control {
+  --button-text-color: var(--salvage-text);
+  --button-background-color: var(--salvage-sky);
+  --button-border-color: var(--salvage-neon);
+}
+.system-salvage-union .application .window-content {
+  background: var(--salvage-bg);
+  overflow-y: auto;
+}
+.system-salvage-union .application .window-content h1,
+.system-salvage-union .application .window-content h2 {
+  color: var(--salvage-text);
+  margin: 0;
+  padding: 0;
+}
+.system-salvage-union .application .window-content p.hint {
+  color: var(--salvage-steel);
+}
+.system-salvage-union .application .window-content .inverted {
+  color: var(--salvage-bg) !important;
+  background: var(--salvage-text) !important;
+  padding: 0;
+}
+.system-salvage-union .application .window-content a.inverted:hover {
+  background: var(--salvage-coral) !important;
+}
+.system-salvage-union .application .window-content label {
+  border: 1px solid transparent;
+}
+.system-salvage-union .application .window-content input[type='text'],
+.system-salvage-union .application .window-content input[type='number'],
+.system-salvage-union .application .window-content input[type='search'],
+.system-salvage-union .application .window-content select,
+.system-salvage-union .application .window-content textarea {
+  --input-placeholder-color: var(--salvage-steel);
+  --input-text-color: var(--salvage-text);
+  --input-background-color: var(--salvage-smoke);
+  border: 1px solid var(--salvage-border);
+  border-radius: 0;
+}
+.system-salvage-union .application .window-content input[type='text']:focus,
+.system-salvage-union .application .window-content input[type='number']:focus,
+.system-salvage-union .application .window-content input[type='search']:focus,
+.system-salvage-union .application .window-content select:focus,
+.system-salvage-union .application .window-content textarea:focus {
+  --input-focus-outline-color: var(--salvage-steel);
+}
+.system-salvage-union .application .window-content input[type='text']:disabled,
+.system-salvage-union .application .window-content input[type='number']:disabled,
+.system-salvage-union .application .window-content input[type='search']:disabled,
+.system-salvage-union .application .window-content select:disabled,
+.system-salvage-union .application .window-content textarea:disabled {
+  border-color: var(--salvage-grey);
+}
+.system-salvage-union .application .window-content input[type='checkbox'],
+.system-salvage-union .application .window-content input[type='radio'] {
+  --checkbox-checked-color: var(--salvage-coral);
+  --checkbox-background-color: var(--salvage-grey);
+  --checkbox-disabled-color: var(--salvage-smoke);
+}
+.system-salvage-union .application .window-content table {
+  margin: 0;
+}
+.system-salvage-union .application .window-content .sheet-type {
+  --sheet-type-bg: var(--salvage-coral);
+  margin: -1rem -1rem 1rem;
+  width: calc(100% + 2rem);
+  height: 2.5rem;
+  background: var(--sheet-type-bg);
+  position: relative;
+  overflow: visible;
+}
+.system-salvage-union .application .window-content .sheet-type .type-name {
+  font-family: 'Roboto Black';
+  font-weight: initial !important;
+  color: var(--sheet-type-bg);
+  background: var(--salvage-bg);
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-size: 2.25rem;
+  line-height: 2rem;
+  padding: 0.25rem;
+  text-transform: uppercase;
+}
+.system-salvage-union .application .window-content .sheet-type.mech,
+.system-salvage-union .application .window-content .sheet-type.npc-mech,
+.system-salvage-union .application .window-content .sheet-type.system {
+  --sheet-type-bg: #7a988b;
+}
+.system-salvage-union .application .window-content .sheet-type.equipment {
+  --sheet-type-bg: #616870;
+}
+.system-salvage-union .application .window-content .sheet-type.ability,
+.system-salvage-union .application .window-content .sheet-type.npc-ability {
+  --sheet-type-bg: #6bcef3;
+}
+.system-salvage-union .application .window-content .sheet-type.chassis,
+.system-salvage-union .application .window-content .sheet-type.union-crawler {
+  --sheet-type-bg: #d0579a;
+}
+.system-salvage-union .application .window-content .sheet-type.module,
+.system-salvage-union .application .window-content .sheet-type.crawler-bay,
+.system-salvage-union .application .window-content .sheet-type.vehicle {
+  --sheet-type-bg: #a64735;
+}
+.system-salvage-union .application .window-content .sheet-type.salvage {
+  --sheet-type-bg: #30ead7;
+}
+.system-salvage-union .application .window-content .sheet-type.bio-titan {
+  --sheet-type-bg: #32506a;
+}
+.system-salvage-union .application .window-content .statrow {
+  padding: 0.25rem 0.25rem 0;
+}
+.system-salvage-union .application .window-content .statrow:last-child {
+  padding-bottom: 0.25rem;
+}
+.system-salvage-union .application .window-content .statrow.danger {
+  background-color: var(--salvage-rust);
+  color: var(--salvage-bg);
+}
+.system-salvage-union .application .window-content .statrow.danger input {
+  --input-focus-outline-color: var(--salvage-bg);
+  border-color: var(--salvage-bg);
+  background-color: var(--salvage-rust);
+  color: var(--salvage-bg);
+}
+.system-salvage-union .application .window-content nav.sheet-tabs {
+  border-top: none;
+  border-bottom: none;
+  justify-content: space-between;
+  line-height: 1.25rem;
+}
+.system-salvage-union .application .window-content nav.sheet-tabs a {
+  color: var(--salvage-text);
+}
+.system-salvage-union .application .window-content nav.sheet-tabs a.active {
+  background: var(--salvage-text);
+  color: var(--salvage-bg);
+  text-shadow: none;
+}
+.system-salvage-union .application .window-content nav.sheet-tabs a:hover {
+  background: var(--salvage-coral);
+  color: var(--salvage-bg);
+  text-shadow: none;
+}
+.system-salvage-union .application .window-content nav.sheet-tabs.top-tabs {
+  gap: 0;
+}
+.system-salvage-union .application .window-content nav.sheet-tabs.top-tabs a {
+  flex: 1rem;
+  white-space: nowrap;
+  padding: 0.25rem 0;
+  border-right: 1px solid var(--salvage-grey);
+}
+.system-salvage-union .application .window-content nav.sheet-tabs.top-tabs a.active {
+  border-color: transparent;
+}
+.system-salvage-union .application .window-content nav.sheet-tabs.top-tabs a:last-child {
+  border-right: none;
+}
+.system-salvage-union .application .window-content prose-mirror,
+.system-salvage-union .application .window-content .prosemirror {
+  --min-height: 5rem;
+}
+.system-salvage-union .application .window-content prose-mirror.active,
+.system-salvage-union .application .window-content .prosemirror.active {
+  --min-height: 10rem;
+}
+.system-salvage-union .application .window-content prose-mirror menu,
+.system-salvage-union .application .window-content .prosemirror menu {
+  background: var(--salvage-steel);
+  border-radius: 0 0 0.25rem 0.25rem;
+}
+.system-salvage-union .application .window-content prose-mirror button.icon.toggle,
+.system-salvage-union .application .window-content .prosemirror button.icon.toggle {
+  padding: 0;
+}
+.system-salvage-union .application .window-content prose-mirror .editor-content,
+.system-salvage-union .application .window-content .prosemirror .editor-content {
+  padding: 0.25rem;
+  margin: 0;
+}
+.system-salvage-union .application .window-content .inventory-list {
+  display: flex;
+  flex: 0;
+  flex-direction: column;
+  position: relative;
+  gap: 0.5rem;
+}
+.system-salvage-union .application .window-content .inventory-list .slot {
+  line-height: 1.5rem;
+  flex: 0;
+  padding: 0 0.25rem;
+  border: 1px solid #b0b0b0;
+  color: black;
+  border-radius: 2px;
+  background: #eee;
+}
+.system-salvage-union .application .window-content .inventory-list .items {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  width: calc(100% - 1.5rem);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item {
+  height: calc(1.5rem + 2px);
+  border: 1px solid black;
+  border-radius: 0 2px 2px 0;
+  background: #b0b0b0;
+  position: relative;
+  margin: 0;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item .data {
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin: 0 0.25rem;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item .data .salvage-value {
+  line-height: 1.4rem;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item .label {
+  max-width: 80%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4rem;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item .deleteSalvage {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  font-size: 0.8rem;
+  display: none;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item:hover .deleteSalvage {
+  display: block;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item.overflow {
+  background: #a64735;
+  color: white;
+}
+.system-salvage-union .application .window-content .inventory-list .items .item.overflow:last-child {
+  margin-bottom: 0.5rem;
+}
+.system-salvage-union .content-link,
+.system-salvage-union .inline-roll {
+  border: none;
+  background: transparent;
+  font-weight: bold;
+  padding: 0;
+}
+.system-salvage-union .chat-message {
+  --message-header-bg: var(--salvage-blue);
+  --message-header-text: var(--salvage-bg);
+  padding: 0;
+  background: var(--salvage-bg);
+}
+.system-salvage-union .chat-message .message-header {
+  padding: 0.5rem;
+  background: var(--message-header-bg);
+  font-weight: bold;
+  border-radius: 3px 3px 0 0;
+  border-bottom: 2px solid var(--message-header-bg);
+  box-shadow: inset 0 -2px 0 var(--salvage-bg);
+  color: var(--message-header-text);
+}
+.system-salvage-union .chat-message .message-content {
+  padding: 0.5rem;
+}
+.system-salvage-union .chat-message.whisper {
+  --message-header-bg: var(--salvage-rust);
+}
+.system-salvage-union .chat-message.ic {
+  --message-header-text: var(--salvage-text);
+  --message-header-bg: var(--salvage-sky);
+}

@@ -8,6 +8,10 @@ export default class SalvageUnionActor extends Actor {
     }
   }
 
+  get inventoryExceeded() {
+    return this.system.inventory.value > this.system.inventory.max
+  }
+
   prepareData() {
     super.prepareData()
 
@@ -68,9 +72,7 @@ export default class SalvageUnionActor extends Actor {
   }
 
   _sortTraits() {
-    this.system.traits = this.system.traits.sort((a, b) =>
-      a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1,
-    )
+    this.system.traits = this.system.traits.sort((a, b) => (a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1))
   }
 
   /**
@@ -98,7 +100,7 @@ export default class SalvageUnionActor extends Actor {
     this.system.inventory.max = this.system.inventorySlots
 
     // Abilities
-    this.system.abilities = Helpers.filterItems(this.items, 'ability')
+    this.system.abilities = this.itemTypes.ability.sort((a, b) => (a.sort < b.sort ? -1 : 1))
     this.system.abilities.forEach((item) => {
       if (item.system.inventorySlots > 0) {
         this._addToInventory(item, item.system.inventorySlots, false)
@@ -106,7 +108,7 @@ export default class SalvageUnionActor extends Actor {
     })
 
     // Equipment
-    this.system.equipment = Helpers.filterItems(this.items, 'equipment')
+    this.system.equipment = this.itemTypes.equipment.sort((a, b) => (a.sort < b.sort ? -1 : 1))
     this.system.equipment.forEach((item) => {
       if (item.system.inventorySlots > 0) {
         this._addToInventory(item, item.system.inventorySlots, false)
@@ -166,13 +168,9 @@ export default class SalvageUnionActor extends Actor {
 
     let totalInT1 = 0
     this.system.salvage.forEach((item) => {
-      totalInT1 +=
-        (item.system.salvageValue || 1) *
-        this.techLevelToInt(item.system.techLevel)
+      totalInT1 += (item.system.salvageValue || 1) * this.techLevelToInt(item.system.techLevel)
     })
-    this.system.inventory.upgradeEquivalent = Math.floor(
-      totalInT1 / this.techLevelToInt(this.system.techLevel),
-    )
+    this.system.inventory.upgradeEquivalent = Math.floor(totalInT1 / this.techLevelToInt(this.system.techLevel))
   }
 
   _prepareVehicleData() {
@@ -205,54 +203,18 @@ export default class SalvageUnionActor extends Actor {
     })
   }
 
-  _onCreateDescendantDocuments(
-    embeddedName,
-    documents,
-    result,
-    options,
-    userId,
-  ) {
-    super._onCreateDescendantDocuments(
-      embeddedName,
-      documents,
-      result,
-      options,
-      userId,
-    )
+  _onCreateDescendantDocuments(embeddedName, documents, result, options, userId) {
+    super._onCreateDescendantDocuments(embeddedName, documents, result, options, userId)
     this.updateMaximums()
   }
 
-  _onUpdateDescendantDocuments(
-    embeddedName,
-    documents,
-    result,
-    options,
-    userId,
-  ) {
-    super._onUpdateDescendantDocuments(
-      embeddedName,
-      documents,
-      result,
-      options,
-      userId,
-    )
+  _onUpdateDescendantDocuments(embeddedName, documents, result, options, userId) {
+    super._onUpdateDescendantDocuments(embeddedName, documents, result, options, userId)
     this.updateMaximums()
   }
 
-  _onDeleteDescendantDocuments(
-    embeddedName,
-    documents,
-    result,
-    options,
-    userId,
-  ) {
-    super._onDeleteDescendantDocuments(
-      embeddedName,
-      documents,
-      result,
-      options,
-      userId,
-    )
+  _onDeleteDescendantDocuments(embeddedName, documents, result, options, userId) {
+    super._onDeleteDescendantDocuments(embeddedName, documents, result, options, userId)
     this.updateMaximums()
   }
 

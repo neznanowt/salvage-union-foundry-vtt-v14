@@ -15,15 +15,14 @@
       "url": "https://gitlab.com/Stexinator"
     }
   ],
-  "version": "1.3.0",
+  "version": "2.0.0",
   "url": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial",
   "manifest": "https://gitlab.com/api/v4/projects/pacosgrove1%2Fsalvage-union-foundry-vtt-unofficial/packages/generic/salvage-union/latest/system.json",
-  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v1.3.0/downloads/salvage-union-v1.3.0.zip",
+  "download": "https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases/v2.0.0/downloads/salvage-union-v2.0.0.zip",
 
   "compatibility": {
-    "minimum": "11",
-    "verified": "12",
-    "maximum": "13"
+    "minimum": "14",
+    "verified": "14"
   },
   "media": [
     {
@@ -33,7 +32,7 @@
     }
   ],
   "esmodules": ["salvage-union.js"],
-  "styles": ["styles/salvage-union.css"],
+  "styles": ["styles/salvage-union.v2.css"],
   "packs": [
     {
       "name": "tables",

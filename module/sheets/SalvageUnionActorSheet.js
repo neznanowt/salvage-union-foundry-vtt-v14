@@ -2,6 +2,8 @@ import * as Dice from '../dice.js'
 import { fieldToChat, basicChatMessage } from '../chat.js'
 import { addTrait, clamp, enrich, removeTrait, wrapWithP } from '../helpers.js'
 
+const { ActorSheet } = foundry.appv1.sheets
+
 export default class SalvageUnionActorSheet extends ActorSheet {
   get template() {
     return `systems/salvage-union/templates/sheets/actors/${this.actor.type}-sheet.hbs`
@@ -30,16 +32,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   async _onDropItem(event, data) {
     if (data.type === 'Item') {
       const item = await fromUuid(data.uuid)
-      const itemType = game.i18n.localize(
-        `salvage-union.sheets.type.${item.type}`,
-      )
-      const actorType = game.i18n.localize(
-        `salvage-union.sheets.type.${this.actor.type}`,
-      )
+      const itemType = game.i18n.localize(`salvage-union.sheets.type.${item.type}`)
+      const actorType = game.i18n.localize(`salvage-union.sheets.type.${this.actor.type}`)
 
-      const permitted = CONFIG.SALVAGE.permittedItems[this.actor.type].includes(
-        item.type,
-      )
+      const permitted = CONFIG.SALVAGE.permittedItems[this.actor.type].includes(item.type)
       if (permitted) {
         if (item.type === 'chassis' && this.actor.system.chassis) {
           ui.notifications.error(
@@ -51,15 +47,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         }
         await super._onDropItem(event, data)
 
-        const moveNotCopy = game.settings.get(
-          'salvage-union',
-          'moveItemsNotCopy',
-        )
-        if (
-          item.parent &&
-          moveNotCopy &&
-          item.parent.uuid !== this.actor.uuid
-        ) {
+        const moveNotCopy = game.settings.get('salvage-union', 'moveItemsNotCopy')
+        if (item.parent && moveNotCopy && item.parent.uuid !== this.actor.uuid) {
           item.parent.deleteEmbeddedDocuments('Item', [item.id])
         }
         return
@@ -107,60 +96,33 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     context.system = this.actor.system
 
-    context.system.enrichedDescription = await enrich(
-      context.system.description,
-      secrets,
-    )
+    context.system.enrichedDescription = await enrich(context.system.description, secrets)
 
     if (['pilot'].includes(this.actor.type)) {
-      context.system.enrichedBackground = await enrich(
-        context.system.background,
-        secrets,
-      )
-      context.system.enrichedAppearance = await enrich(
-        context.system.appearance,
-        secrets,
-      )
+      context.system.enrichedBackground = await enrich(context.system.background, secrets)
+      context.system.enrichedAppearance = await enrich(context.system.appearance, secrets)
     }
 
     if (context.system.abilities)
       for (const item of context.system.abilities) {
-        item.system.enrichedDescription = await enrich(
-          item.system.description,
-          secrets,
-        )
+        item.system.enrichedDescription = await enrich(item.system.description, secrets)
       }
     if (context.system.equipment)
       for (const item of context.system.equipment) {
-        item.system.enrichedDescription = await enrich(
-          item.system.description,
-          secrets,
-        )
+        item.system.enrichedDescription = await enrich(item.system.description, secrets)
       }
     if (context.system.systems)
       for (const item of context.system.systems) {
-        item.system.enrichedDescription = await enrich(
-          item.system.description,
-          secrets,
-        )
+        item.system.enrichedDescription = await enrich(item.system.description, secrets)
       }
     if (context.system.modules)
       for (const item of context.system.modules) {
-        item.system.enrichedDescription = await enrich(
-          item.system.description,
-          secrets,
-        )
+        item.system.enrichedDescription = await enrich(item.system.description, secrets)
       }
     if (context.system.bays)
       for (const item of context.system.bays) {
-        item.system.enrichedDescription = await enrich(
-          item.system.description,
-          secrets,
-        )
-        item.system.enrichedNpcDescription = await enrich(
-          item.system.npc_description,
-          secrets,
-        )
+        item.system.enrichedDescription = await enrich(item.system.description, secrets)
+        item.system.enrichedNpcDescription = await enrich(item.system.npc_description, secrets)
       }
     if (context.system.chassis)
       context.system.chassis.system.enrichedDescription = await enrich(
@@ -173,14 +135,10 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       }
 
     context.displayMechScrapTotal =
-      this.actor.type === 'mech'
-        ? game.settings.get('salvage-union', 'displayMechScrapTotal')
-        : false
+      this.actor.type === 'mech' ? game.settings.get('salvage-union', 'displayMechScrapTotal') : false
 
     context.crawlerUpgradeScrapRequired =
-      this.actor.type === 'union-crawler'
-        ? game.settings.get('salvage-union', 'crawlerUpgradeScrapRequired')
-        : 0
+      this.actor.type === 'union-crawler' ? game.settings.get('salvage-union', 'crawlerUpgradeScrapRequired') : 0
 
     return context
   }
@@ -198,17 +156,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         if (this.actor.type === 'mech') {
           html.find('.capacityRoll').click(this._rollHeat.bind(this))
         }
-        if (
-          ['mech', 'npc-mech', 'union-crawler', 'vehicle'].includes(
-            this.actor.type,
-          )
-        ) {
+        if (['mech', 'npc-mech', 'union-crawler', 'vehicle'].includes(this.actor.type)) {
           html.find('.toggleDamage').click(this._toggleDamage.bind(this))
         }
         if (this.actor.type === 'union-crawler') {
-          html
-            .find('.crawler-npc-hp')
-            .click(this._adjustCrawlerNpcHealth.bind(this))
+          html.find('.crawler-npc-hp').click(this._adjustCrawlerNpcHealth.bind(this))
         }
 
         if (['pilot', 'mech'].includes(this.actor.type)) {
@@ -261,10 +213,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     if (!value) return
 
-    fieldToChat(
-      game.i18n.localize(`salvage-union.sheets.actor.pilot.${field}`),
-      value,
-    )
+    fieldToChat(game.i18n.localize(`salvage-union.sheets.actor.pilot.${field}`), value)
   }
 
   /**
@@ -284,10 +233,8 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   _toggleDamage(event) {
     event.preventDefault()
     const item = this.actor.items.get(event.currentTarget.dataset.itemId)
-    let newStatus =
-      (item.system.status || CONFIG.SALVAGE.statusTypes.ACTIVE) + 1
-    if (newStatus > CONFIG.SALVAGE.statusTypes.DESTROYED)
-      newStatus = CONFIG.SALVAGE.statusTypes.ACTIVE
+    let newStatus = (item.system.status || CONFIG.SALVAGE.statusTypes.ACTIVE) + 1
+    if (newStatus > CONFIG.SALVAGE.statusTypes.DESTROYED) newStatus = CONFIG.SALVAGE.statusTypes.ACTIVE
     item.update({
       system: {
         status: newStatus,
@@ -335,9 +282,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
    * @param {Event} event
    */
   _onTraitCreate(event) {
-    const newTrait = $(event.currentTarget.closest('.traits'))
-      .find('.trait-name')[0]
-      .value.trim()
+    const newTrait = $(event.currentTarget.closest('.traits')).find('.trait-name')[0].value.trim()
 
     if (event.type === 'keydown') {
       // Trigger the action on enter
@@ -373,9 +318,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       name: game.i18n.localize('salvage-union.sheets.new-salvage'),
       type: itemType,
       data: {
-        description: game.i18n.localize(
-          'salvage-union.sheets.new-salvage-description',
-        ),
+        description: game.i18n.localize('salvage-union.sheets.new-salvage-description'),
         ...defaultData,
       },
     }
@@ -430,11 +373,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     const itemId = event.currentTarget.closest('.item')?.dataset.itemId
     const item = this.actor.items.get(itemId)
 
-    const [fullCost, costNumber, costDenomination] =
-      cost.match(/([\dX])([EAX]P)/)
+    const [fullCost, costNumber, costDenomination] = cost.match(/([\dX])([EAX]P)/)
 
-    const typeToSubtract =
-      costDenomination === 'AP' ? 'ability-points' : 'energy-points'
+    const typeToSubtract = costDenomination === 'AP' ? 'ability-points' : 'energy-points'
 
     const currentValue = this.actor.system[typeToSubtract].value
 
@@ -447,13 +388,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       return
     }
 
-    const data = await this.fetchCostData(
-      fullCost,
-      costNumber,
-      costDenomination,
-      item,
-      currentValue,
-    )
+    const data = await this.fetchCostData(fullCost, costNumber, costDenomination, item, currentValue)
     if (data.cancelled) return
     if (data.cost > currentValue) {
       ui.notifications.error(
@@ -484,14 +419,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
   }
 
   async fetchCostData(fullCost, costNumber, costDenomination, item, maxSpend) {
-    const template =
-      'systems/salvage-union/templates/dialog/subtract-cost-dialog.hbs'
+    const template = 'systems/salvage-union/templates/dialog/subtract-cost-dialog.hbs'
 
     const label = game.i18n.format('salvage-union.dialog.spendCost.label', {
       cost: fullCost,
-      ability:
-        item?.name ||
-        game.i18n.localize('salvage-union.dialog.spendCost.placeholderItem'),
+      ability: item?.name || game.i18n.localize('salvage-union.dialog.spendCost.placeholderItem'),
     })
 
     const requireInput = costNumber === 'X'
@@ -515,15 +447,11 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         content: html,
         buttons: {
           normal: {
-            label: `<i class="fas fa-check"></i> ${game.i18n.localize(
-              'salvage-union.dialog.submit',
-            )}`,
+            label: `<i class="fas fa-check"></i> ${game.i18n.localize('salvage-union.dialog.submit')}`,
             callback: (html) => resolve(this.processSpendCost(html)),
           },
           cancel: {
-            label: `<i class="fas fa-times"></i> ${game.i18n.localize(
-              'salvage-union.dialog.cancel',
-            )}`,
+            label: `<i class="fas fa-times"></i> ${game.i18n.localize('salvage-union.dialog.cancel')}`,
             callback: (_html) => resolve({ cancelled: true }),
           },
         },

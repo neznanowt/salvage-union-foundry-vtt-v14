@@ -1,0 +1,13 @@
+<section
+  class='tab {{tabs.inventory.id}} {{tabs.inventory.cssClass}}'
+  data-tab='{{tabs.inventory.id}}'
+  data-group='{{tabs.inventory.group}}'
+>
+  <h4>
+    <a data-action="addSalvage" class="inverted">
+      <i class="fas fa-plus"></i>
+      {{localize "salvage-union.sheets.add-salvage"}}
+    </a>
+  </h4>
+  {{> (template "partials/inventory.hbs") system.inventory}}
+</section>

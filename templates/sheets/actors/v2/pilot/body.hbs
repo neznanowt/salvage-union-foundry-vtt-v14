@@ -1,0 +1,11 @@
+<div class="flexrow gap-100 align-items-stretch scrollable">
+  {{> (template 'sheets/actors/v2/pilot/profile.hbs')}}
+
+  <div class="flexcol gap-50 flex2">
+    {{> (template 'partials/v2/tabs.hbs') }}
+    <div class="scrollable height-full">
+      {{> (template 'sheets/actors/v2/pilot/abilities.hbs') }}
+      {{> (template 'sheets/actors/v2/pilot/inventory.hbs') }}
+    </div>
+  </div>
+</div>

@@ -1,35 +1,43 @@
-<section class="item {{item.type}} {{statusClass item.system.status}}" data-item-id="{{item.id}}">
-  <h2 class="item-context-menu title {{titleClass}}" data-item-id="{{item.id}}">
+<section class="draggable item {{item.type}} {{statusClass item.system.status}}" data-item-id="{{item.id}}">
+  <h2 class="itemContextMenu title {{titleClass}} flexrow gap-25" data-item-id="{{item.id}}">
     {{#unless npc}}
       {{#if item.system.ap}}
-        <span class="item-cost" data-cost="{{displayCost item.system.ap 'AP'}}"
+        <span
+          class="item-cost flex0"
+          data-action="spendAP"
+          data-item-id="{{item.id}}"
+          data-cost="{{displayCost item.system.ap 'AP'}}"
           data-tooltip="{{localize "salvage-union.sheets.items.cost"}}">
           {{localize "salvage-union.sheets.actor.pilot.ap-cost" cost=item.system.ap}}
         </span>
       {{/if}}
 
       {{#if (and item.system.ep (not (eq item.type 'chassis')))}}
-        <span class="item-cost" data-cost="{{displayCost item.system.ep 'EP'}}"
+        <span
+          class="item-cost flex0"
+          data-action="spendEP"
+          data-item-id="{{item.id}}"
+          data-cost="{{displayCost item.system.ep 'EP'}}"
           data-tooltip="{{localize "salvage-union.sheets.items.cost"}}">
           {{localize "salvage-union.sheets.actor.mech.ep-cost" cost=item.system.ep}}
         </span>
       {{/if}}
     {{/unless}}
 
-    <a class="condensed item-name" data-item-id="{{item.id}}">
+    <a data-action="toggleDrawer" class="condensed item-name flex0 nowrap" data-item-id="{{item.id}}">
       {{item.name}}
     </a>
 
     {{#if (and inChat (not (eq item.type "ability")))}}<br />{{/if}}
 
     {{#if (eq item.type "ability")}}
-      <small class="tech-tier {{item.system.level}}"
+      <small class="tech-tier {{item.system.level}} flex0 nowrap"
         data-tooltip="{{localize "salvage-union.sheets.items.level.label"}}">
         {{localize (trPath "salvage-union.sheets.items.level" item.system.level)}}
       </small>
     {{else}}
       {{#if item.system.techLevel}}
-        <small class="tech-tier" data-tooltip="{{localize (trPath "salvage-union.salvage" item.system.techLevel)}}">
+        <small class="tech-tier flex0 nowrap" data-tooltip="{{localize (trPath "salvage-union.salvage" item.system.techLevel)}}">
           {{item.system.techLevel}}
         </small>
       {{/if}}
@@ -37,22 +45,22 @@
 
     {{#unless npc}}
       {{#if (gt item.system.slots 0)}}
-        <small class="item-slots" data-tooltip="{{localize "salvage-union.sheets.items.slots"}}">
+        <small class="item-slots flex0 nowrap" data-tooltip="{{localize "salvage-union.sheets.items.slots"}}">
           {{item.system.slots}}
         </small>
       {{/if}}
     {{/unless}}
 
     {{#if (gt item.system.salvageValue 0)}}
-      <small class="salvage-value" data-tooltip="{{localize "salvage-union.sheets.items.salvage-value"}}">
+      <small class="salvage-value flex0 nowrap" data-tooltip="{{localize "salvage-union.sheets.items.salvage-value"}}">
         {{item.system.salvageValue}}
       </small>
     {{/if}}
 
     {{#unless inChat}}
       {{#if item.isOwner}}
-        <small>
-          <a class="sendToChat" data-item-id="{{item.id}}"
+        <small class="flex0 nowrap salvage-grey">
+          <a data-action="itemToChat" data-item-id="{{item.id}}"
             data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}">
             <i class="fas fa-comments"></i>
           </a>
@@ -73,12 +81,12 @@
     {{/unless}}
 
     {{#if (and item.system.status (gt item.system.status @root.activeStatus))}}
-      <small class="inverted all-caps status">{{localize (statusLabel item.system.status)}}</small>
+      <small class="inverted all-caps status flex0 nowrap">{{localize (statusLabel item.system.status)}}</small>
     {{/if}}
   </h2>
 
   {{#if (or item.system.combinedTraits item.system.uses)}}
-    <p><strong>{{{displayTraits item.system.combinedTraits item.system.uses}}}</strong></p>
+    <p><strong>{{{itemTraits item}}}</strong></p>
   {{/if}}
 
   <div class="item-description drawer {{#unless (or inChat item.system.visible)}}hidden{{/unless}}">

@@ -1,3 +1,5 @@
+const TextEditor = foundry.applications.ux.TextEditor.implementation
+
 /**
  * Filter a collection of Items by type, and optionally sort them
  * @param {Array} collection The list of Items
@@ -22,8 +24,7 @@ export const filterItems = (collection, type, sort = false) => {
  * @param {Number} max The maximum acceptable value
  * @returns The clamped value
  */
-export const clamp = (value, max, min = 0) =>
-  Math.min(max, Math.max(min, value))
+export const clamp = (value, max, min = 0) => Math.min(max, Math.max(min, value))
 
 /**
  * Add a Trait to a document's system object
@@ -38,11 +39,7 @@ export const addTrait = (document, trait) => {
 
   document.update({
     system: {
-      traits: traits
-        .filter(onlyUnique)
-        .sort((a, b) =>
-          a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1,
-        ),
+      traits: traits.filter(onlyUnique).sort((a, b) => (a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1)),
     },
   })
 }
@@ -92,7 +89,7 @@ export const enrichCost = async (match, _opt) => {
   const cost = match[1]
   const container = document.createElement('span')
   const tooltip = game.i18n.localize('salvage-union.sheets.items.cost')
-  container.innerHTML = `<span class="item-cost" data-cost="${cost}" data-tooltip="${tooltip}">${cost}</span>`
+  container.innerHTML = `<span data-action="spendPoints" class="item-cost" data-cost="${cost}" data-tooltip="${tooltip}">${cost}</span>`
   return container
 }
 
@@ -123,13 +120,9 @@ export const enrichInlineItem = async (match, _opt) => {
     }
 
     if (['module', 'system'].includes(item.type)) {
-      html += `<strong><span data-tooltip="${game.i18n.localize(
-        'salvage-union.sheets.items.slots',
-      )}">
+      html += `<strong><span data-tooltip="${game.i18n.localize('salvage-union.sheets.items.slots')}">
         Δ${item.system.slots}
-      </span> | <span data-tooltip="${game.i18n.localize(
-        'salvage-union.sheets.items.salvage-value',
-      )}">
+      </span> | <span data-tooltip="${game.i18n.localize('salvage-union.sheets.items.salvage-value')}">
         ¤${item.system.salvageValue}
       </span></strong>`
     }
@@ -149,11 +142,10 @@ export const enrichInlineItem = async (match, _opt) => {
       }
     }
 
-    if (item.system.combinedTraits.length > 0) {
+    if (item.system.combinedTraits?.length > 0) {
       const traits = [...item.system.combinedTraits]
 
-      if (parseInt(item.system.uses?.max) > 0)
-        traits.push(usesTraitDisplay(item.system.uses?.max, false))
+      if (parseInt(item.system.uses?.max) > 0) traits.push(usesTraitDisplay(item.system.uses?.max, false))
 
       html += `${traits.join(glue)}`
     }
@@ -199,21 +191,15 @@ export const enrichInlineChassis = async (match, _opt) => {
       },
       {
         value: system.systemSlots,
-        label: game.i18n.localize(
-          'salvage-union.sheets.actor.mech.system-slots',
-        ),
+        label: game.i18n.localize('salvage-union.sheets.actor.mech.system-slots'),
       },
       {
         value: system.moduleSlots,
-        label: game.i18n.localize(
-          'salvage-union.sheets.actor.mech.module-slots',
-        ),
+        label: game.i18n.localize('salvage-union.sheets.actor.mech.module-slots'),
       },
       {
         value: system.cargo,
-        label: game.i18n.localize(
-          'salvage-union.sheets.items.chassis.cargo-cap',
-        ),
+        label: game.i18n.localize('salvage-union.sheets.items.chassis.cargo-cap'),
       },
     ]
 
@@ -274,45 +260,31 @@ export const enrichInlineNpc = async (match, _opt) => {
     if (chassis) {
       html += `<div class="stat">
         <div class="value">${chassis.system.ep}</div>
-        <div class="label">${game.i18n.localize(
-          'salvage-union.sheets.items.chassis.ep-max',
-        )}</div>
+        <div class="label">${game.i18n.localize('salvage-union.sheets.items.chassis.ep-max')}</div>
       </div>`
       html += `<div class="stat">
         <div class="value">${chassis.system.heat}</div>
-        <div class="label">${game.i18n.localize(
-          'salvage-union.sheets.items.chassis.heat-max',
-        )}</div>
+        <div class="label">${game.i18n.localize('salvage-union.sheets.items.chassis.heat-max')}</div>
       </div>`
       html += `<div class="stat">
         <div class="value">${chassis.system.systemSlots}</div>
-        <div class="label">${game.i18n.localize(
-          'salvage-union.sheets.actor.mech.system-slots',
-        )}</div>
+        <div class="label">${game.i18n.localize('salvage-union.sheets.actor.mech.system-slots')}</div>
       </div>`
       html += `<div class="stat">
         <div class="value">${chassis.system.moduleSlots}</div>
-        <div class="label">${game.i18n.localize(
-          'salvage-union.sheets.actor.mech.module-slots',
-        )}</div>
+        <div class="label">${game.i18n.localize('salvage-union.sheets.actor.mech.module-slots')}</div>
       </div>`
       html += `<div class="stat">
         <div class="value">${actor.system.inventory.max}</div>
-        <div class="label">${game.i18n.localize(
-          'salvage-union.sheets.items.chassis.cargo-cap',
-        )}</div>
+        <div class="label">${game.i18n.localize('salvage-union.sheets.items.chassis.cargo-cap')}</div>
       </div>`
       html += `<div class="stat">
         <div class="value">${techLevelNumber(chassis.system.techLevel)}</div>
-        <div class="label">${game.i18n.localize(
-          'salvage-union.salvage.tech-level',
-        )}</div>
+        <div class="label">${game.i18n.localize('salvage-union.salvage.tech-level')}</div>
       </div>`
       html += `<div class="stat">
         <div class="value">${chassis.system.salvageValue}</div>
-        <div class="label">${game.i18n.localize(
-          'salvage-union.sheets.items.salvage-value',
-        )}</div>
+        <div class="label">${game.i18n.localize('salvage-union.sheets.items.salvage-value')}</div>
       </div>`
     }
     html += `</div>`
@@ -354,8 +326,7 @@ const enrichedItem = (item) => {
   let html = `<h4 class="title">@UUID[${item.uuid}]{${item.name}}</h4>`
   if (item.system.combinedTraits) {
     const traits = [...item.system.combinedTraits]
-    if (parseInt(item.system.uses?.max) > 0)
-      traits.push(usesTraitDisplay(item.system.uses?.max, false))
+    if (parseInt(item.system.uses?.max) > 0) traits.push(usesTraitDisplay(item.system.uses?.max, false))
 
     html += `<p><em>${traits.join(' // ')}</em></p>`
   }
@@ -437,9 +408,7 @@ const displayRange = (range) => {
 const tableRollButton = (table) => {
   return `
     <a class="inverted table-roll" data-table-id="${table.uuid}">
-      <strong class="all-caps">${game.i18n.localize(
-        'salvage-union.common.roll',
-      )}</strong>
+      <strong class="all-caps">${game.i18n.localize('salvage-union.common.roll')}</strong>
     </a>
   `
 }
@@ -471,13 +440,12 @@ export const wrapWithP = (value) => {
   else return `<p>${value}</p>`
 }
 
-const techLevelNumber = (techLevel) =>
-  Object.keys(CONFIG.SALVAGE.techLevels).indexOf(techLevel) + 1
+const techLevelNumber = (techLevel) => Object.keys(CONFIG.SALVAGE.techLevels).indexOf(techLevel) + 1
 
 export const usesTraitDisplay = (uses, link = true) => {
   let html = ''
   if (link)
-    html += `<a class="uses" data-tooltip="${game.i18n.localize(
+    html += `<a data-action="useItem" data-item-id="" class="uses" data-tooltip="${game.i18n.localize(
       'salvage-union.sheets.items.uses.tooltip',
     )}">`
 

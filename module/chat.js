@@ -20,16 +20,3 @@ export const basicChatMessage = async (html) => {
   }
   ChatMessage.create(chatData)
 }
-
-/**
- * Callbacks for rendering a message
- * @param {ChatMessage} _message Message object (unused)
- * @param {HTMLElement} html Message HTML body
- * @param {Object} _data Message metadata (unused)
- * @returns
- */
-export const onRenderChatMessage = async (_message, html, _data) => {
-  html = $(html)
-  if (html.find('.salvage-union')[0]) return null
-  html.find('.message-content').wrapInner('<div class="salvage-union"></div>')
-}

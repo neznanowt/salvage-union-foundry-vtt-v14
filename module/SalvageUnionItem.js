@@ -1,3 +1,5 @@
+import { enrich } from './helpers.js'
+
 export default class SalvageUnionItem extends Item {
   static getDefaultArtwork(data) {
     return {
@@ -5,31 +7,28 @@ export default class SalvageUnionItem extends Item {
     }
   }
 
+  get hasUses() {
+    return parseInt(this.system.uses?.max) > 0
+  }
+
   chatTemplate = 'systems/salvage-union/templates/chat/item.hbs'
 
   async prepareData() {
     super.prepareData()
+
+    this.system.enrichedDescription = await enrich(this.system.description)
 
     // Override traits
     // Order: Action, Range, Damage, ...Traits
     const traits = []
 
     if (this.system.action) {
-      traits.push(
-        game.i18n.localize(
-          `salvage-union.sheets.items.action.${this.system.action}`,
-        ),
-      )
+      traits.push(game.i18n.localize(`salvage-union.sheets.items.action.${this.system.action}`))
     }
 
     if (this.system.range) {
-      const range = game.i18n.localize(
-        `salvage-union.sheets.items.range.${this.system.range}`,
-      )
-      const rangeTrait = game.i18n.format(
-        'salvage-union.sheets.items.range.trait',
-        { range: range },
-      )
+      const range = game.i18n.localize(`salvage-union.sheets.items.range.${this.system.range}`)
+      const rangeTrait = game.i18n.format('salvage-union.sheets.items.range.trait', { range: range })
       traits.push(rangeTrait)
     }
 
@@ -43,11 +42,7 @@ export default class SalvageUnionItem extends Item {
 
     // Include user-defined traits
     if (this.system.traits)
-      traits.push(
-        ...this.system.traits.sort((a, b) =>
-          a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1,
-        ),
-      )
+      traits.push(...this.system.traits.sort((a, b) => (a.toLocaleLowerCase() > b.toLocaleLowerCase() ? 1 : -1)))
 
     this.system.combinedTraits = traits
 
@@ -63,16 +58,13 @@ export default class SalvageUnionItem extends Item {
       this.system.table = await fromUuid(this.system.table_id)
 
       if (this.system.table) {
-        this.system.tableResults = this.system.table.results.contents.sort(
-          (a, b) => (a.range[0] < b.range[1] ? 1 : -1),
-        )
+        this.system.tableResults = this.system.table.results.contents.sort((a, b) => (a.range[0] < b.range[1] ? 1 : -1))
       }
     }
 
     this.system.inventorySlots ||= 0
 
-    if (['ability', 'npc-ability'].includes(this.type))
-      this.system.status = CONFIG.SALVAGE.statusTypes.ACTIVE
+    if (['ability', 'npc-ability'].includes(this.type)) this.system.status = CONFIG.SALVAGE.statusTypes.ACTIVE
   }
 
   /**
@@ -105,5 +97,38 @@ export default class SalvageUnionItem extends Item {
       abilities.push(match.groups)
     }
     return abilities
+  }
+
+  async use() {
+    if (!this.hasUses) return
+    const value = Math.max(0, parseInt(this.system.uses.value) - 1)
+    this.update({
+      system: {
+        uses: {
+          value,
+        },
+      },
+    })
+  }
+
+  async resetUses() {
+    if (!this.hasUses) return
+    const max = parseInt(this.system.uses.max)
+    this.update({
+      system: {
+        uses: {
+          value: max,
+        },
+      },
+    })
+  }
+
+  async toggleVisible() {
+    const visibility = !!this.system.visible
+    this.update({
+      system: {
+        visible: !visibility,
+      },
+    })
   }
 }

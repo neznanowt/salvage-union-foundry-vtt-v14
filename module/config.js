@@ -1,5 +1,7 @@
 export const SALVAGE = {}
 
+SALVAGE.rootPath = 'systems/salvage-union'
+
 SALVAGE.techLevels = {
   T1: 'salvage-union.salvage.T1',
   T2: 'salvage-union.salvage.T2',
@@ -81,57 +83,19 @@ SALVAGE.ranges = {
   far: 'salvage-union.sheets.items.range.far',
 }
 
-SALVAGE.itemsWithTable = [
-  'ability',
-  'chassis',
-  'crawler-bay',
-  'equipment',
-  'module',
-  'npc-ability',
-  'system',
-]
+SALVAGE.itemsWithTable = ['ability', 'chassis', 'crawler-bay', 'equipment', 'module', 'npc-ability', 'system']
 
-SALVAGE.itemsWithTraits = [
-  'ability',
-  'equipment',
-  'module',
-  'npc-ability',
-  'system',
-]
-SALVAGE.itemsWithTechLevel = [
-  'chassis',
-  'equipment',
-  'module',
-  'salvage',
-  'system',
-]
+SALVAGE.itemsWithTraits = ['ability', 'equipment', 'module', 'npc-ability', 'system']
+SALVAGE.itemsWithTechLevel = ['chassis', 'equipment', 'module', 'salvage', 'system']
 
 SALVAGE.itemsWithDamage = ['equipment', 'module', 'npc-ability', 'system']
-SALVAGE.itemsWithRange = [
-  'ability',
-  'equipment',
-  'module',
-  'npc-ability',
-  'system',
-]
+SALVAGE.itemsWithRange = ['ability', 'equipment', 'module', 'npc-ability', 'system']
 
-SALVAGE.itemsWithAction = [
-  'ability',
-  'equipment',
-  'module',
-  'npc-ability',
-  'system',
-]
+SALVAGE.itemsWithAction = ['ability', 'equipment', 'module', 'npc-ability', 'system']
 
 SALVAGE.itemsWithCost = ['ability', 'equipment', 'module', 'system']
 
-SALVAGE.itemsWithUses = [
-  'ability',
-  'equipment',
-  'module',
-  'npc-ability',
-  'system',
-]
+SALVAGE.itemsWithUses = ['ability', 'equipment', 'module', 'npc-ability', 'system']
 
 SALVAGE.npcHealthTypes = {
   hp: 'salvage-union.sheets.actor.hp',

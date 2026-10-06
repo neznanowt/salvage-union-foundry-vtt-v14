@@ -1,41 +1,75 @@
-<h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.stats"}}</span></h2>
-<table class="stats">
-  <tr class="{{#if (lte system.hp.value 0)}}danger{{/if}}">
-    <td>
-      {{#if owner}}
-        <select name="system.healthType" class="bold left">
+<div class='flexcol gap-50'>
+  <h2 class='m-0'><span class='inverted'>{{localize 'salvage-union.sheets.actor.pilot.stats'}}</span></h2>
+
+  <div class='flexcol bg-smoke border-top border-bottom'>
+    <div class='flexrow gap-25 statrow'>
+      {{#if isOwner}}
+        <select name='system.healthType' class='flex2 weight-bold'>
           {{selectOptions config.npcHealthTypes selected=system.healthType localize=true}}
         </select>
       {{else}}
-        <label>{{localize (trPath "salvage-union.sheets.actor" system.healthType)}}</label>
+        <label class='flex2 weight-bold pr-100'>{{localize (trPath 'salvage-union.sheets.actor' system.healthType)}}</label>
       {{/if}}
-    </td>
-    <td>
-      <input type="number" name="system.hp.value" value="{{system.hp.value}}" min="0" max="{{system.hp.max}}" />
-    </td>
-    <td>
-      <input type="number" name="system.hp.max" value="{{system.hp.max}}" min="0" max="50" />
-    </td>
-  </tr>
-  <tr>
-    <td><label>{{localize "salvage-union.sheets.actor.pilot.ability-pts"}}</label></td>
-    <td>
-      <input type="number" name="system.ability-points.value" value="{{system.ability-points.value}}" min="0"
-        max="{{system.ability-points.max}}" />
-    </td>
-    <td>
-      <input type="number" name="system.ability-points.max" value="{{system.ability-points.max}}" min="0" max="50" />
-    </td>
-  </tr>
-  <tr>
-    <td><label>{{localize "salvage-union.sheets.actor.pilot.inventory-slots"}}</label></td>
-    <td><input type="number" name="system.inventorySlots" value="{{system.inventorySlots}}" placeholder="6" min="0" />
-    </td>
-    <td></td>
-  </tr>
-  <tr>
-    <td><label>{{localize "salvage-union.sheets.actor.pilot.skill-points"}}</label></td>
-    <td><input type="number" name="system.skillPoints" value="{{system.skillPoints}}" placeholder="6" min="0" /></td>
-    <td></td>
-  </tr>
-</table>
+      <input
+        class='text-center p-0'
+        type='number'
+        name='system.hp.value'
+        value='{{system.hp.value}}'
+        min='0'
+        max='{{system.hp.max}}'
+      />
+      <input class='text-center p-0' type='number' name='system.hp.max' value='{{system.hp.max}}' min='0' max='50' />
+    </div>
+
+    <div class='flexrow gap-25 statrow'>
+      <label class='flex2 weight-bold pr-100'>{{localize 'salvage-union.sheets.actor.pilot.ability-pts'}}</label>
+      <input
+        class='text-center p-0'
+        type='number'
+        name='system.ability-points.value'
+        value='{{system.ability-points.value}}'
+        min='0'
+        max='{{system.ability-points.max}}'
+      />
+      <input
+        class='text-center p-0'
+        type='number'
+        name='system.ability-points.max'
+        value='{{system.ability-points.max}}'
+        min='0'
+        max='50'
+      />
+    </div>
+
+    <div class='flexrow gap-25 statrow {{#if inventoryExceeded}}danger{{/if}}'>
+      <label class='flex2 weight-bold pr-100'>
+        {{localize 'salvage-union.sheets.actor.pilot.inventory-slots'}}
+      </label>
+      <input
+        class="text-center p-0"
+        type="number"
+        value="{{system.inventory.value}}"
+        disabled />
+      <input
+        class='text-center p-0'
+        type='number'
+        name='system.inventorySlots'
+        value='{{system.inventorySlots}}'
+        placeholder='6'
+        min='0'
+      />
+    </div>
+    <div class='flexrow gap-25 statrow'>
+      <label class='flex2 weight-bold pr-100'>{{localize 'salvage-union.sheets.actor.pilot.skill-points'}}</label>
+      <input
+        class='text-center p-0'
+        type='number'
+        name='system.skillPoints'
+        value='{{system.skillPoints}}'
+        placeholder='6'
+        min='0'
+      />
+      <div style="border: 1px solid transparent;"><!--spacer--></div>
+    </div>
+  </div>
+</div>

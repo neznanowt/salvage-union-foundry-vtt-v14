@@ -1,5 +1,8 @@
 import { addTrait, removeTrait } from '../helpers.js'
 
+const TextEditor = foundry.applications.ux.TextEditor.implementation
+const { ItemSheet } = foundry.appv1.sheets
+
 export default class SalvageUnionItemSheet extends ItemSheet {
   get template() {
     return 'systems/salvage-union/templates/sheets/item-sheet.hbs'
@@ -32,16 +35,10 @@ export default class SalvageUnionItemSheet extends ItemSheet {
 
     const secrets = this.item.isOwner
 
-    context.system.enrichedDescription = await enrich(
-      context.system.description,
-      secrets,
-    )
+    context.system.enrichedDescription = await enrich(context.system.description, secrets)
 
     if (itemType === 'crawler-bay')
-      context.system.enrichedNpcDescription = await enrich(
-        context.system.npc_description,
-        secrets,
-      )
+      context.system.enrichedNpcDescription = await enrich(context.system.npc_description, secrets)
 
     context.hasCost = CONFIG.SALVAGE.itemsWithCost.includes(itemType)
     context.hasTechLevel = CONFIG.SALVAGE.itemsWithTechLevel.includes(itemType)
@@ -57,8 +54,8 @@ export default class SalvageUnionItemSheet extends ItemSheet {
 
     context.hasTable = CONFIG.SALVAGE.itemsWithTable.includes(itemType)
 
-    context.permittedOwners = Object.keys(CONFIG.SALVAGE.permittedItems).filter(
-      (key) => CONFIG.SALVAGE.permittedItems[key].includes(itemType),
+    context.permittedOwners = Object.keys(CONFIG.SALVAGE.permittedItems).filter((key) =>
+      CONFIG.SALVAGE.permittedItems[key].includes(itemType),
     )
 
     return context
@@ -74,9 +71,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
             callbacks: { drop: this._onDropTable.bind(this) },
           })
           dragDrop.bind(html[0])
-          html
-            .find('.rollable-table-clear')
-            .click(this._onClearTable.bind(this))
+          html.find('.rollable-table-clear').click(this._onClearTable.bind(this))
         }
 
         if (CONFIG.SALVAGE.itemsWithTraits.includes(this.item.type)) {
@@ -133,9 +128,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
    * @param {Event} event
    */
   _onTraitCreate(event) {
-    const newTrait = $(event.currentTarget.closest('.traits'))
-      .find('.trait-name')[0]
-      .value.trim()
+    const newTrait = $(event.currentTarget.closest('.traits')).find('.trait-name')[0].value.trim()
 
     if (event.type === 'keydown') {
       // Trigger the action on enter

@@ -1,106 +1,145 @@
-<h2><span class="inverted">{{localize "salvage-union.sheets.actor.pilot.profile"}}</span></h2>
-<table>
-  <tr>
-    <td><label>{{localize "salvage-union.sheets.actor.pilot.class"}}</label></td>
-    <td><input type="text" name="system.class" value="{{system.class}}"
-        placeholder="{{localize "salvage-union.sheets.actor.pilot.class"}}" /></td>
-  </tr>
-  <tr class="description">
-    <td>
-      <label>
-        {{localize "salvage-union.sheets.actor.pilot.background"}}
-        {{#if isOwner}}
-          <small>
-            {{#if system.background}}
-              <a class="sendFieldToChat" data-field-name="background"
-                data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
-            {{else}}
-              <a class="rollProfile" data-field="background"
-                data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.background" )}}"><i
-                  class="fas fa-dice-d20"></i></a>
+  <div class="flexcol gap-50">
+    <h2 class="m-0"><span class='inverted'>{{localize 'salvage-union.sheets.actor.pilot.profile'}}</span></h2>
+    <div class="flexcol bg-smoke border-top border-bottom">
+
+      <div class='flexcol gap-0 statrow'>
+        <div class="flexrow gap-25">
+          {{#if isOwner}}
+            <input
+              class="m-0 flex0"
+              type="checkbox"
+              data-action="toggleField"
+              data-field="backgroundUsed"
+              data-tooltip="{{localize 'salvage-union.sheets.toggle'}}"
+              {{checked system.backgroundUsed}} />
+          {{/if}}
+          <label class='weight-bold flex0 nowrap'>
+            {{localize 'salvage-union.sheets.actor.pilot.background'}}
+          </label>
+            {{#if isOwner}}
+              {{#if system.description }}
+                <a
+                  data-action="fieldToChat"
+                  data-field="description"
+                  data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"
+                  class="salvage-grey flex0"><i class="fas fa-comments"></i></a>
+              {{else}}
+                <a
+                  data-action="rollTrait"
+                  data-field="description"
+                  data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.background" )}}"
+                  class="salvage-grey flex0"><i class="fas fa-dice-d20"></i></a>
+              {{/if}}
             {{/if}}
-          </small>
-        {{/if}}
-      </label>
-      {{#if isOwner}}
-        <input type="checkbox" name="system.backgroundUsed" {{checked system.backgroundUsed}} class="pull-right"
-          style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
-      {{/if}}
-    </td>
-    <td class="profileField">
-      {{editor
-        system.enrichedBackground
-        target="system.background"
-        button=true
-        owner=owner
-        editable=editable
-      }}
-    </td>
-  </tr>
-  <tr class="description">
-    <td>
-      <label>
-        {{localize "salvage-union.sheets.actor.pilot.motto"}}
-        {{#if isOwner}}
-          <small>
-            {{#if system.motto}}
-              <a class="sendFieldToChat" data-field-name="motto"
-                data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
-            {{else}}
-              <a class="rollProfile" data-field="motto"
-                data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.motto" )}}"><i
-                  class="fas fa-dice-d20"></i></a>
+        </div>
+        {{> (template "partials/description-editor.hbs")
+          content=system.description
+          enriched=system.enrichedDescription
+          target="system.description"
+          classes="border"}}
+      </div>
+
+      <div class='flexcol gap-0 statrow'>
+        <div class="flexrow gap-25">
+          {{#if isOwner}}
+            <input
+              class="m-0 flex0"
+              type="checkbox"
+              data-action="toggleField"
+              data-field="mottoUsed"
+              data-tooltip="{{localize 'salvage-union.sheets.toggle'}}"
+              {{checked system.mottoUsed}} />
+          {{/if}}
+          <label class='weight-bold flex0 nowrap'>
+            {{localize 'salvage-union.sheets.actor.pilot.motto'}}
+          </label>
+            {{#if isOwner}}
+              {{#if system.description }}
+                <a
+                  data-action="fieldToChat"
+                  data-field="motto"
+                  data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"
+                  class="salvage-grey flex0"><i class="fas fa-comments"></i></a>
+              {{else}}
+                <a
+                  data-action="rollTrait"
+                  data-field="description"
+                  data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.motto" )}}"
+                  class="salvage-grey flex0"><i class="fas fa-dice-d20"></i></a>
+              {{/if}}
             {{/if}}
-          </small>
-        {{/if}}
-      </label>
-      {{#if isOwner}}
-        <input type="checkbox" name="system.mottoUsed" {{checked system.mottoUsed}} class="pull-right"
-          style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
-      {{/if}}
-    </td>
-    <td class="profileField">
-      <textarea name="system.motto"
-        placeholder="{{localize "salvage-union.sheets.actor.pilot.motto"}}">{{system.motto}}</textarea>
-    </td>
-  </tr>
-  <tr class="description">
-    <td>
-      <label>
-        {{localize "salvage-union.sheets.actor.pilot.keepsake"}}
-        {{#if isOwner}}
-          <small>
-            {{#if system.keepsake}}
-              <a class="sendFieldToChat" data-field-name="keepsake"
-                data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"><i class="fas fa-comments"></i></a>
-            {{else}}
-              <a class="rollProfile" data-field="keepsake"
-                data-tooltip="{{rollField (localize "salvage-union.sheets.actor.pilot.keepsake")}}"><i
-                  class="fas fa-dice-d20"></i></a>
+        </div>
+        <input
+          class="flex2"
+          type='text'
+          name='system.motto'
+          value='{{system.motto}}'
+          placeholder='{{localize "salvage-union.sheets.actor.pilot.motto"}}'
+        />
+      </div>
+      <div class='flexcol gap-0 statrow'>
+        <div class="flexrow gap-25">
+          {{#if isOwner}}
+            <input
+              class="m-0 flex0"
+              type="checkbox"
+              data-action="toggleField"
+              data-field="keepsakeUsed"
+              data-tooltip="{{localize 'salvage-union.sheets.toggle'}}"
+              {{checked system.keepsakeUsed}} />
+          {{/if}}
+          <label class='weight-bold flex0 nowrap'>
+            {{localize 'salvage-union.sheets.actor.pilot.keepsake'}}
+          </label>
+            {{#if isOwner}}
+              {{#if system.description }}
+                <a
+                  data-action="fieldToChat"
+                  data-field="keepsake"
+                  data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"
+                  class="salvage-grey flex0"><i class="fas fa-comments"></i></a>
+              {{else}}
+                <a
+                  data-action="rollTrait"
+                  data-field="description"
+                  data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.keepsake" )}}"
+                  class="salvage-grey flex0"><i class="fas fa-dice-d20"></i></a>
+              {{/if}}
             {{/if}}
-          </small>
-        {{/if}}
-      </label>
-      {{#if isOwner}}
-        <input type="checkbox" name="system.keepsakeUsed" {{checked system.keepsakeUsed}} class="pull-right"
-          style="width: auto; margin: 0 0.5rem;" data-tooltip="{{localize "salvage-union.sheets.toggle"}}" />
-      {{/if}}
-    </td>
-    <td class="profileField">
-      <textarea name="system.keepsake"
-        placeholder="{{localize "salvage-union.sheets.actor.pilot.keepsake"}}">{{system.keepsake}}</textarea>
-    </td>
-  </tr>
-  <tr class="description">
-    <td><label>{{localize "salvage-union.sheets.actor.appearance"}}</label></td>
-    <td>
-      {{editor
-        system.enrichedAppearance
-        target="system.appearance"
-        button=true
-        owner=owner
-        editable=editable
-      }}
-    </td>
-  </tr>
-</table>
+        </div>
+        <input
+          class="flex2"
+          type='text'
+          name='system.keepsake'
+          value='{{system.keepsake}}'
+          placeholder='{{localize "salvage-union.sheets.actor.pilot.keepsake"}}'
+        />
+      </div>
+
+      <div class='flexcol gap-0 statrow'>
+        <label class='weight-bold'>
+          {{localize 'salvage-union.sheets.actor.pilot.appearance'}}
+          {{#if isOwner}}
+            {{#if system.appearance }}
+              <a
+                data-action="fieldToChat"
+                data-field="appearance"
+                data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}"
+                class="salvage-grey"><i class="fas fa-comments"></i></a>
+            {{else}}
+              <a
+                data-action="rollTrait"
+                data-field="pilotAppearance"
+                data-tooltip="{{rollField ( localize "salvage-union.sheets.actor.pilot.appearance" )}}"
+                class="salvage-grey"><i class="fas fa-dice-d20"></i></a>
+            {{/if}}
+          {{/if}}
+        </label>
+        {{> (template "partials/description-editor.hbs")
+          content=system.appearance
+          enriched=system.enrichedAppearance
+          target="system.appearance"
+          classes="border"}}
+      </div>
+    </div>
+  </div>
