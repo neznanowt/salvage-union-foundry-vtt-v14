@@ -1,3 +1,4 @@
+import { SALVAGE } from './config.js'
 import { enrich } from './helpers.js'
 
 export default class SalvageUnionItem extends Item {
@@ -7,14 +8,44 @@ export default class SalvageUnionItem extends Item {
     }
   }
 
-  get hasUses() {
+  get withUses() {
     return parseInt(this.system.uses?.max) > 0
+  }
+  get hasCost() {
+    return CONFIG.SALVAGE.itemsWithCost.includes(this.type)
+  }
+  get hasTechLevel() {
+    return CONFIG.SALVAGE.itemsWithTechLevel.includes(this.type)
+  }
+  get hasDamage() {
+    return CONFIG.SALVAGE.itemsWithDamage.includes(this.type)
+  }
+  get hasRange() {
+    return CONFIG.SALVAGE.itemsWithRange.includes(this.type)
+  }
+  get hasAction() {
+    return CONFIG.SALVAGE.itemsWithAction.includes(this.type)
+  }
+  get hasTable() {
+    return CONFIG.SALVAGE.itemsWithTable.includes(this.type)
+  }
+  get hasUses() {
+    return CONFIG.SALVAGE.itemsWithUses.includes(this.type)
+  }
+  get permittedOwners() {
+    return Object.keys(SALVAGE.permittedItems).filter((key) => SALVAGE.permittedItems[key].includes(this.type))
+  }
+  get isSalvage() {
+    return this.type === 'salvage'
+  }
+  get isAbility() {
+    return this.type === 'ability'
   }
 
   chatTemplate = 'systems/salvage-union/templates/chat/item.hbs'
 
   async prepareData() {
-    super.prepareData()
+    await super.prepareData()
 
     this.system.enrichedDescription = await enrich(this.system.description)
 
@@ -100,7 +131,7 @@ export default class SalvageUnionItem extends Item {
   }
 
   async use() {
-    if (!this.hasUses) return
+    if (!this.withUses) return
     const value = Math.max(0, parseInt(this.system.uses.value) - 1)
     this.update({
       system: {
@@ -112,7 +143,7 @@ export default class SalvageUnionItem extends Item {
   }
 
   async resetUses() {
-    if (!this.hasUses) return
+    if (!this.withUses) return
     const max = parseInt(this.system.uses.max)
     this.update({
       system: {

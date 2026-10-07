@@ -108,7 +108,11 @@
       {{> "systems/salvage-union/templates/partials/traits.hbs" traits=item.system.traits}}
     {{/if}}
 
-    {{> "systems/salvage-union/templates/partials/description-editor.hbs" }}
+    {{> (template "partials/description-editor.hbs")
+      content=system.description
+      enriched=system.enrichedDescription
+      target="system.description"
+      classes="border"}}
 
     {{#if hasTable }}
       {{> "systems/salvage-union/templates/partials/item-rolltable.hbs" id=system.table_id results=system.tableResults}}

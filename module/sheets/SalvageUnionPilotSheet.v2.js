@@ -1,7 +1,7 @@
 import { SALVAGE } from '../config.js'
 import SalvageUnionActorSheetV2 from './SalvageUnionActorSheet.v2.js'
 
-import * as ActorHelpers from './actor_helpers.js'
+import * as SheetHelpers from './sheet_helpers.js'
 
 import * as Dice from '../dice.js'
 import * as Chat from '../chat.js'
@@ -83,7 +83,7 @@ export default class SalvageUnionPilotSheetV2 extends SalvageUnionActorSheetV2 {
 
   static async #editImage(event, target) {
     if (!this.document.isOwner) return
-    ActorHelpers.editImage(event, target, this.document)
+    SheetHelpers.editImage(event, target, this.document)
   }
 
   static async #itemToChat(event, target) {
@@ -113,7 +113,7 @@ export default class SalvageUnionPilotSheetV2 extends SalvageUnionActorSheetV2 {
       const value = oldValue - apCost
 
       Chat.basicChatMessage(
-        game.i18n.format('salvage-union.chat.spendMessage', { actor: this.document.name, cost, item: item.name }),
+        game.i18n.format('salvage-union.chat.spendPointsItem', { actor: this.document.name, cost, item: item.name }),
       )
 
       this.document.update({
@@ -132,8 +132,9 @@ export default class SalvageUnionPilotSheetV2 extends SalvageUnionActorSheetV2 {
     event.preventDefault()
     if (!this.document.isOwner) return
     const { itemId, cost } = target.dataset
-    let item = this.items.get(itemId)
-    if (!item) return
+    let item = {}
+    if (itemId) item = this.items.get(itemId)
+
     let showDialog = false
     let field = ''
     const [_m, pointCost, pointType] = cost.match(/([\dX]+)([EAX]P)/)
@@ -150,12 +151,35 @@ export default class SalvageUnionPilotSheetV2 extends SalvageUnionActorSheetV2 {
       default:
         break
     }
-    if (pointCost == 'X') {
+    let pointCostInt = parseInt(pointCost)
+    if (pointCostInt === NaN) {
       showDialog = true
     }
 
     if (showDialog) {
       return
+    }
+
+    const oldValue = parseInt(this.document.system[field].value)
+
+    if (oldValue >= pointCostInt) {
+      const value = oldValue - pointCostInt
+      Chat.basicChatMessage(
+        game.i18n.format('salvage-union.chat.spendPoints', {
+          actor: this.document.name,
+          cost,
+          item: item?.name ?? '',
+        }),
+      )
+      this.document.update({
+        system: {
+          [field]: {
+            value,
+          },
+        },
+      })
+    } else {
+      ui.notifications.error(game.i18n.localize('salvage-union.chat.insufficientAP'))
     }
   }
 
@@ -189,7 +213,7 @@ export default class SalvageUnionPilotSheetV2 extends SalvageUnionActorSheetV2 {
       default:
         break
     }
-    let result = await ActorHelpers.rollTable(tableId)
+    let result = await SheetHelpers.rollTable(tableId)
 
     await this.document.update({
       system: {

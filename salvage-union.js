@@ -2,6 +2,7 @@ import { SALVAGE } from './module/config.js'
 import SalvageUnionActor from './module/SalvageUnionActor.js'
 import SalvageUnionItem from './module/SalvageUnionItem.js'
 import SalvageUnionItemSheet from './module/sheets/SalvageUnionItemSheet.js'
+import SalvageUnionItemSheetV2 from './module/sheets/SalvageUnionItemSheet.v2.js'
 import SalvageUnionChassisItemSheet from './module/sheets/SalvageUnionChassisItemSheet.js'
 import SalvageUnionCrawlerBayItemSheet from './module/sheets/SalvageUnionCrawlerBayItemSheet.js'
 import SalvageUnionActorSheet from './module/sheets/SalvageUnionActorSheet.js'
@@ -61,7 +62,7 @@ Hooks.once('init', function () {
   }
 
   // Item sheets
-  Items.registerSheet('salvage-union', SalvageUnionItemSheet, {
+  Items.registerSheet('salvage-union', SalvageUnionItemSheetV2, {
     makeDefault: true,
   })
   Items.registerSheet('salvage-union', SalvageUnionChassisItemSheet, {

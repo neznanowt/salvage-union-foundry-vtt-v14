@@ -1,11 +1,11 @@
 import { SALVAGE } from '../config.js'
-import * as ActorHelpers from './actor_helpers.js'
+import * as ActorHelpers from './sheet_helpers.js'
 import * as Dice from '../dice.js'
 import { fieldToChat, basicChatMessage } from '../chat.js'
 import { addTrait, clamp, enrich, removeTrait, wrapWithP } from '../helpers.js'
 
-const { HandlebarsApplicationMixin } = foundry.applications.api
 const { ActorSheetV2 } = foundry.applications.sheets
+const { HandlebarsApplicationMixin } = foundry.applications.api
 const { ContextMenu } = foundry.applications.ux
 
 export default class SalvageUnionActorSheetV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
@@ -29,6 +29,7 @@ export default class SalvageUnionActorSheetV2 extends HandlebarsApplicationMixin
       for (const item of context.system.inventory.items) {
         item.enrichedDescription = await enrich(item.description, secrets)
       }
+
     await this.prepareActorContext(context)
 
     return context

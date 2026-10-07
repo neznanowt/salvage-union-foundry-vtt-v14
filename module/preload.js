@@ -86,7 +86,7 @@ export const registerHandlebarsHelpers = () => {
 
     const traits = [...item.system.combinedTraits]
 
-    if (item.hasUses) {
+    if (item.withUses) {
       traits.push(
         `<a data-action="useItem" data-item-id="${item.id}">${game.i18n.format(
           'salvage-union.sheets.items.uses.trait',
