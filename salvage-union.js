@@ -2,9 +2,11 @@ import { SALVAGE } from './module/config.js'
 import SalvageUnionActor from './module/SalvageUnionActor.js'
 import SalvageUnionItem from './module/SalvageUnionItem.js'
 import SalvageUnionItemSheet from './module/sheets/SalvageUnionItemSheet.js'
+import SalvageUnionItemSheetV2 from './module/sheets/SalvageUnionItemSheet.v2.js'
 import SalvageUnionChassisItemSheet from './module/sheets/SalvageUnionChassisItemSheet.js'
 import SalvageUnionCrawlerBayItemSheet from './module/sheets/SalvageUnionCrawlerBayItemSheet.js'
 import SalvageUnionActorSheet from './module/sheets/SalvageUnionActorSheet.js'
+import SalvageUnionPilotSheetV2 from './module/sheets/SalvageUnionPilotSheet.v2.js'
 import SalvageUnionNPCActorSheet from './module/sheets/SalvageUnionNPCActorSheet.js'
 import SalvageUnionJournalSheet from './module/sheets/SalvageUnionJournalSheet.js'
 import {
@@ -17,10 +19,10 @@ import * as Migrations from './module/migrate.js'
 import * as Chat from './module/chat.js'
 import { rollTable, heatRoll } from './module/dice.js'
 
+const { Actors, Items, Journal } = foundry.documents.collections
+
 Hooks.once('init', function () {
-  console.log(
-    'salvage-union | Initialising Salvage Union (Unofficial) system...',
-  )
+  console.log('salvage-union | Initialising Salvage Union (Unofficial) system...')
   // Register system settings
   registerSystemSettings()
   setupEnrichers()
@@ -53,17 +55,14 @@ Hooks.once('init', function () {
     CONFIG.statusEffects = SALVAGE.statusEffects
   }
 
-  CONFIG.SALVAGE.crawlerUpgradeScrapRequired = game.settings.get(
-    'salvage-union',
-    'crawlerUpgradeScrapRequired',
-  )
+  CONFIG.SALVAGE.crawlerUpgradeScrapRequired = game.settings.get('salvage-union', 'crawlerUpgradeScrapRequired')
 
   game.salvage = {
     heatRoll: heatRoll,
   }
 
   // Item sheets
-  Items.registerSheet('salvage-union', SalvageUnionItemSheet, {
+  Items.registerSheet('salvage-union', SalvageUnionItemSheetV2, {
     makeDefault: true,
   })
   Items.registerSheet('salvage-union', SalvageUnionChassisItemSheet, {
@@ -74,18 +73,20 @@ Hooks.once('init', function () {
     makeDefault: true,
     types: ['crawler-bay'],
   })
-  Items.unregisterSheet('core', ItemSheet)
 
   // Actor sheets
   Actors.registerSheet('salvage-union', SalvageUnionActorSheet, {
     makeDefault: true,
-    types: ['pilot', 'mech', 'union-crawler', 'bio-titan'],
+    types: ['mech', 'union-crawler', 'bio-titan'],
+  })
+  Actors.registerSheet('salvage-union', SalvageUnionPilotSheetV2, {
+    makeDefault: true,
+    types: ['pilot'],
   })
   Actors.registerSheet('salvage-union', SalvageUnionNPCActorSheet, {
     makeDefault: true,
     types: ['npc', 'npc-mech', 'vehicle'],
   })
-  Actors.unregisterSheet('core', ActorSheet)
 
   // Journal sheet
   Journal.registerSheet('salvage-union', SalvageUnionJournalSheet, {
@@ -97,41 +98,24 @@ Hooks.once('init', function () {
 
   // Handlebar helpers
   registerHandlebarsHelpers()
-
-  // TinyMCE styling
-  CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css'
-  CONFIG.TinyMCE.style_formats.push({
-    title: 'Salvage Union',
-    items: [{ title: 'Condensed', inline: 'span', classes: 'condensed' }],
-  })
 })
 
 Hooks.once('ready', () => {
   if (!game.user.isGM) return
 
-  const currentVersion = game.settings.get(
-    'salvage-union',
-    'systemMigrationVersion',
-  )
+  const currentVersion = game.settings.get('salvage-union', 'systemMigrationVersion')
   const NEEDS_MIGRATION_VERSION = '0.2.4'
 
-  const needsMigration =
-    !currentVersion ||
-    foundry.utils.isNewerVersion(NEEDS_MIGRATION_VERSION, currentVersion)
+  const needsMigration = !currentVersion || foundry.utils.isNewerVersion(NEEDS_MIGRATION_VERSION, currentVersion)
 
   if (needsMigration) {
     Migrations.migrateWorld()
-    game.settings.set(
-      'salvage-union',
-      'systemMigrationVersion',
-      NEEDS_MIGRATION_VERSION,
-    )
+    game.settings.set('salvage-union', 'systemMigrationVersion', NEEDS_MIGRATION_VERSION)
   }
 })
 
 Hooks.on('renderSettings', (_app, html) => {
-  const url =
-    'https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/wikis/home'
+  const url = 'https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/wikis/home'
   const label = game.i18n.localize('salvage-union.common.documentation')
 
   let helpButton = $(
@@ -147,8 +131,6 @@ Hooks.on('renderSettings', (_app, html) => {
     window.open(url, 'salvage-union-help', 'width=1032,height=720')
   })
 })
-
-Hooks.on('renderChatMessage', Chat.onRenderChatMessage.bind(this))
 
 Hooks.on('renderJournalPageSheet', (_obj, html) => {
   html = $(html)
@@ -226,28 +208,7 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
       '19',
       'systems/salvage-union/images/d20.webp',
     ],
-    bumpMaps: [
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      ,
-      'systems/salvage-union/images/d20-b.webp',
-    ],
+    bumpMaps: [, , , , , , , , , , , , , , , , , , , 'systems/salvage-union/images/d20-b.webp'],
     system: 'salvage-union',
   })
 })

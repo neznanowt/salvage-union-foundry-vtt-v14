@@ -1,3 +1,4 @@
+import { SALVAGE } from './config.js'
 import {
   enrichDisplayTable,
   enrichInlineItem,
@@ -26,9 +27,12 @@ export const preloadHandlebarsTemplates = async () => {
     'systems/salvage-union/templates/partials/traits.hbs',
     'systems/salvage-union/templates/sheets/items/_action_select.hbs',
     'systems/salvage-union/templates/sheets/items/_range_select.hbs',
+    `${SALVAGE.rootPath}/templates/sheets/actors/v2/pilot/abilities.hbs`,
+    `${SALVAGE.rootPath}/templates/sheets/actors/v2/pilot/inventory.hbs`,
+    `${SALVAGE.rootPath}/templates/sheets/actors/v2/pilot/profile.hbs`,
   ]
 
-  return loadTemplates(templatePaths)
+  return foundry.applications.handlebars.loadTemplates(templatePaths)
 }
 
 export const registerHandlebarsHelpers = () => {
@@ -38,14 +42,8 @@ export const registerHandlebarsHelpers = () => {
   })
 
   Handlebars.registerHelper('trPath', (path, key) => path + '.' + key)
-  Handlebars.registerHelper(
-    'statusClass',
-    (status) => CONFIG.SALVAGE.statusClasses[status],
-  )
-  Handlebars.registerHelper(
-    'statusLabel',
-    (status) => CONFIG.SALVAGE.statusLabels[status],
-  )
+  Handlebars.registerHelper('statusClass', (status) => CONFIG.SALVAGE.statusClasses[status])
+  Handlebars.registerHelper('statusLabel', (status) => CONFIG.SALVAGE.statusLabels[status])
   Handlebars.registerHelper('not', (condition) => !condition)
   Handlebars.registerHelper('arrayContains', (array, element) => {
     return array.includes(element)
@@ -73,9 +71,7 @@ export const registerHandlebarsHelpers = () => {
     game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
   )
   Handlebars.registerHelper('wrapWithP', (value) => wrapWithP(value))
-  Handlebars.registerHelper('displayCost', (cost, unit) =>
-    [cost, unit].join(''),
-  )
+  Handlebars.registerHelper('displayCost', (cost, unit) => [cost, unit].join(''))
 
   Handlebars.registerHelper('displayTraits', (traits, uses) => {
     const displayTraits = [...traits]
@@ -84,6 +80,27 @@ export const registerHandlebarsHelpers = () => {
     }
     return displayTraits.join(' // ')
   })
+
+  Handlebars.registerHelper('itemTraits', (item) => {
+    if (!item.system?.combinedTraits) return
+
+    const traits = [...item.system.combinedTraits]
+
+    if (item.withUses) {
+      traits.push(
+        `<a data-action="useItem" data-item-id="${item.id}">${game.i18n.format(
+          'salvage-union.sheets.items.uses.trait',
+          {
+            value: item.system.uses.value,
+          },
+        )}</a>`,
+      )
+    }
+
+    return traits.join(' // ')
+  })
+
+  Handlebars.registerHelper('template', (path) => `${SALVAGE.rootPath}/templates/${path}`)
 }
 
 export const registerSystemSettings = () => {

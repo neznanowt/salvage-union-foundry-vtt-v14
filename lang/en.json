@@ -192,7 +192,10 @@
       "heat-roll": "Heat Check",
       "heat-pass": "<p>Pass!</p>",
       "heat-fail": "<p>Your Reactor has overloaded! Roll on the @UUID[{macro}] to see what happens to your Mech.</p>",
-      "spendMessage": "<strong>@UUID[{actorId}]</strong> spends <strong>{cost}</strong> to activate @UUID[{itemId}]."
+      "spendPoints": "<strong>{actor}</strong> spends <strong>{cost}</strong>.",
+      "spendPointsItem": "<strong>{actor}</strong> spends <strong>{cost}</strong> to activate <strong>{item}</strong>.",
+      "insufficientAP": "Insufficient AP",
+      "insufficientEP": "Insufficient EP"
     },
     "salvage": {
       "tech-level": "Tech Level",

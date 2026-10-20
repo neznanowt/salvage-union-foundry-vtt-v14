@@ -1,0 +1,16 @@
+<section
+  class='tab {{tabs.abilities.id}} {{tabs.abilities.cssClass}}'
+  data-tab='{{tabs.abilities.id}}'
+  data-group='{{tabs.abilities.group}}'
+>
+  <div class='flexcol gap-50'>
+    <div class='flexcol gap-50'>
+      <h3 class="m-0"><span class='inverted'>Equipment</span></h3>
+      {{> (template "partials/item-list.hbs") items=system.equipment}}
+    </div>
+    <div class='flexcol gap-50'>
+      <h3 class="m-0"><span class='inverted'>Abilities</span></h3>
+      {{> (template "partials/item-list.hbs") items=system.abilities}}
+    </div>
+  </div>
+</section>

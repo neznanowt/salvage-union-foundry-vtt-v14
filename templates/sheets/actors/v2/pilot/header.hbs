@@ -1,0 +1,34 @@
+<div class='mb-50'>
+  <section class='sheet-type {{type}}'>
+    <span class='type-name all-caps'>{{localize (trPath 'salvage-union.sheets.type' type)}}</span>
+  </section>
+
+  <header class='flexrow gap-50 align-items-end'>
+    <div class='flex0-350 height-350'>
+      <img src='{{img}}' data-edit='img' title='{{name}}' data-action='editImage' />
+    </div>
+
+    <div class='flexcol gap-0 flex2'>
+      <label class='weight-bold'>{{localize 'salvage-union.sheets.actor.pilot.callsign'}}</label>
+      <input
+        name='name'
+        type='text'
+        value='{{name}}'
+        placeholder='{{localize "salvage-union.sheets.actor.pilot.callsign"}}'
+        class='height-300 size-200 font-black'
+      />
+    </div>
+
+    <div class='flexcol gap-0'>
+      <label class='weight-bold'>{{localize 'salvage-union.sheets.actor.pilot.class'}}</label>
+      <input
+        class='height-300 size-200 font-black'
+        type='text'
+        name='system.class'
+        value='{{system.class}}'
+        placeholder='{{localize "salvage-union.sheets.actor.pilot.class"}}'
+      />
+    </div>
+
+  </header>
+</div>

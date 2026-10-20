@@ -1,0 +1,117 @@
+<div class="flexcol gap-50 height-full">
+  <div class='flexcol bg-smoke border-top border-bottom'>
+
+    {{#if hasTechLevel}}
+      <div class='flexrow gap-25 statrow'>
+        <label class='weight-bold' for='system.techLevel'>{{localize 'salvage-union.salvage.tech-level'}}</label>
+        <select name='system.techLevel'>
+          {{selectOptions config.techLevels selected=system.techLevel localize=true}}
+        </select>
+      </div>
+    {{/if}}
+
+    {{#if (arrayContains permittedOwners 'mech')}}
+      {{#if hasCost}}
+        <div class='flexrow gap-25 statrow'>
+          <label class='weight-bold' for='system.ep'>{{localize 'salvage-union.sheets.items.ep'}}</label>
+          <input type='text' class='text-center' name='system.ep' value='{{system.ep}}' placeholder='0' maxlength='2' />
+        </div>
+      {{/if}}
+      {{#unless (eq item.type 'salvage')}}
+        <div class='flexrow gap-25 statrow'>
+          <label class='weight-bold' for='system.slots'>{{localize 'salvage-union.sheets.items.slots'}}</label>
+          <input type='number' name='system.slots' value='{{system.slots}}' min='0' />
+        </div>
+      {{/unless}}
+      <div class='flexrow gap-25 statrow'>
+        <label class='weight-bold' for='system.salvageValue'>{{localize
+            'salvage-union.sheets.items.salvage-value'
+          }}</label>
+        <input type='number' name='system.salvageValue' value='{{system.salvageValue}}' placeholder='0' min='0' />
+      </div>
+      {{#unless (eq item.type 'salvage')}}
+        <div class='flexrow gap-25 statrow'>
+          <label class='weight-bold' for='system.cargo'>{{localize
+              'salvage-union.sheets.items.chassis.cargo-cap'
+            }}</label>
+          <input type='number' name='system.cargo' value='{{system.cargo}}' min='0' />
+        </div>
+      {{/unless}}
+    {{/if}}
+
+    {{#if (arrayContains permittedOwners 'pilot')}}
+      {{#if isAbility}}
+        <div class='flexrow gap-25 statrow'>
+          <label class='weight-bold' for='system.level'>{{localize 'salvage-union.sheets.items.level.label'}}</label>
+          <select name='system.level'>
+            {{selectOptions config.abilityLevels selected=system.level localize=true}}
+          </select>
+        </div>
+      {{/if}}
+
+      {{#if hasCost}}
+        <div class='flexrow gap-25 statrow'>
+          <label class='weight-bold' for='system.ap'>{{localize 'salvage-union.sheets.items.ap'}}</label>
+          <input type='text' name='system.ap' value='{{system.ap}}' class='text-center' placeholder='0' maxlength='2' />
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{#if hasAction}}
+      <div class="flexrow gap-25 statrow">
+        <label class="weight-bold" for="system.action">{{localize 'salvage-union.sheets.items.action.label'}}</label>
+        <select name="system.action">
+          {{selectOptions config.actionTypes selected=system.action localize=true}}
+        </select>
+      </div>
+    {{/if}}
+    {{#if hasRange}}
+      <div class="flexrow gap-25 statrow">
+        <label class="weight-bold" for="system.range">{{localize "salvage-union.sheets.items.range.label"}}</label>
+        <select name="system.range">
+          {{selectOptions config.ranges selected=system.range localize=true}}
+        </select>
+      </div>
+    {{/if}}
+    {{#if hasDamage}}
+      <div class='flexrow gap-50 statrow'>
+        <label class="weight-bold" for="system.damage">{{localize "salvage-union.sheets.items.damage.label"}}</label>
+        <input type="text" name="system.damage" class="center" value="{{system.damage}}"
+            placeholder="{{localize "salvage-union.common.none"}}" />
+      </div>
+    {{/if}}
+
+    {{#if hasUses}}
+
+      <div class='flexrow gap-25 statrow'>
+        <label class="weight-bold" for="system.uses.max">{{localize "salvage-union.sheets.items.uses.label"}}</label>
+        <div class="flexrow gap-25">
+          <input type="number" name="system.uses.value" class="text-center" value="{{system.uses.value}}"
+            min="0" max="{{system.uses.max}}" placeholder="{{localize "salvage-union.sheets.items.uses.current"}}" />
+          <input type="number" name="system.uses.max" class="text-center" value="{{system.uses.max}}" min="0"
+            placeholder="{{localize "salvage-union.sheets.items.uses.maximum"}}" />
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if (arrayContains permittedOwners "pilot")}}
+      {{#unless isSalvage}}
+        <div class='flexrow gap-25 statrow'>
+          <label class="weight-bold" for="system.inventorySlots">{{localize "salvage-union.sheets.items.inventory"}}</label>
+          <input type="number" name="system.inventorySlots" value="{{system.inventorySlots}}" />
+        </div>
+      {{/unless}}
+    {{/if}}
+  </div>
+
+  <h3 class="m-0"><span class="inverted">{{localize 'salvage-union.sheets.description'}}</span></h3>
+  {{> (template "partials/description-editor.hbs")
+    content=system.description
+    enriched=system.enrichedDescription
+    target="system.description"
+    classes="border flex2"}}
+
+  {{#if hasTable }}
+    {{> "systems/salvage-union/templates/partials/item-rolltable.hbs" id=system.table_id results=system.tableResults}}
+  {{/if}}
+</div>

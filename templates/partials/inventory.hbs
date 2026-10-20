@@ -1,15 +1,15 @@
-<div class="inventory">
+<div class="inventory-list">
   {{#times max}}
     <div class="slot">{{@index}}</div>
   {{/times}}
 
   <div class="items item-list">
     {{#each items as |item|}}
-      <div class="item{{#if item.overflow}} overflow{{/if}}{{#if item.canDelete}} item-context-menu{{/if}}"
+      <div class="item draggable {{#if item.overflow}} overflow{{/if}}{{#if item.canDelete}} itemContextMenu{{/if}}"
         style="height: {{inventoryItemHeight item.size}}" data-item-id="{{item.id}}">
         <span class="data">
           {{#if item.techLevel}}
-            <small class="tech-tier" data-tooltip="{{localize (trPath "salvage-union.salvage" item.techLevel)}}">
+            <small class="tech-tier px-25" data-tooltip="{{localize (trPath "salvage-union.salvage" item.techLevel)}}">
               {{item.techLevel}}
             </small>
           {{/if}}
@@ -22,7 +22,10 @@
         <span class="label">
           {{item.name}}
           ({{localize (trPath "salvage-union.sheets.type" item.type)}})
-          <a class="sendToChat" data-item-id="{{item.id}}"
+          <a
+            class=""
+            data-action="itemToChat"
+            data-item-id="{{item.id}}"
             data-tooltip="{{localize "salvage-union.chat.send-to-chat"}}">
             <i class="fas fa-comments"></i>
           </a>
