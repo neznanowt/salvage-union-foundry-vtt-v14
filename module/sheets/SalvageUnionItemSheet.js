@@ -1,6 +1,6 @@
-import { addTrait, removeTrait } from '../helpers.js'
+import { addTrait, enrich, removeTrait } from '../helpers.js'
 
-export default class SalvageUnionItemSheet extends ItemSheet {
+export default class SalvageUnionItemSheet extends foundry.appv1.sheets.ItemSheet {
   get template() {
     return 'systems/salvage-union/templates/sheets/item-sheet.hbs'
   }
@@ -13,17 +13,6 @@ export default class SalvageUnionItemSheet extends ItemSheet {
   }
 
   async getData() {
-    const item = this.item
-    const enrich = async (html) => {
-      if (html) {
-        return await TextEditor.enrichHTML(html, {
-          secrets: item.isOwner,
-          async: true,
-        })
-      }
-      return html
-    }
-
     const context = super.getData()
 
     const itemType = this.item.type
@@ -69,7 +58,7 @@ export default class SalvageUnionItemSheet extends ItemSheet {
     if (this.isEditable) {
       if (this.item.isOwner) {
         if (CONFIG.SALVAGE.itemsWithTable.includes(this.item.type)) {
-          const dragDrop = new DragDrop({
+          const dragDrop = new foundry.applications.ux.DragDrop.implementation({
             dropSelector: '.salvage-union.sheet.item-sheet',
             callbacks: { drop: this._onDropTable.bind(this) },
           })

@@ -17,6 +17,8 @@ import * as Migrations from './module/migrate.js'
 import * as Chat from './module/chat.js'
 import { rollTable, heatRoll } from './module/dice.js'
 
+const { DocumentSheetConfig } = foundry.applications.apps
+
 Hooks.once('init', function () {
   console.log(
     'salvage-union | Initialising Salvage Union (Unofficial) system...',
@@ -50,7 +52,10 @@ Hooks.once('init', function () {
   }
 
   if (game.settings.get('salvage-union', 'customStatuses')) {
-    CONFIG.statusEffects = SALVAGE.statusEffects
+    CONFIG.statusEffects.length = 0
+    for (const effect of SALVAGE.statusEffects) {
+      CONFIG.statusEffects[effect.id] = effect
+    }
   }
 
   CONFIG.SALVAGE.crawlerUpgradeScrapRequired = game.settings.get(
@@ -63,34 +68,36 @@ Hooks.once('init', function () {
   }
 
   // Item sheets
-  Items.registerSheet('salvage-union', SalvageUnionItemSheet, {
+  DocumentSheetConfig.registerSheet(Item, 'salvage-union', SalvageUnionItemSheet, {
     makeDefault: true,
   })
-  Items.registerSheet('salvage-union', SalvageUnionChassisItemSheet, {
-    makeDefault: true,
-    types: ['chassis'],
-  })
-  Items.registerSheet('salvage-union', SalvageUnionCrawlerBayItemSheet, {
-    makeDefault: true,
-    types: ['crawler-bay'],
-  })
-  Items.unregisterSheet('core', ItemSheet)
+  DocumentSheetConfig.registerSheet(
+    Item, 'salvage-union', SalvageUnionChassisItemSheet, {
+      makeDefault: true,
+      types: ['chassis'],
+    },
+  )
+  DocumentSheetConfig.registerSheet(
+    Item, 'salvage-union', SalvageUnionCrawlerBayItemSheet, {
+      makeDefault: true,
+      types: ['crawler-bay'],
+    },
+  )
 
   // Actor sheets
-  Actors.registerSheet('salvage-union', SalvageUnionActorSheet, {
+  DocumentSheetConfig.registerSheet(Actor, 'salvage-union', SalvageUnionActorSheet, {
     makeDefault: true,
     types: ['pilot', 'mech', 'union-crawler', 'bio-titan'],
   })
-  Actors.registerSheet('salvage-union', SalvageUnionNPCActorSheet, {
+  DocumentSheetConfig.registerSheet(Actor, 'salvage-union', SalvageUnionNPCActorSheet, {
     makeDefault: true,
     types: ['npc', 'npc-mech', 'vehicle'],
   })
-  Actors.unregisterSheet('core', ActorSheet)
 
   // Journal sheet
-  Journal.registerSheet('salvage-union', SalvageUnionJournalSheet, {
-    makeDefault: true,
-  })
+  DocumentSheetConfig.registerSheet(
+    JournalEntry, 'salvage-union', SalvageUnionJournalSheet, { makeDefault: true },
+  )
 
   // Preload templates
   preloadHandlebarsTemplates()
@@ -98,30 +105,30 @@ Hooks.once('init', function () {
   // Handlebar helpers
   registerHandlebarsHelpers()
 
-  // TinyMCE styling
-  CONFIG.TinyMCE.content_css = 'systems/salvage-union/styles/tinymce.css'
-  CONFIG.TinyMCE.style_formats.push({
-    title: 'Salvage Union',
-    items: [{ title: 'Condensed', inline: 'span', classes: 'condensed' }],
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest?.('.display-table .table-roll[data-table-id]')
+    if (!button) return
+    event.preventDefault()
+    rollTable(button.dataset.tableId)
   })
 })
 
-Hooks.once('ready', () => {
+Hooks.once('ready', async () => {
   if (!game.user.isGM) return
 
   const currentVersion = game.settings.get(
     'salvage-union',
     'systemMigrationVersion',
   )
-  const NEEDS_MIGRATION_VERSION = '0.2.4'
+  const NEEDS_MIGRATION_VERSION = '1.3.1-beta.1'
 
   const needsMigration =
     !currentVersion ||
     foundry.utils.isNewerVersion(NEEDS_MIGRATION_VERSION, currentVersion)
 
   if (needsMigration) {
-    Migrations.migrateWorld()
-    game.settings.set(
+    await Migrations.migrateWorld(currentVersion)
+    await game.settings.set(
       'salvage-union',
       'systemMigrationVersion',
       NEEDS_MIGRATION_VERSION,
@@ -148,17 +155,7 @@ Hooks.on('renderSettings', (_app, html) => {
   })
 })
 
-Hooks.on('renderChatMessage', Chat.onRenderChatMessage.bind(this))
-
-Hooks.on('renderJournalPageSheet', (_obj, html) => {
-  html = $(html)
-  html.on('click', '.table-roll', (event) => {
-    const data = event.currentTarget.dataset
-    const tableId = data.tableId
-
-    rollTable(tableId)
-  })
-})
+Hooks.on('renderChatMessageHTML', Chat.onRenderChatMessage)
 
 Hooks.once('diceSoNiceReady', (dice3d) => {
   const commonDice = {

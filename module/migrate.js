@@ -1,10 +1,31 @@
 /**
  * Run all migrations
  */
-export const migrateWorld = async () => {
+export const migrateWorld = async (version) => {
   console.log('salvage-union | Running migrations...')
 
-  migrateDocumentImages()
+  if (!version || foundry.utils.isNewerVersion('0.2.4', version))
+    await migrateDocumentImages()
+  await migrateRollMacros()
+}
+
+const migrateRollMacros = async () => {
+  const macros = game.macros.filter((macro) => macro.type === 'script' && macro.command)
+  if (!macros.length) return
+
+  const compendiumMacros = await game.packs.get('salvage-union.macros').getDocuments()
+  const replacements = new Map(
+    compendiumMacros
+      .filter((macro) => macro.getFlag('salvage-union', 'legacyCommand'))
+      .map((macro) => [macro.getFlag('salvage-union', 'legacyCommand'), macro.command]),
+  )
+  const updates = []
+  for (const macro of macros) {
+    const original = macro.command.trim().replace(/\r\n/g, '\n')
+    const command = replacements.get(original)
+    if (command) updates.push({ _id: macro.id, command })
+  }
+  if (updates.length) await Macro.updateDocuments(updates)
 }
 
 /**
@@ -14,27 +35,18 @@ export const migrateWorld = async () => {
 const migrateDocumentImages = async () => {
   const pngRegex = /systems\/salvage-union\/.+\.png$/
 
-  const worldItems = game.items.filter((item) => item.img.match(pngRegex))
-  migrateDocuments(worldItems)
+  await migrateDocuments(game.items.filter((item) => pngRegex.test(item.img)))
+  await migrateDocuments(game.actors.filter((actor) => pngRegex.test(actor.img)))
 
-  const worldActors = game.actors.filter((actor) => actor.img.match(pngRegex))
-  migrateDocuments(worldActors)
+  for (const actor of game.actors) {
+    await migrateDocuments(actor.items.filter((item) => pngRegex.test(item.img)))
+  }
 
-  game.actors.forEach((actor) => {
-    const actorItems = actor.items.filter((item) => item.img.match(pngRegex))
-    migrateDocuments(actorItems)
-  })
-
-  // ! This could take a while for Worlds with a lot of Scenes and Tokens
-  // At least it's async...
-  game.scenes.forEach((scene) => {
-    const sceneTokens = scene.tokens.filter((token) =>
-      token.texture.src.match(pngRegex),
-    )
-    for (const token of sceneTokens) {
-      migrateTokenImage(token)
+  for (const scene of game.scenes) {
+    for (const token of scene.tokens) {
+      if (pngRegex.test(token.texture?.src)) await migrateTokenImage(token)
     }
-  })
+  }
 }
 
 /**
@@ -43,7 +55,7 @@ const migrateDocumentImages = async () => {
  */
 const migrateDocuments = async (documents) => {
   for (const document of documents) {
-    migrateDocumentImage(document)
+    await migrateDocumentImage(document)
   }
 }
 
@@ -55,8 +67,8 @@ const migrateDocumentImage = async (document) => {
   console.log(
     `salvage-union | Updating img for ${document.documentName} ${document.type} ${document.id}`,
   )
-  const newImg = document.img.replace(/.png$/, '.webp')
-  document.update({
+  const newImg = document.img.replace(/\.png$/, '.webp')
+  await document.update({
     img: newImg,
   })
 }
@@ -69,8 +81,8 @@ const migrateTokenImage = async (token) => {
   console.log(
     `salvage-union | Updating Token for Actor ${token.actorId} in Scene ${token.parent.name}`,
   )
-  const newImg = token.texture.src.replace(/.png$/, '.webp')
-  token.update({
+  const newImg = token.texture.src.replace(/\.png$/, '.webp')
+  await token.update({
     texture: {
       src: newImg,
     },

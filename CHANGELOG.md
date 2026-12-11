@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1-beta.1
+
+- Target Foundry VTT 14 with the original system and compendium IDs.
+- Update the sheet registry, rich text editor configuration, chat messages, and roll table results.
+- Update the bundled roll macros and migrate exact copies of their original scripts in existing worlds.
+
+
 ## v1.3.0
 
 - Basic compatibility with FoundryVTT v13

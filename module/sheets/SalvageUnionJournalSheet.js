@@ -1,4 +1,4 @@
-export default class SalvageUnionJournalSheet extends JournalSheet {
+export default class SalvageUnionJournalSheet extends foundry.appv1.sheets.JournalSheet {
   static get defaultOptions() {
     let classes = [
       'sheet journal-sheet journal-entry salvage-union-journal-sheet',

@@ -2,7 +2,7 @@ import * as Dice from '../dice.js'
 import { fieldToChat, basicChatMessage } from '../chat.js'
 import { addTrait, clamp, enrich, removeTrait, wrapWithP } from '../helpers.js'
 
-export default class SalvageUnionActorSheet extends ActorSheet {
+export default class SalvageUnionActorSheet extends foundry.appv1.sheets.ActorSheet {
   get template() {
     return `systems/salvage-union/templates/sheets/actors/${this.actor.type}-sheet.hbs`
   }
@@ -84,7 +84,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       name: game.i18n.localize('salvage-union.common.edit'),
       icon: '<i class="fas fa-edit"></i>',
       callback: (element) => {
-        let itemId = element.closest('.item-context-menu').data('item-id')
+        let itemId = element.dataset.itemId
         this.actor.items.get(itemId).sheet.render(true)
       },
     },
@@ -92,7 +92,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
       name: game.i18n.localize('salvage-union.common.delete'),
       icon: '<i class="fas fa-trash"></i>',
       callback: (element) => {
-        let itemId = element.closest('.item-context-menu').data('item-id')
+        let itemId = element.dataset.itemId
         this.actor.deleteEmbeddedDocuments('Item', [itemId])
       },
     },
@@ -189,7 +189,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
     html = $(html)
     if (this.isEditable) {
       if (this.actor.isOwner) {
-        new ContextMenu(html, '.item-context-menu', this.itemContextMenu)
+        new foundry.applications.ux.ContextMenu.implementation(
+          html[0], '.item-context-menu', this.itemContextMenu,
+        )
 
         html.find('.rollable-table-roll').click(this._rollItemTable.bind(this))
         html.find('.item .uses').click(this._decreaseUses.bind(this))
@@ -496,7 +498,7 @@ export default class SalvageUnionActorSheet extends ActorSheet {
 
     const requireInput = costNumber === 'X'
 
-    const html = await renderTemplate(template, {
+    const html = await foundry.applications.handlebars.renderTemplate(template, {
       label: label,
       maxSpend: maxSpend,
       costNumber: requireInput ? 1 : costNumber,
@@ -530,7 +532,9 @@ export default class SalvageUnionActorSheet extends ActorSheet {
         default: 'normal',
         close: () => resolve({ cancelled: true }),
       }
-      new Dialog(data, { classes: ['dialog', 'salvage-dialog'] }).render(true)
+      new foundry.appv1.api.Dialog(data, {
+        classes: ['dialog', 'salvage-dialog'],
+      }).render(true)
     })
   }
 

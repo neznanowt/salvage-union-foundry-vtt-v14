@@ -6,6 +6,7 @@ import {
   enrichInlineNpc,
   wrapWithP,
   usesTraitDisplay,
+  tableResultHTML,
 } from './helpers.js'
 
 export const preloadHandlebarsTemplates = async () => {
@@ -28,7 +29,7 @@ export const preloadHandlebarsTemplates = async () => {
     'systems/salvage-union/templates/sheets/items/_range_select.hbs',
   ]
 
-  return loadTemplates(templatePaths)
+  return foundry.applications.handlebars.loadTemplates(templatePaths)
 }
 
 export const registerHandlebarsHelpers = () => {
@@ -73,6 +74,7 @@ export const registerHandlebarsHelpers = () => {
     game.i18n.format('salvage-union.sheets.actor.roll-field', { field: value }),
   )
   Handlebars.registerHelper('wrapWithP', (value) => wrapWithP(value))
+  Handlebars.registerHelper('tableResultHTML', tableResultHTML)
   Handlebars.registerHelper('displayCost', (cost, unit) =>
     [cost, unit].join(''),
   )
@@ -119,7 +121,7 @@ export const registerSystemSettings = () => {
     hint: 'SETTINGS.customStatuses.hint',
     type: Boolean,
     default: true,
-    onChange: foundry.utils.debouncedReload,
+    requiresReload: true,
   })
 
   game.settings.register('salvage-union', 'moveItemsNotCopy', {

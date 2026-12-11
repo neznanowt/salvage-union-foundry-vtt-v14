@@ -81,7 +81,7 @@ export default class SalvageUnionItem extends Item {
    */
   async toChat() {
     const chatData = {
-      user: game.user._id,
+      author: game.user.id,
       speaker: ChatMessage.getSpeaker(),
     }
 
@@ -93,7 +93,7 @@ export default class SalvageUnionItem extends Item {
       owner: owner_id,
     }
 
-    chatData.content = await renderTemplate(this.chatTemplate, cardData)
+    chatData.content = await foundry.applications.handlebars.renderTemplate(this.chatTemplate, cardData)
     return ChatMessage.create(chatData)
   }
 

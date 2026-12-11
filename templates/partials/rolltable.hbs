@@ -13,7 +13,7 @@
     {{#each results as |result|}}
       <li>
         <strong>{{{range result.range}}}:</strong>
-        {{result.text}}
+        {{{tableResultHTML result}}}
       </li>
     {{/each}}
   </ul>

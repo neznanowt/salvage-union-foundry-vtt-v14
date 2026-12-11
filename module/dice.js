@@ -19,7 +19,7 @@ export const rollItemTable = async (item) => {
       activeStatus: CONFIG.SALVAGE.statusTypes.ACTIVE,
     }
 
-    const content = await renderTemplate(messageTemplate, templateContext)
+    const content = await foundry.applications.handlebars.renderTemplate(messageTemplate, templateContext)
     const chatData = buildRollChatData(result.roll, content)
 
     return ChatMessage.create(chatData)
@@ -42,7 +42,7 @@ export const rollTable = async (tableId) => {
       result: result.results[0],
       roll: result.roll,
     }
-    const content = await renderTemplate(messageTemplate, templateContext)
+    const content = await foundry.applications.handlebars.renderTemplate(messageTemplate, templateContext)
     const chatData = await buildRollChatData(result.roll, content)
     ChatMessage.create(chatData)
   }
@@ -54,7 +54,7 @@ export const rollTable = async (tableId) => {
  * @returns Promise
  */
 export const heatRoll = async (value) => {
-  const roll = await new Roll('1d20').roll({ async: true })
+  const roll = await new foundry.dice.Roll('1d20').evaluate()
 
   const result = roll.total
   const fail = result <= value
@@ -73,7 +73,7 @@ export const heatRoll = async (value) => {
       .index.getName('Reactor Overload').uuid,
   }
 
-  const content = await renderTemplate(messageTemplate, templateContext)
+  const content = await foundry.applications.handlebars.renderTemplate(messageTemplate, templateContext)
   const chatData = buildRollChatData(roll, content)
 
   return ChatMessage.create(chatData)
@@ -87,12 +87,10 @@ export const heatRoll = async (value) => {
  */
 const buildRollChatData = (roll, content) => {
   return {
-    user: game.user._id,
+    author: game.user.id,
     speaker: ChatMessage.getSpeaker(),
-    roll: roll,
     rolls: [roll],
     content: content,
     sound: CONFIG.sounds.dice,
-    type: CONST.CHAT_MESSAGE_TYPES.ROLL,
   }
 }

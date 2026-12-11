@@ -1,6 +1,6 @@
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B11L4PE)
 
-# Salvage Union
+# Salvage Union for Foundry VTT 14
 
 A [FoundryVTT](https://foundryvtt.com) System for running [Salvage Union](https://salvage-union.backerkit.com/hosted_preorders) by [Leyline Press](https://leyline.press/).
 
@@ -8,19 +8,11 @@ A [FoundryVTT](https://foundryvtt.com) System for running [Salvage Union](https:
 
 ## Installation
 
-### Automatic
+This Foundry VTT 14 beta is based on [Salvage Union (Unofficial) v1.3.0](https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/tags/v1.3.0).
 
-1. Go to the **Game Systems** tab of the Foundry Setup screen.
-2. Click the **Install System** button.
-3. Search for `Salvage Union` in the Filter Packages text box.
-4. Click the Install button next to the **Salvage Union (Unofficial)** entry.
-
-### Manual
-
-1. Find the desired version on the [Releases page](https://gitlab.com/pacosgrove1/salvage-union-foundry-vtt-unofficial/-/releases).
-2. Download the `salvage-union-vx.x.x.zip` file for the chosen version.
-3. Unzip the file to your FoundryVTT Data `systems` folder (see [here](https://foundryvtt.com/article/configuration/#where-user-data) for details).
-4. Close and reopen FoundryVTT, if required.
+1. Download the beta ZIP from the [GitHub releases page](https://github.com/neznanowt/salvage-union-foundry-vtt-v14/releases). Stop Foundry VTT and move any existing salvage-union folder outside Data/systems.
+2. Extract the beta ZIP into Data/systems so that Data/systems/salvage-union/system.json exists.
+3. Start Foundry VTT 14 and create a test world. Back up any existing world before opening a copy with the beta.
 
 ## Features
 
@@ -51,7 +43,7 @@ Icons from [Game-Icons.net](https://www.game-icons.net) licensed under [CC-BY-3.
 
 ## Disclaimer
 
-This project is not endorsed by or affiliated with Leyline Press, and is for personal use only.
+This is an unofficial community compatibility fork of the Foundry VTT system maintained by Paul Cosgrove and contributors.
 
 This work uses material from the Quest Creators Resource. The Quest Creators Resource by The Adventure Guild, LLC, is licensed under CC BY 4.0.
 

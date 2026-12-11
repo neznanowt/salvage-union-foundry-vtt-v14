@@ -14,9 +14,9 @@ export const basicChatMessage = async (html) => {
   const messageTemplate = 'systems/salvage-union/templates/chat/wrapper.hbs'
   const templateContext = { content: wrapWithP(html) }
   const chatData = {
-    user: game.user._id,
+    author: game.user.id,
     speaker: ChatMessage.getSpeaker(),
-    content: await renderTemplate(messageTemplate, templateContext),
+    content: await foundry.applications.handlebars.renderTemplate(messageTemplate, templateContext),
   }
   ChatMessage.create(chatData)
 }
@@ -25,11 +25,14 @@ export const basicChatMessage = async (html) => {
  * Callbacks for rendering a message
  * @param {ChatMessage} _message Message object (unused)
  * @param {HTMLElement} html Message HTML body
- * @param {Object} _data Message metadata (unused)
  * @returns
  */
-export const onRenderChatMessage = async (_message, html, _data) => {
-  html = $(html)
-  if (html.find('.salvage-union')[0]) return null
-  html.find('.message-content').wrapInner('<div class="salvage-union"></div>')
+export const onRenderChatMessage = (_message, html) => {
+  const content = html.querySelector('.message-content')
+  if (!content || html.querySelector('.salvage-union')) return
+
+  const wrapper = document.createElement('div')
+  wrapper.classList.add('salvage-union')
+  wrapper.append(...content.childNodes)
+  content.append(wrapper)
 }

@@ -158,7 +158,7 @@ export const enrichInlineItem = async (match, _opt) => {
       html += `${traits.join(glue)}`
     }
   }
-  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  container.innerHTML = await enrich(html)
   return container
 }
 
@@ -226,7 +226,7 @@ export const enrichInlineChassis = async (match, _opt) => {
     })
     html += '</stats>'
   }
-  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  container.innerHTML = await enrich(html)
   return container
 }
 
@@ -341,7 +341,7 @@ export const enrichInlineNpc = async (match, _opt) => {
     html += `@UUID[${uuid}]{${actorName}}`
   }
 
-  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  container.innerHTML = await enrich(html)
   return container
 }
 
@@ -371,7 +371,7 @@ const enrichedItem = (item) => {
 export const enrichDisplayTable = async (match, asc = false) => {
   const uuid = match[1]
   const table = await fromUuid(uuid)
-  const tableName = match[2] ?? table.name
+  const tableName = match[2] ?? table?.name ?? uuid
 
   const container = document.createElement('div')
   container.classList.add('display-table')
@@ -381,8 +381,14 @@ export const enrichDisplayTable = async (match, asc = false) => {
     html = displayTable(table, tableName, asc)
     container.innerHTML = html
   }
-  container.innerHTML = await TextEditor.enrichHTML(html, { async: true })
+  container.innerHTML = await enrich(html)
   return container
+}
+
+export const tableResultHTML = (result) => {
+  if (result?.type === CONST.TABLE_RESULT_TYPES.TEXT && result.description)
+    return result.description
+  return Handlebars.escapeExpression(result?.name ?? '')
 }
 
 const displayTable = (table, tableName, asc = false) => {
@@ -407,7 +413,7 @@ const displayTable = (table, tableName, asc = false) => {
           <strong>${displayRange(result.range)}</strong>
         </td>
         <td>
-          ${result.text}
+          ${tableResultHTML(result)}
         </td>
       </tr>
     `
@@ -452,10 +458,7 @@ const tableRollButton = (table) => {
  */
 export const enrich = async (html, secrets = false) => {
   if (html)
-    return await TextEditor.enrichHTML(html, {
-      secrets: secrets,
-      async: true,
-    })
+    return await foundry.applications.ux.TextEditor.implementation.enrichHTML(html, { secrets })
 
   return html
 }
